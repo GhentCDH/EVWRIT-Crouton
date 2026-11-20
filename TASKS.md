@@ -12,6 +12,8 @@
 - New Text, Level, Attestation, Ancient person, Location, Archive and GTS/LTS rows can be created from the UI (max+1 hook).
 - `crouton validate`, `pnpm typecheck` and `pnpm lint` pass. The regeneration drill (`crouton update resources --skip-pull` + codemod) leaves `git diff` empty.
 - `.claude/skills/crouton/project.md` documents the conventions.
+- Screen real estate: tables, view pages and edit pages use the full content width (no narrow centred column); modals/pop-overs are ~85% of the viewport width (and tall enough to avoid nested scrolling). Checked on a 1440 px and a 1920 px wide window.
+- Related concepts: every concept's view **and** edit page shows its related concepts underneath (sub-tables for one-to-many / link tables, linked chips or buttons for many-to-one), and each related item links to that concept's own view page.
 
 **Stop and ask only when:**
 - Any DB schema change is needed (FKs, sequences, defaults). Prepare the SQL file, don't run it.
@@ -28,6 +30,10 @@
 - No offset rewriting, no create-from-selection (deferred).
 - Custom code only where config can't do it: the in-context editor, the anchor locator, the id hook, and possibly Text–Project/Translation/Archive.
 - Custom resource route = name (#548). Relation display on the relation column (#549).
+
+**Cross-cutting rules (apply in every concept phase 2–9):**
+- Full width tables/pages, ~85% modals (0.13).
+- A "Related" section under both the view and the edit layout of each concept, every related item linking to its concept (0.14). Each phase's verify step includes clicking through one related link.
 
 **Conventions:**
 - `X` = `docker compose -f compose.dev.yml run --rm node`.
@@ -67,6 +73,8 @@
   - Concept groups: Texts (Text, Annotation workbench), People (Ancient persons, Attestations), Places, Archives & projects, Annotations (per layer), Text structure.
   - Admin groups: Vocabularies · Text & materiality / · People & levels / · Annotation layers, and Link tables & records.
   - verify: the sidebar at localhost:4200; `jq -r .sidebar.group R/*/resource.json | sort | uniq -c`
+- [ ] 0.13 Spike: full-width layout + 85% modals. Core concepts use `layout.view/form.container.mode:"page"`; check the page uses the full content width, otherwise add a scoped override in `F/styles` (daisyUI `.modal-box`/page container: `max-width: 85vw; width: 85vw` for modals, `max-width: none` for pages). Tables: `layout.table` with `density`, `pageSizes`, sensible column `width`s so no horizontal scrolling of key columns. — verify: screenshots at 1440 and 1920 px of a table, a view page, an edit page and a modal; the modal measures ~85% of the window width
+- [ ] 0.14 Spike: related concepts under view/edit with links. Confirm that a oneToMany relation column (sub-table) and a manyToOne relation (RelationButton/link) render on both the view and the edit page, and that a row/chip links (or opens) the related concept's view page. Fallback: a small `RelatedLinks` layout component. — verify: on a Location view, its texts list links to /crouton/text view; on a Text edit page, the era/archive show as links
 - [ ] 0.12 `.claude/skills/crouton/project.md`: relation pattern, select/autocomplete threshold of 200, regeneration rule, id hook, sidebar rule. — verify: the file exists and each item links to its Log entry
 
 ## Phase 1 — Vocabularies and lookup wiring (codemod)
@@ -220,6 +228,7 @@ Files: `R/handshiftAnnotation`
 - sidebar collapse, `parent`, layout component props, modal from a custom component, computed lookup labels, filtered autocomplete, hook order vs validation, annotated-text selection events. These are resolved by 0.2 and 0.8–0.10.
 
 ## Log
+- User request 2026-11-20: full screen real estate for tables/view/edit, pop-overs ~85%; related concepts shown under view/edit pages with links → Done means + 0.13, 0.14 + cross-cutting rules.
 
 - 0.1 git init + baseline commit ddc3541 (.nx/ added to .gitignore).
 - 0.2 Docs (crouton-core 0.1.0 agent-docs, copied out of the container): the new syntax is current — `column.relation{resource,type,foreignKey,name,displayKey,sort}` + `fieldInput.type` (autocomplete|select|relation|custom) + `layout.{form,view,table}`; `relationType`/`display`/`modalSize` are removed (2.resources/relations.md, layout.md). Root `lookup{labels[],separator}` sets the dropdown label (resource.schema.json). `sidebarGroups` only has label+position (no collapse option; groups render as collapsible sections). `parent` is only valid on kind:"custom". Hooks: `hooks.ts` default-exports {beforeWrite(data,ctx{prisma,op,id,parent}),afterWrite,afterRead,beforeFindAll,afterFindAll}; beforeWrite gets the *validated* payload (2.resources/hooks.md). Frontend: `useCrouton().openFormModal(resource,{id})`, `RelationButton`, `RelationInline` (4.frontend/modals-and-relations.md). Layout component items `{component}` resolve from customComponents. `crouton update resources` is interactive per resource (keep/overwrite/merge); `--yes` accepts recommended; `--dry-run` exists; custom resources are ignored (5.tooling/cli.md). crouton.json `autoSave` defaults to true: forms save as you edit.
