@@ -19,7 +19,14 @@
     "position": 6
   },
   "operations": {
-    "findAll": true,
+    "findAll": {
+      "search": [
+        "name"
+      ],
+      "filter": [
+        "name"
+      ]
+    },
     "findOne": true,
     "create": true,
     "update": true,
@@ -37,6 +44,23 @@
       "fieldInput": {
         "type": "string"
       }
+    },
+    "text": {
+      "hiddenInTable": true,
+      "relation": {
+        "resource": "../text/resource.json",
+        "type": "oneToMany"
+      },
+      "fieldInput": {
+        "options": {
+          "display": "table"
+        }
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "name"
+    ]
   }
 }

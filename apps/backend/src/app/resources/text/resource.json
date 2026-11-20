@@ -21,13 +21,16 @@
   "operations": {
     "findAll": {
       "include": [
+        "archive",
         "era"
       ]
     },
     "findOne": {
       "include": [
+        "archive",
         "era",
-        "textKeyword"
+        "textKeyword",
+        "textProject"
       ]
     },
     "create": true,
@@ -49,8 +52,17 @@
     },
     "archiveId": {
       "fieldInput": {
-        "type": "number"
-      }
+        "type": "autocomplete",
+        "options": {
+          "resource": "/archive/resource.json",
+          "labelKey": "name",
+          "valueKey": "archiveId",
+          "storeValue": true,
+          "clearable": true
+        }
+      },
+      "hiddenInTable": true,
+      "hiddenInView": true
     },
     "title": {
       "fieldInput": {
@@ -548,6 +560,43 @@
       "hiddenInTable": true,
       "hiddenInForm": true,
       "hiddenInView": true
+    },
+    "archive": {
+      "relation": {
+        "resource": "../archive/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "archiveId",
+        "displayKey": "name"
+      },
+      "hiddenInForm": true,
+      "displayKey": "name"
+    },
+    "textProject": {
+      "label": "Projects",
+      "hiddenInTable": true,
+      "relation": {
+        "resource": "../textProject/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
+      }
+    },
+    "textTranslation": {
+      "hiddenInTable": true,
+      "relation": {
+        "resource": "../textTranslation/resource.json",
+        "type": "oneToOne"
+      },
+      "fieldInput": {
+        "options": {
+          "display": "autocomplete"
+        }
+      }
     }
   },
   "layout": {
@@ -576,6 +625,11 @@
             {
               "id": "era",
               "colspan": 4
+            },
+            {
+              "id": "archive",
+              "label": "Archive",
+              "colspan": 6
             }
           ]
         },
@@ -584,6 +638,13 @@
           "title": "Keywords",
           "items": [
             "textKeyword"
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Projects",
+          "items": [
+            "textProject"
           ]
         }
       ]
@@ -614,6 +675,11 @@
             {
               "id": "eraId",
               "colspan": 4
+            },
+            {
+              "id": "archiveId",
+              "label": "Archive",
+              "colspan": 6
             }
           ]
         },
@@ -622,6 +688,13 @@
           "title": "Keywords",
           "items": [
             "textKeyword"
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Projects",
+          "items": [
+            "textProject"
           ]
         }
       ]

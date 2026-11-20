@@ -796,6 +796,9 @@ model Archive {
   archiveId Int     @id(map: "archive_pk") @map("archive_id")
   name      String? @db.VarChar
 
+  // EVWRIT: relation added by hand (no FK constraint in the DB; see TASKS.md 0.7)
+  text      Text[]
+
   @@map("archive")
 }
 
@@ -1788,6 +1791,11 @@ model Text {
   textFlags                   TextFlags?
   textSelection               TextSelection[]
 
+  // EVWRIT: relation added by hand (no FK constraint in the DB; see TASKS.md 0.7)
+  archive                     Archive?                @relation(fields: [archiveId], references: [archiveId], onDelete: NoAction, onUpdate: NoAction)
+  textProject                 TextProject[]
+  textTranslation             TextTranslation?
+
   @@map("text")
 }
 
@@ -1889,6 +1897,9 @@ model TextProject {
   project       Project @relation(fields: [projectId], references: [projectId], onDelete: NoAction, onUpdate: NoAction, map: "project_id_fk")
 
   @@unique([textId, projectId], map: "text__project_foreign_keys_index")
+  // EVWRIT: relation added by hand (no FK constraint in the DB; see TASKS.md 0.7)
+  text          Text    @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction)
+
   @@map("text__project")
 }
 
@@ -2115,6 +2126,9 @@ model TextTranslation {
   textId            Int    @unique(map: "text_translation_textid_index") @map("text_id")
   text              String @db.VarChar
   isoLanguageId     String @map("iso_language_id") @db.VarChar
+
+  // EVWRIT: relation added by hand (no FK constraint in the DB; see TASKS.md 0.7)
+  textRef           Text   @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction)
 
   @@map("text_translation")
 }

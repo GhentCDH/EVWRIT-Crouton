@@ -47,6 +47,18 @@
       "fieldInput": {
         "type": "string"
       }
+    },
+    "textRef": {
+      "hiddenInTable": true,
+      "relation": {
+        "resource": "../text/resource.json",
+        "type": "oneToOne"
+      },
+      "fieldInput": {
+        "options": {
+          "display": "autocomplete"
+        }
+      }
     }
   }
 }
