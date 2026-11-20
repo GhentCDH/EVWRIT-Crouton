@@ -15,8 +15,8 @@
   "title": "Object",
   "sidebar": {
     "hide": false,
-    "group": "levels",
-    "position": 12
+    "group": "vocabPeople",
+    "label": "Object"
   },
   "operations": {
     "findAll": true,

@@ -15,8 +15,8 @@
   "title": "Honorific epithet",
   "sidebar": {
     "hide": false,
-    "group": "people",
-    "position": 7
+    "group": "vocabPeople",
+    "label": "Honorific epithet"
   },
   "operations": {
     "findAll": true,

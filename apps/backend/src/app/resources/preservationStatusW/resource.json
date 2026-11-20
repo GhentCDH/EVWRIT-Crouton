@@ -15,8 +15,7 @@
   "title": "Preservation status w",
   "sidebar": {
     "hide": false,
-    "group": "description",
-    "position": 7,
+    "group": "vocabText",
     "label": "Preservation status (W)"
   },
   "operations": {

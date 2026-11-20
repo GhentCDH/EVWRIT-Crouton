@@ -15,8 +15,8 @@
   "title": "Margin writing",
   "sidebar": {
     "hide": false,
-    "group": "description",
-    "position": 9
+    "group": "vocabText",
+    "label": "Margin writing"
   },
   "operations": {
     "findAll": true,

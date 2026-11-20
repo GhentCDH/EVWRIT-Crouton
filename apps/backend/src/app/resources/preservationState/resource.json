@@ -15,8 +15,8 @@
   "title": "Preservation state",
   "sidebar": {
     "hide": false,
-    "group": "description",
-    "position": 5
+    "group": "vocabText",
+    "label": "Preservation state"
   },
   "operations": {
     "findAll": true,

@@ -15,8 +15,7 @@
   "title": "Greek latin",
   "sidebar": {
     "hide": false,
-    "group": "levels",
-    "position": 13,
+    "group": "vocabPeople",
     "label": "Greek / Latin"
   },
   "operations": {

@@ -15,8 +15,7 @@
   "title": "Annotation type formulaicity",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphoSyntax",
-    "position": 25,
+    "group": "vocabAnnotation",
     "label": "Type formulaicity"
   },
   "operations": {

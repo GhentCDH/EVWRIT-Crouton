@@ -15,8 +15,7 @@
   "title": "Annotation deletion",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 8,
+    "group": "vocabAnnotation",
     "label": "Deletion"
   },
   "operations": {

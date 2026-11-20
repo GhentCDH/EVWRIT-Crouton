@@ -15,8 +15,8 @@
   "title": "Education",
   "sidebar": {
     "hide": false,
-    "group": "people",
-    "position": 10
+    "group": "vocabPeople",
+    "label": "Education"
   },
   "operations": {
     "findAll": true,

@@ -15,8 +15,7 @@
   "title": "Annotation position in text",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 13,
+    "group": "vocabAnnotation",
     "label": "Position in text"
   },
   "operations": {

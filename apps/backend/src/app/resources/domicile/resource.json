@@ -15,8 +15,8 @@
   "title": "Domicile",
   "sidebar": {
     "hide": false,
-    "group": "people",
-    "position": 11
+    "group": "vocabPeople",
+    "label": "Domicile"
   },
   "operations": {
     "findAll": true,

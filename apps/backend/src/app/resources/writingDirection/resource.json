@@ -15,8 +15,8 @@
   "title": "Writing direction",
   "sidebar": {
     "hide": false,
-    "group": "description",
-    "position": 4
+    "group": "vocabText",
+    "label": "Writing direction"
   },
   "operations": {
     "findAll": true,

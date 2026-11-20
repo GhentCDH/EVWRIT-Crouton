@@ -11,9 +11,9 @@
   },
   "sidebar": {
     "hide": false,
-    "group": "customized",
-    "position": 1,
-    "label": "Annotated text viewer"
+    "group": "texts",
+    "position": 2,
+    "label": "Annotation workbench"
   },
   "operations": {
     "findAll": {

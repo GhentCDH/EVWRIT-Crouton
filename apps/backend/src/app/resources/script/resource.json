@@ -15,8 +15,8 @@
   "title": "Script",
   "sidebar": {
     "hide": false,
-    "group": "description",
-    "position": 12
+    "group": "vocabText",
+    "label": "Script"
   },
   "operations": {
     "findAll": true,

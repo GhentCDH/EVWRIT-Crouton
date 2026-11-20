@@ -15,8 +15,8 @@
   "title": "Form",
   "sidebar": {
     "hide": false,
-    "group": "description",
-    "position": 2
+    "group": "vocabText",
+    "label": "Form"
   },
   "operations": {
     "findAll": true,

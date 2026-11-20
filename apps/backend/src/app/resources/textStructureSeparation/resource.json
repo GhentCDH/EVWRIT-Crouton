@@ -15,8 +15,7 @@
   "title": "Text structure separation",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 12,
+    "group": "vocabAnnotation",
     "label": "Separation"
   },
   "operations": {

@@ -15,8 +15,8 @@
   "title": "Location type",
   "sidebar": {
     "hide": false,
-    "group": "places",
-    "position": 2
+    "group": "vocabText",
+    "label": "Location type"
   },
   "operations": {
     "findAll": true,

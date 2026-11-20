@@ -15,8 +15,7 @@
   "title": "Annotation prescription lexis",
   "sidebar": {
     "hide": false,
-    "group": "vocabLexis",
-    "position": 4,
+    "group": "vocabAnnotation",
     "label": "Prescription"
   },
   "operations": {

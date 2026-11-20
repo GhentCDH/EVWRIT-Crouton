@@ -15,8 +15,7 @@
   "title": "Annotation aspect content",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphoSyntax",
-    "position": 1,
+    "group": "vocabAnnotation",
     "label": "Aspect: content"
   },
   "operations": {

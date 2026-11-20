@@ -15,8 +15,7 @@
   "title": "Annotation prescription morphology",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphology",
-    "position": 4,
+    "group": "vocabAnnotation",
     "label": "Prescription"
   },
   "operations": {

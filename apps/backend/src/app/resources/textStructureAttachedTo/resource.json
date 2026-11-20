@@ -15,8 +15,7 @@
   "title": "Text structure attached to",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 4,
+    "group": "vocabAnnotation",
     "label": "Attached to"
   },
   "operations": {

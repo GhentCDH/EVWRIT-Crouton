@@ -15,8 +15,7 @@
   "title": "Text structure annotation subtype",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 2,
+    "group": "vocabAnnotation",
     "label": "Annotation subtype"
   },
   "operations": {

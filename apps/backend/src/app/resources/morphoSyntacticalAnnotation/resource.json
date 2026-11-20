@@ -16,8 +16,8 @@
   "sidebar": {
     "hide": false,
     "group": "annotations",
-    "position": 2,
-    "label": "Morpho-syntactical annotation"
+    "position": 3,
+    "label": "Syntax"
   },
   "operations": {
     "findAll": {

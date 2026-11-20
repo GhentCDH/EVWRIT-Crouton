@@ -15,8 +15,7 @@
   "title": "Annotation symbol",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 18,
+    "group": "vocabAnnotation",
     "label": "Symbol"
   },
   "operations": {

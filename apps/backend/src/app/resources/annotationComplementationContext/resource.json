@@ -15,8 +15,7 @@
   "title": "Annotation complementation context",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphoSyntax",
-    "position": 14,
+    "group": "vocabAnnotation",
     "label": "Complementation: context"
   },
   "operations": {

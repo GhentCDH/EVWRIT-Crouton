@@ -16,7 +16,8 @@
   "sidebar": {
     "hide": false,
     "group": "annotations",
-    "position": 4
+    "position": 2,
+    "label": "Orthography"
   },
   "operations": {
     "findAll": {

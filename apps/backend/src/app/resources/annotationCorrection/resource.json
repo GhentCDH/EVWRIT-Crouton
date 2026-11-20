@@ -15,8 +15,7 @@
   "title": "Annotation correction",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 5,
+    "group": "vocabAnnotation",
     "label": "Correction"
   },
   "operations": {

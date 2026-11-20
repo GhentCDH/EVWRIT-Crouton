@@ -15,8 +15,7 @@
   "title": "Text structure speech act",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 14,
+    "group": "vocabAnnotation",
     "label": "Speech act"
   },
   "operations": {

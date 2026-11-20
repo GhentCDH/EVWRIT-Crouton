@@ -15,8 +15,8 @@
   "title": "Image",
   "sidebar": {
     "hide": false,
-    "group": "texts",
-    "position": 4
+    "group": "records",
+    "label": "Image"
   },
   "operations": {
     "findAll": true,

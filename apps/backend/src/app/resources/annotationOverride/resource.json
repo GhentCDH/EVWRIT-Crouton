@@ -15,8 +15,8 @@
   "title": "Annotation override",
   "sidebar": {
     "hide": false,
-    "group": "annotations",
-    "position": 9
+    "group": "records",
+    "label": "Annotation override"
   },
   "operations": {
     "findAll": true,

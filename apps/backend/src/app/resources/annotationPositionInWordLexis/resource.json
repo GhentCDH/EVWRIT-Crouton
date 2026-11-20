@@ -15,8 +15,7 @@
   "title": "Annotation position in word lexis",
   "sidebar": {
     "hide": false,
-    "group": "vocabLexis",
-    "position": 3,
+    "group": "vocabAnnotation",
     "label": "Position in word"
   },
   "operations": {

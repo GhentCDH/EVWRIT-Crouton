@@ -16,7 +16,8 @@
   "sidebar": {
     "hide": false,
     "group": "textStructure",
-    "position": 4
+    "position": 3,
+    "label": "Layout structure"
   },
   "operations": {
     "findAll": {

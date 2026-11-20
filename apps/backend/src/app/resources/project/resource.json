@@ -15,8 +15,9 @@
   "title": "Project",
   "sidebar": {
     "hide": false,
-    "group": "texts",
-    "position": 7
+    "group": "archives",
+    "position": 2,
+    "label": "Projects"
   },
   "operations": {
     "findAll": {

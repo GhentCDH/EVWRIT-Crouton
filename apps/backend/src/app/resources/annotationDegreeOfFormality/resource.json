@@ -15,8 +15,7 @@
   "title": "Annotation degree of formality",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 7,
+    "group": "vocabAnnotation",
     "label": "Degree of formality"
   },
   "operations": {

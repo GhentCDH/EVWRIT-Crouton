@@ -15,8 +15,7 @@
   "title": "Annotation clitic context",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphoSyntax",
-    "position": 8,
+    "group": "vocabAnnotation",
     "label": "Clitic: context"
   },
   "operations": {

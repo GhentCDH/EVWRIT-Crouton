@@ -16,7 +16,8 @@
   "sidebar": {
     "hide": false,
     "group": "places",
-    "position": 1
+    "position": 1,
+    "label": "Locations"
   },
   "operations": {
     "findAll": {

@@ -15,8 +15,8 @@
   "title": "Keyword",
   "sidebar": {
     "hide": false,
-    "group": "texts",
-    "position": 9
+    "group": "vocabText",
+    "label": "Keyword"
   },
   "operations": {
     "findAll": {

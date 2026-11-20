@@ -15,8 +15,7 @@
   "title": "Text structure orientation",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 10,
+    "group": "vocabAnnotation",
     "label": "Orientation"
   },
   "operations": {

@@ -15,8 +15,7 @@
   "title": "Annotation other formulaicity",
   "sidebar": {
     "hide": false,
-    "group": "vocabLanguage",
-    "position": 13,
+    "group": "vocabAnnotation",
     "label": "Other: formulaicity"
   },
   "operations": {

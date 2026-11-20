@@ -15,8 +15,7 @@
   "title": "Annotation codeswitching type",
   "sidebar": {
     "hide": false,
-    "group": "vocabLanguage",
-    "position": 10,
+    "group": "vocabAnnotation",
     "label": "Code-switching: type"
   },
   "operations": {

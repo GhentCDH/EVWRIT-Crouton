@@ -15,8 +15,8 @@
   "title": "Gender",
   "sidebar": {
     "hide": false,
-    "group": "people",
-    "position": 8
+    "group": "vocabPeople",
+    "label": "Gender"
   },
   "operations": {
     "findAll": true,

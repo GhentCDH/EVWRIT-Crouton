@@ -15,8 +15,7 @@
   "title": "Annotation bigraphism domain",
   "sidebar": {
     "hide": false,
-    "group": "vocabLanguage",
-    "position": 2,
+    "group": "vocabAnnotation",
     "label": "Bigraphism: domain"
   },
   "operations": {

@@ -15,8 +15,7 @@
   "title": "Annotation identifier orthography",
   "sidebar": {
     "hide": false,
-    "group": "vocabOrthography",
-    "position": 2,
+    "group": "vocabAnnotation",
     "label": "Identifier"
   },
   "operations": {

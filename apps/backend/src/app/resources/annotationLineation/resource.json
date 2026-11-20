@@ -15,8 +15,7 @@
   "title": "Annotation lineation",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 11,
+    "group": "vocabAnnotation",
     "label": "Lineation"
   },
   "operations": {

@@ -15,8 +15,8 @@
   "title": "Occupation",
   "sidebar": {
     "hide": false,
-    "group": "people",
-    "position": 5
+    "group": "vocabPeople",
+    "label": "Occupation"
   },
   "operations": {
     "findAll": true,

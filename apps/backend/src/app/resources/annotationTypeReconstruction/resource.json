@@ -15,8 +15,7 @@
   "title": "Annotation type reconstruction",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphoSyntax",
-    "position": 26,
+    "group": "vocabAnnotation",
     "label": "Type reconstruction"
   },
   "operations": {

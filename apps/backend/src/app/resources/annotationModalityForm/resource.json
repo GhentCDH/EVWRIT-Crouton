@@ -15,8 +15,7 @@
   "title": "Annotation modality form",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphoSyntax",
-    "position": 18,
+    "group": "vocabAnnotation",
     "label": "Modality: form"
   },
   "operations": {

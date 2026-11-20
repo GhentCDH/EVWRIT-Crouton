@@ -15,8 +15,7 @@
   "title": "Annotation accentuation",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 2,
+    "group": "vocabAnnotation",
     "label": "Accentuation"
   },
   "operations": {

@@ -15,8 +15,7 @@
   "title": "Annotation subtype morphology",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphology",
-    "position": 7,
+    "group": "vocabAnnotation",
     "label": "Subtype"
   },
   "operations": {

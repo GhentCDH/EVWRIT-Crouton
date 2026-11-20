@@ -15,8 +15,7 @@
   "title": "Annotation word class",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 21,
+    "group": "vocabAnnotation",
     "label": "Word class"
   },
   "operations": {

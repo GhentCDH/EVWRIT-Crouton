@@ -16,7 +16,8 @@
   "sidebar": {
     "hide": false,
     "group": "annotations",
-    "position": 5
+    "position": 4,
+    "label": "Lexis"
   },
   "operations": {
     "findAll": {

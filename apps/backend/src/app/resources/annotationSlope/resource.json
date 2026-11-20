@@ -15,8 +15,7 @@
   "title": "Annotation slope",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 17,
+    "group": "vocabAnnotation",
     "label": "Slope"
   },
   "operations": {

@@ -15,8 +15,7 @@
   "title": "Annotation case content",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphoSyntax",
-    "position": 4,
+    "group": "vocabAnnotation",
     "label": "Case: content"
   },
   "operations": {

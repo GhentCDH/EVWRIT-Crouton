@@ -15,8 +15,8 @@
   "title": "Revision status",
   "sidebar": {
     "hide": false,
-    "group": "texts",
-    "position": 11
+    "group": "vocabText",
+    "label": "Revision status"
   },
   "operations": {
     "findAll": true,

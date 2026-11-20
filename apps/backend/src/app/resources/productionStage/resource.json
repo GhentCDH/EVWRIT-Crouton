@@ -15,8 +15,8 @@
   "title": "Production stage",
   "sidebar": {
     "hide": false,
-    "group": "levels",
-    "position": 11
+    "group": "vocabPeople",
+    "label": "Production stage"
   },
   "operations": {
     "findAll": true,

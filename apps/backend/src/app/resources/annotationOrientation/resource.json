@@ -15,8 +15,7 @@
   "title": "Annotation orientation",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 12,
+    "group": "vocabAnnotation",
     "label": "Orientation"
   },
   "operations": {

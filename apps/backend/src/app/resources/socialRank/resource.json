@@ -15,8 +15,8 @@
   "title": "Social rank",
   "sidebar": {
     "hide": false,
-    "group": "people",
-    "position": 6
+    "group": "vocabPeople",
+    "label": "Social rank"
   },
   "operations": {
     "findAll": true,

@@ -15,8 +15,8 @@
   "title": "Era",
   "sidebar": {
     "hide": false,
-    "group": "texts",
-    "position": 10
+    "group": "vocabText",
+    "label": "Era"
   },
   "operations": {
     "findAll": {

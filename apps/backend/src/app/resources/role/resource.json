@@ -15,8 +15,8 @@
   "title": "Role",
   "sidebar": {
     "hide": false,
-    "group": "people",
-    "position": 4
+    "group": "vocabPeople",
+    "label": "Role"
   },
   "operations": {
     "findAll": true,

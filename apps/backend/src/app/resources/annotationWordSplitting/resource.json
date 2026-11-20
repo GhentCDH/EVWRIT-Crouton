@@ -15,8 +15,7 @@
   "title": "Annotation word splitting",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 22,
+    "group": "vocabAnnotation",
     "label": "Word splitting"
   },
   "operations": {

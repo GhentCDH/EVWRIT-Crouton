@@ -16,7 +16,8 @@
   "sidebar": {
     "hide": false,
     "group": "annotations",
-    "position": 8
+    "position": 6,
+    "label": "Language"
   },
   "operations": {
     "findAll": {

@@ -15,8 +15,7 @@
   "title": "Annotation curvature",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 6,
+    "group": "vocabAnnotation",
     "label": "Curvature"
   },
   "operations": {

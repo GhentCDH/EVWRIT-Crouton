@@ -15,8 +15,8 @@
   "title": "Margin filler",
   "sidebar": {
     "hide": false,
-    "group": "description",
-    "position": 8
+    "group": "vocabText",
+    "label": "Margin filler"
   },
   "operations": {
     "findAll": true,

@@ -15,8 +15,7 @@
   "title": "Annotation position in word morphology",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphology",
-    "position": 3,
+    "group": "vocabAnnotation",
     "label": "Position in word"
   },
   "operations": {

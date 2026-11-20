@@ -15,8 +15,9 @@
   "title": "Level",
   "sidebar": {
     "hide": false,
-    "group": "levels",
-    "position": 1
+    "group": "texts",
+    "position": 3,
+    "label": "Levels"
   },
   "operations": {
     "findAll": {

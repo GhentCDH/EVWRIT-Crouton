@@ -15,8 +15,7 @@
   "title": "Annotation subordination context",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphoSyntax",
-    "position": 23,
+    "group": "vocabAnnotation",
     "label": "Subordination: context"
   },
   "operations": {

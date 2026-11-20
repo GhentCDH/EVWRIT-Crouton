@@ -15,8 +15,7 @@
   "title": "Text structure alignment",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 1,
+    "group": "vocabAnnotation",
     "label": "Alignment"
   },
   "operations": {

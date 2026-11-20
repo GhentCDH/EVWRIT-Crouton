@@ -15,8 +15,7 @@
   "title": "Annotation formulaicity orthography",
   "sidebar": {
     "hide": false,
-    "group": "vocabOrthography",
-    "position": 1,
+    "group": "vocabAnnotation",
     "label": "Formulaicity"
   },
   "operations": {

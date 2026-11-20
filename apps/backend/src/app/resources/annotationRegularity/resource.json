@@ -15,8 +15,7 @@
   "title": "Annotation regularity",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 15,
+    "group": "vocabAnnotation",
     "label": "Regularity"
   },
   "operations": {

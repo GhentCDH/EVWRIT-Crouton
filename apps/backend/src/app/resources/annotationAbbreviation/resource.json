@@ -15,8 +15,7 @@
   "title": "Annotation abbreviation",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 1,
+    "group": "vocabAnnotation",
     "label": "Abbreviation"
   },
   "operations": {

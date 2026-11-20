@@ -15,8 +15,7 @@
   "title": "Text flags",
   "sidebar": {
     "hide": false,
-    "group": "texts",
-    "position": 3,
+    "group": "records",
     "label": "Text flags"
   },
   "operations": {

@@ -15,8 +15,7 @@
   "title": "Text structure lineation",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 9,
+    "group": "vocabAnnotation",
     "label": "Lineation"
   },
   "operations": {

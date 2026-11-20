@@ -15,8 +15,7 @@
   "title": "Annotation case form",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphoSyntax",
-    "position": 6,
+    "group": "vocabAnnotation",
     "label": "Case: form"
   },
   "operations": {

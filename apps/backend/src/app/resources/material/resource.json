@@ -15,8 +15,8 @@
   "title": "Material",
   "sidebar": {
     "hide": false,
-    "group": "description",
-    "position": 1
+    "group": "vocabText",
+    "label": "Material"
   },
   "operations": {
     "findAll": true,

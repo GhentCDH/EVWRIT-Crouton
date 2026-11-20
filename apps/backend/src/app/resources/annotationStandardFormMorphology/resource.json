@@ -15,8 +15,7 @@
   "title": "Annotation standard form morphology",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphology",
-    "position": 6,
+    "group": "vocabAnnotation",
     "label": "Standard form"
   },
   "operations": {

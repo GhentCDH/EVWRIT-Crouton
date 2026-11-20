@@ -15,8 +15,7 @@
   "title": "Text structure attachment type",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 5,
+    "group": "vocabAnnotation",
     "label": "Attachment type"
   },
   "operations": {

@@ -15,8 +15,8 @@
   "title": "Text translation",
   "sidebar": {
     "hide": false,
-    "group": "texts",
-    "position": 2
+    "group": "records",
+    "label": "Text translation"
   },
   "operations": {
     "findAll": true,

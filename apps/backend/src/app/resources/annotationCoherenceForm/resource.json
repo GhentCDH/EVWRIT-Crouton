@@ -15,8 +15,7 @@
   "title": "Annotation coherence form",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphoSyntax",
-    "position": 12,
+    "group": "vocabAnnotation",
     "label": "Coherence: form"
   },
   "operations": {

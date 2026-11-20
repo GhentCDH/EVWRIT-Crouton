@@ -15,8 +15,8 @@
   "title": "Drawing",
   "sidebar": {
     "hide": false,
-    "group": "description",
-    "position": 10
+    "group": "vocabText",
+    "label": "Drawing"
   },
   "operations": {
     "findAll": true,

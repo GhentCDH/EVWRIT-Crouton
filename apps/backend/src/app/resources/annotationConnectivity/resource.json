@@ -15,8 +15,7 @@
   "title": "Annotation connectivity",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 4,
+    "group": "vocabAnnotation",
     "label": "Connectivity"
   },
   "operations": {

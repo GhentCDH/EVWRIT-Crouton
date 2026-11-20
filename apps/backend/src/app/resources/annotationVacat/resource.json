@@ -15,8 +15,7 @@
   "title": "Annotation vacat",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 19,
+    "group": "vocabAnnotation",
     "label": "Vacat"
   },
   "operations": {

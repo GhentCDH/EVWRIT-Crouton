@@ -15,8 +15,7 @@
   "title": "Text selection",
   "sidebar": {
     "hide": false,
-    "group": "annotations",
-    "position": 1,
+    "group": "records",
     "label": "Text selections"
   },
   "operations": {

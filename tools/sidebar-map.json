@@ -1,0 +1,811 @@
+{
+  "age": {
+    "group": "vocabPeople",
+    "label": "Age"
+  },
+  "agentiveRole": {
+    "group": "vocabPeople",
+    "label": "Agentive role"
+  },
+  "ancientPerson": {
+    "group": "people",
+    "position": 1,
+    "label": "Ancient persons"
+  },
+  "annotatedText": {
+    "group": "texts",
+    "position": 2,
+    "label": "Annotation workbench"
+  },
+  "annotationAbbreviation": {
+    "group": "vocabAnnotation",
+    "label": "Abbreviation"
+  },
+  "annotationAccentuation": {
+    "group": "vocabAnnotation",
+    "label": "Accentuation"
+  },
+  "annotationAccronym": {
+    "group": "vocabAnnotation",
+    "label": "Accronym"
+  },
+  "annotationAspectContent": {
+    "group": "vocabAnnotation",
+    "label": "Aspect: content"
+  },
+  "annotationAspectContext": {
+    "group": "vocabAnnotation",
+    "label": "Aspect: context"
+  },
+  "annotationAspectForm": {
+    "group": "vocabAnnotation",
+    "label": "Aspect: form"
+  },
+  "annotationBigraphismComments": {
+    "group": "vocabAnnotation",
+    "label": "Bigraphism: comments"
+  },
+  "annotationBigraphismDomain": {
+    "group": "vocabAnnotation",
+    "label": "Bigraphism: domain"
+  },
+  "annotationBigraphismFormulaicity": {
+    "group": "vocabAnnotation",
+    "label": "Bigraphism: formulaicity"
+  },
+  "annotationBigraphismRank": {
+    "group": "vocabAnnotation",
+    "label": "Bigraphism: rank"
+  },
+  "annotationBigraphismType": {
+    "group": "vocabAnnotation",
+    "label": "Bigraphism: type"
+  },
+  "annotationCaseContent": {
+    "group": "vocabAnnotation",
+    "label": "Case: content"
+  },
+  "annotationCaseContext": {
+    "group": "vocabAnnotation",
+    "label": "Case: context"
+  },
+  "annotationCaseForm": {
+    "group": "vocabAnnotation",
+    "label": "Case: form"
+  },
+  "annotationCliticContent": {
+    "group": "vocabAnnotation",
+    "label": "Clitic: content"
+  },
+  "annotationCliticContext": {
+    "group": "vocabAnnotation",
+    "label": "Clitic: context"
+  },
+  "annotationCliticForm": {
+    "group": "vocabAnnotation",
+    "label": "Clitic: form"
+  },
+  "annotationCodeswitchingComments": {
+    "group": "vocabAnnotation",
+    "label": "Code-switching: comments"
+  },
+  "annotationCodeswitchingDomain": {
+    "group": "vocabAnnotation",
+    "label": "Code-switching: domain"
+  },
+  "annotationCodeswitchingFormulaicity": {
+    "group": "vocabAnnotation",
+    "label": "Code-switching: formulaicity"
+  },
+  "annotationCodeswitchingRank": {
+    "group": "vocabAnnotation",
+    "label": "Code-switching: rank"
+  },
+  "annotationCodeswitchingType": {
+    "group": "vocabAnnotation",
+    "label": "Code-switching: type"
+  },
+  "annotationCoherenceContent": {
+    "group": "vocabAnnotation",
+    "label": "Coherence: content"
+  },
+  "annotationCoherenceContext": {
+    "group": "vocabAnnotation",
+    "label": "Coherence: context"
+  },
+  "annotationCoherenceForm": {
+    "group": "vocabAnnotation",
+    "label": "Coherence: form"
+  },
+  "annotationComplementationContent": {
+    "group": "vocabAnnotation",
+    "label": "Complementation: content"
+  },
+  "annotationComplementationContext": {
+    "group": "vocabAnnotation",
+    "label": "Complementation: context"
+  },
+  "annotationComplementationForm": {
+    "group": "vocabAnnotation",
+    "label": "Complementation: form"
+  },
+  "annotationConnectivity": {
+    "group": "vocabAnnotation",
+    "label": "Connectivity"
+  },
+  "annotationCorrection": {
+    "group": "vocabAnnotation",
+    "label": "Correction"
+  },
+  "annotationCurvature": {
+    "group": "vocabAnnotation",
+    "label": "Curvature"
+  },
+  "annotationDegreeOfFormality": {
+    "group": "vocabAnnotation",
+    "label": "Degree of formality"
+  },
+  "annotationDeletion": {
+    "group": "vocabAnnotation",
+    "label": "Deletion"
+  },
+  "annotationExpansion": {
+    "group": "vocabAnnotation",
+    "label": "Expansion"
+  },
+  "annotationFormulaicityLexis": {
+    "group": "vocabAnnotation",
+    "label": "Formulaicity"
+  },
+  "annotationFormulaicityMorphology": {
+    "group": "vocabAnnotation",
+    "label": "Formulaicity"
+  },
+  "annotationFormulaicityOrthography": {
+    "group": "vocabAnnotation",
+    "label": "Formulaicity"
+  },
+  "annotationIdentifierLexis": {
+    "group": "vocabAnnotation",
+    "label": "Identifier"
+  },
+  "annotationIdentifierMorphology": {
+    "group": "vocabAnnotation",
+    "label": "Identifier"
+  },
+  "annotationIdentifierOrthography": {
+    "group": "vocabAnnotation",
+    "label": "Identifier"
+  },
+  "annotationInsertion": {
+    "group": "vocabAnnotation",
+    "label": "Insertion"
+  },
+  "annotationLineation": {
+    "group": "vocabAnnotation",
+    "label": "Lineation"
+  },
+  "annotationModalityContent": {
+    "group": "vocabAnnotation",
+    "label": "Modality: content"
+  },
+  "annotationModalityContext": {
+    "group": "vocabAnnotation",
+    "label": "Modality: context"
+  },
+  "annotationModalityForm": {
+    "group": "vocabAnnotation",
+    "label": "Modality: form"
+  },
+  "annotationOrientation": {
+    "group": "vocabAnnotation",
+    "label": "Orientation"
+  },
+  "annotationOtherComments": {
+    "group": "vocabAnnotation",
+    "label": "Other: comments"
+  },
+  "annotationOtherDomain": {
+    "group": "vocabAnnotation",
+    "label": "Other: domain"
+  },
+  "annotationOtherFormulaicity": {
+    "group": "vocabAnnotation",
+    "label": "Other: formulaicity"
+  },
+  "annotationOtherRank": {
+    "group": "vocabAnnotation",
+    "label": "Other: rank"
+  },
+  "annotationOtherType": {
+    "group": "vocabAnnotation",
+    "label": "Other: type"
+  },
+  "annotationOverride": {
+    "group": "records",
+    "label": "Annotation override"
+  },
+  "annotationPositionInText": {
+    "group": "vocabAnnotation",
+    "label": "Position in text"
+  },
+  "annotationPositionInWordLexis": {
+    "group": "vocabAnnotation",
+    "label": "Position in word"
+  },
+  "annotationPositionInWordMorphology": {
+    "group": "vocabAnnotation",
+    "label": "Position in word"
+  },
+  "annotationPositionInWordOrthography": {
+    "group": "vocabAnnotation",
+    "label": "Position in word"
+  },
+  "annotationPrescriptionLexis": {
+    "group": "vocabAnnotation",
+    "label": "Prescription"
+  },
+  "annotationPrescriptionMorphology": {
+    "group": "vocabAnnotation",
+    "label": "Prescription"
+  },
+  "annotationPrescriptionOrthography": {
+    "group": "vocabAnnotation",
+    "label": "Prescription"
+  },
+  "annotationProscriptionLexis": {
+    "group": "vocabAnnotation",
+    "label": "Proscription"
+  },
+  "annotationProscriptionMorphology": {
+    "group": "vocabAnnotation",
+    "label": "Proscription"
+  },
+  "annotationProscriptionOrthography": {
+    "group": "vocabAnnotation",
+    "label": "Proscription"
+  },
+  "annotationPunctuation": {
+    "group": "vocabAnnotation",
+    "label": "Punctuation"
+  },
+  "annotationRegularity": {
+    "group": "vocabAnnotation",
+    "label": "Regularity"
+  },
+  "annotationRelativisationContent": {
+    "group": "vocabAnnotation",
+    "label": "Relativisation: content"
+  },
+  "annotationRelativisationContext": {
+    "group": "vocabAnnotation",
+    "label": "Relativisation: context"
+  },
+  "annotationRelativisationForm": {
+    "group": "vocabAnnotation",
+    "label": "Relativisation: form"
+  },
+  "annotationScriptType": {
+    "group": "vocabAnnotation",
+    "label": "Script type"
+  },
+  "annotationSlope": {
+    "group": "vocabAnnotation",
+    "label": "Slope"
+  },
+  "annotationStandardFormLexis": {
+    "group": "vocabAnnotation",
+    "label": "Standard form"
+  },
+  "annotationStandardFormMorphology": {
+    "group": "vocabAnnotation",
+    "label": "Standard form"
+  },
+  "annotationStandardFormOrthography": {
+    "group": "vocabAnnotation",
+    "label": "Standard form"
+  },
+  "annotationSubordinationContent": {
+    "group": "vocabAnnotation",
+    "label": "Subordination: content"
+  },
+  "annotationSubordinationContext": {
+    "group": "vocabAnnotation",
+    "label": "Subordination: context"
+  },
+  "annotationSubordinationForm": {
+    "group": "vocabAnnotation",
+    "label": "Subordination: form"
+  },
+  "annotationSubtypeLexis": {
+    "group": "vocabAnnotation",
+    "label": "Subtype"
+  },
+  "annotationSubtypeMorphology": {
+    "group": "vocabAnnotation",
+    "label": "Subtype"
+  },
+  "annotationSubtypeOrthography": {
+    "group": "vocabAnnotation",
+    "label": "Subtype"
+  },
+  "annotationSymbol": {
+    "group": "vocabAnnotation",
+    "label": "Symbol"
+  },
+  "annotationTypeFormulaicity": {
+    "group": "vocabAnnotation",
+    "label": "Type formulaicity"
+  },
+  "annotationTypeLexis": {
+    "group": "vocabAnnotation",
+    "label": "Type"
+  },
+  "annotationTypeMorphology": {
+    "group": "vocabAnnotation",
+    "label": "Type"
+  },
+  "annotationTypeOrthography": {
+    "group": "vocabAnnotation",
+    "label": "Type"
+  },
+  "annotationTypeReconstruction": {
+    "group": "vocabAnnotation",
+    "label": "Type reconstruction"
+  },
+  "annotationVacat": {
+    "group": "vocabAnnotation",
+    "label": "Vacat"
+  },
+  "annotationWeight": {
+    "group": "vocabAnnotation",
+    "label": "Weight"
+  },
+  "annotationWordClass": {
+    "group": "vocabAnnotation",
+    "label": "Word class"
+  },
+  "annotationWordSplitting": {
+    "group": "vocabAnnotation",
+    "label": "Word splitting"
+  },
+  "annotationWordclassLexis": {
+    "group": "vocabAnnotation",
+    "label": "Wordclass"
+  },
+  "annotationWordclassMorphology": {
+    "group": "vocabAnnotation",
+    "label": "Wordclass"
+  },
+  "annotationWordclassOrthography": {
+    "group": "vocabAnnotation",
+    "label": "Wordclass"
+  },
+  "archive": {
+    "group": "archives",
+    "position": 1,
+    "label": "Archives"
+  },
+  "attestation": {
+    "group": "people",
+    "position": 2,
+    "label": "Attestations"
+  },
+  "attestationHonorificEpithet": {
+    "group": "links",
+    "label": "Attestation ↔ Honorific epithet"
+  },
+  "attestationHypertype": {
+    "group": "vocabPeople",
+    "label": "Attestation hypertype"
+  },
+  "attestationOccupation": {
+    "group": "links",
+    "label": "Attestation ↔ Occupation"
+  },
+  "attestationRole": {
+    "group": "links",
+    "label": "Attestation ↔ Role"
+  },
+  "attestationSocialRank": {
+    "group": "links",
+    "label": "Attestation ↔ Social rank"
+  },
+  "collaborator": {
+    "group": "archives",
+    "position": 3,
+    "label": "Collaborators"
+  },
+  "communicativeGoal": {
+    "group": "vocabPeople",
+    "label": "Communicative goal"
+  },
+  "communicativeGoalSubtype": {
+    "group": "vocabPeople",
+    "label": "Communicative goal: subtype"
+  },
+  "communicativeGoalType": {
+    "group": "vocabPeople",
+    "label": "Communicative goal: type"
+  },
+  "domicile": {
+    "group": "vocabPeople",
+    "label": "Domicile"
+  },
+  "drawing": {
+    "group": "vocabText",
+    "label": "Drawing"
+  },
+  "education": {
+    "group": "vocabPeople",
+    "label": "Education"
+  },
+  "era": {
+    "group": "vocabText",
+    "label": "Era"
+  },
+  "form": {
+    "group": "vocabText",
+    "label": "Form"
+  },
+  "gender": {
+    "group": "vocabPeople",
+    "label": "Gender"
+  },
+  "genericAgentiveRole": {
+    "group": "vocabPeople",
+    "label": "Generic agentive role"
+  },
+  "genericTextStructure": {
+    "group": "textStructure",
+    "position": 1,
+    "label": "Generic structure"
+  },
+  "genericTextStructureAnnotation": {
+    "group": "textStructure",
+    "position": 2,
+    "label": "Generic structure annotations"
+  },
+  "genericTextStructurePart": {
+    "group": "vocabAnnotation",
+    "label": "Generic text structure part"
+  },
+  "graphType": {
+    "group": "vocabPeople",
+    "label": "Graph type"
+  },
+  "greekLatin": {
+    "group": "vocabPeople",
+    "label": "Greek / Latin"
+  },
+  "handshiftAnnotation": {
+    "group": "annotations",
+    "position": 7,
+    "label": "Handwriting (handshifts)"
+  },
+  "honorificEpithet": {
+    "group": "vocabPeople",
+    "label": "Honorific epithet"
+  },
+  "image": {
+    "group": "records",
+    "label": "Image"
+  },
+  "keyword": {
+    "group": "vocabText",
+    "label": "Keyword"
+  },
+  "language": {
+    "group": "vocabText",
+    "label": "Language"
+  },
+  "languageAnnotation": {
+    "group": "annotations",
+    "position": 6,
+    "label": "Language"
+  },
+  "layoutTextStructure": {
+    "group": "textStructure",
+    "position": 3,
+    "label": "Layout structure"
+  },
+  "layoutTextStructureAnnotation": {
+    "group": "textStructure",
+    "position": 4,
+    "label": "Layout structure annotations"
+  },
+  "layoutTextStructurePart": {
+    "group": "vocabAnnotation",
+    "label": "Layout text structure part"
+  },
+  "level": {
+    "group": "texts",
+    "position": 3,
+    "label": "Levels"
+  },
+  "levelAgentiveRole": {
+    "group": "links",
+    "label": "Level ↔ Agentive role"
+  },
+  "levelCategory": {
+    "group": "vocabPeople",
+    "label": "Level category"
+  },
+  "levelCategoryCategory": {
+    "group": "vocabPeople",
+    "label": "Level category: category"
+  },
+  "levelCategoryHypercategory": {
+    "group": "vocabPeople",
+    "label": "Level category: hypercategory"
+  },
+  "levelCategorySubcategory": {
+    "group": "vocabPeople",
+    "label": "Level category: subcategory"
+  },
+  "levelCommunicativeGoal": {
+    "group": "links",
+    "label": "Level ↔ Communicative goal"
+  },
+  "levelGreekLatin": {
+    "group": "links",
+    "label": "Level ↔ Greek latin"
+  },
+  "levelLevelCategory": {
+    "group": "links",
+    "label": "Level ↔ Level category"
+  },
+  "levelObject": {
+    "group": "links",
+    "label": "Level ↔ Object"
+  },
+  "levelProductionStage": {
+    "group": "links",
+    "label": "Level ↔ Production stage"
+  },
+  "lexisAnnotation": {
+    "group": "annotations",
+    "position": 4,
+    "label": "Lexis"
+  },
+  "location": {
+    "group": "places",
+    "position": 1,
+    "label": "Locations"
+  },
+  "locationRegion": {
+    "group": "links",
+    "label": "Location ↔ Region"
+  },
+  "locationType": {
+    "group": "vocabText",
+    "label": "Location type"
+  },
+  "marginFiller": {
+    "group": "vocabText",
+    "label": "Margin filler"
+  },
+  "marginWriting": {
+    "group": "vocabText",
+    "label": "Margin writing"
+  },
+  "material": {
+    "group": "vocabText",
+    "label": "Material"
+  },
+  "morphoSyntacticalAnnotation": {
+    "group": "annotations",
+    "position": 3,
+    "label": "Syntax"
+  },
+  "morphologyAnnotation": {
+    "group": "annotations",
+    "position": 5,
+    "label": "Morphology"
+  },
+  "object": {
+    "group": "vocabPeople",
+    "label": "Object"
+  },
+  "occupation": {
+    "group": "vocabPeople",
+    "label": "Occupation"
+  },
+  "orthographyAnnotation": {
+    "group": "annotations",
+    "position": 2,
+    "label": "Orthography"
+  },
+  "preservationState": {
+    "group": "vocabText",
+    "label": "Preservation state"
+  },
+  "preservationStatusH": {
+    "group": "vocabText",
+    "label": "Preservation status (H)"
+  },
+  "preservationStatusW": {
+    "group": "vocabText",
+    "label": "Preservation status (W)"
+  },
+  "productionStage": {
+    "group": "vocabPeople",
+    "label": "Production stage"
+  },
+  "project": {
+    "group": "archives",
+    "position": 2,
+    "label": "Projects"
+  },
+  "region": {
+    "group": "places",
+    "position": 2,
+    "label": "Regions"
+  },
+  "revisionStatus": {
+    "group": "vocabText",
+    "label": "Revision status"
+  },
+  "role": {
+    "group": "vocabPeople",
+    "label": "Role"
+  },
+  "script": {
+    "group": "vocabText",
+    "label": "Script"
+  },
+  "socialDistance": {
+    "group": "vocabText",
+    "label": "Social distance"
+  },
+  "socialRank": {
+    "group": "vocabPeople",
+    "label": "Social rank"
+  },
+  "text": {
+    "group": "texts",
+    "position": 1,
+    "label": "Texts"
+  },
+  "textCollaborator": {
+    "group": "links",
+    "label": "Text ↔ Collaborator"
+  },
+  "textFlags": {
+    "group": "records",
+    "label": "Text flags"
+  },
+  "textForm": {
+    "group": "links",
+    "label": "Text ↔ Form"
+  },
+  "textFormat": {
+    "group": "vocabText",
+    "label": "Text format"
+  },
+  "textImage": {
+    "group": "links",
+    "label": "Text ↔ Image"
+  },
+  "textKeyword": {
+    "group": "links",
+    "label": "Text ↔ Keyword"
+  },
+  "textLanguage": {
+    "group": "links",
+    "label": "Text ↔ Language"
+  },
+  "textLocation": {
+    "group": "links",
+    "label": "Text ↔ Location"
+  },
+  "textMaterial": {
+    "group": "links",
+    "label": "Text ↔ Material"
+  },
+  "textPreservationState": {
+    "group": "links",
+    "label": "Text ↔ Preservation state"
+  },
+  "textProject": {
+    "group": "links",
+    "label": "Text ↔ Project"
+  },
+  "textScript": {
+    "group": "links",
+    "label": "Text ↔ Script"
+  },
+  "textSelection": {
+    "group": "records",
+    "label": "Text selections"
+  },
+  "textSocialDistance": {
+    "group": "links",
+    "label": "Text ↔ Social distance"
+  },
+  "textStructureAlignment": {
+    "group": "vocabAnnotation",
+    "label": "Alignment"
+  },
+  "textStructureAnnotationSubtype": {
+    "group": "vocabAnnotation",
+    "label": "Annotation subtype"
+  },
+  "textStructureAnnotationType": {
+    "group": "vocabAnnotation",
+    "label": "Annotation type"
+  },
+  "textStructureAttachedTo": {
+    "group": "vocabAnnotation",
+    "label": "Attached to"
+  },
+  "textStructureAttachmentType": {
+    "group": "vocabAnnotation",
+    "label": "Attachment type"
+  },
+  "textStructureIndentation": {
+    "group": "vocabAnnotation",
+    "label": "Indentation"
+  },
+  "textStructureInformationStatus": {
+    "group": "vocabAnnotation",
+    "label": "Information status"
+  },
+  "textStructureLectionalSigns": {
+    "group": "vocabAnnotation",
+    "label": "Lectional signs"
+  },
+  "textStructureLineation": {
+    "group": "vocabAnnotation",
+    "label": "Lineation"
+  },
+  "textStructureOrientation": {
+    "group": "vocabAnnotation",
+    "label": "Orientation"
+  },
+  "textStructurePagination": {
+    "group": "vocabAnnotation",
+    "label": "Pagination"
+  },
+  "textStructureSeparation": {
+    "group": "vocabAnnotation",
+    "label": "Separation"
+  },
+  "textStructureSpacing": {
+    "group": "vocabAnnotation",
+    "label": "Spacing"
+  },
+  "textStructureSpeechAct": {
+    "group": "vocabAnnotation",
+    "label": "Speech act"
+  },
+  "textStructureStandardForm": {
+    "group": "vocabAnnotation",
+    "label": "Standard form"
+  },
+  "textTranslation": {
+    "group": "records",
+    "label": "Text translation"
+  },
+  "textUrl": {
+    "group": "links",
+    "label": "Text ↔ Url"
+  },
+  "textWritingDirection": {
+    "group": "links",
+    "label": "Text ↔ Writing direction"
+  },
+  "typographyAnnotation": {
+    "group": "annotations",
+    "position": 1,
+    "label": "Typography"
+  },
+  "url": {
+    "group": "records",
+    "label": "URL"
+  },
+  "writingDirection": {
+    "group": "vocabText",
+    "label": "Writing direction"
+  }
+}

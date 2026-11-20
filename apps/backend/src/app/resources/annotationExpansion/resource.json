@@ -15,8 +15,7 @@
   "title": "Annotation expansion",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 9,
+    "group": "vocabAnnotation",
     "label": "Expansion"
   },
   "operations": {

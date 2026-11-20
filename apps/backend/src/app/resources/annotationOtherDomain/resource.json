@@ -15,8 +15,7 @@
   "title": "Annotation other domain",
   "sidebar": {
     "hide": false,
-    "group": "vocabLanguage",
-    "position": 12,
+    "group": "vocabAnnotation",
     "label": "Other: domain"
   },
   "operations": {

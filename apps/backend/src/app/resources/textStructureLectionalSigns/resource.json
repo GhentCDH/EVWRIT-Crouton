@@ -15,8 +15,7 @@
   "title": "Text structure lectional signs",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 8,
+    "group": "vocabAnnotation",
     "label": "Lectional signs"
   },
   "operations": {

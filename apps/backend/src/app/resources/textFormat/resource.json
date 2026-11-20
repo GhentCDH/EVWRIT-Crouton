@@ -15,8 +15,8 @@
   "title": "Text format",
   "sidebar": {
     "hide": false,
-    "group": "description",
-    "position": 3
+    "group": "vocabText",
+    "label": "Text format"
   },
   "operations": {
     "findAll": true,

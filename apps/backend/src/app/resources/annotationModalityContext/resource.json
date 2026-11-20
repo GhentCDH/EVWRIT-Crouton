@@ -15,8 +15,7 @@
   "title": "Annotation modality context",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphoSyntax",
-    "position": 17,
+    "group": "vocabAnnotation",
     "label": "Modality: context"
   },
   "operations": {

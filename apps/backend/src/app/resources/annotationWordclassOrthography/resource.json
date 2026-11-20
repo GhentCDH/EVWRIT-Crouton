@@ -15,8 +15,7 @@
   "title": "Annotation wordclass orthography",
   "sidebar": {
     "hide": false,
-    "group": "vocabOrthography",
-    "position": 9,
+    "group": "vocabAnnotation",
     "label": "Wordclass"
   },
   "operations": {

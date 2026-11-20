@@ -15,8 +15,8 @@
   "title": "Communicative goal",
   "sidebar": {
     "hide": false,
-    "group": "levels",
-    "position": 6
+    "group": "vocabPeople",
+    "label": "Communicative goal"
   },
   "operations": {
     "findAll": true,

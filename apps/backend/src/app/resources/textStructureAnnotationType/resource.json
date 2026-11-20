@@ -15,8 +15,7 @@
   "title": "Text structure annotation type",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 3,
+    "group": "vocabAnnotation",
     "label": "Annotation type"
   },
   "operations": {

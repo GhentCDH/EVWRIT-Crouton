@@ -16,7 +16,8 @@
   "sidebar": {
     "hide": false,
     "group": "annotations",
-    "position": 7
+    "position": 7,
+    "label": "Handwriting (handshifts)"
   },
   "operations": {
     "findAll": {

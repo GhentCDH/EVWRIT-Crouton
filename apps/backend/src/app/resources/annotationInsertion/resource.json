@@ -15,8 +15,7 @@
   "title": "Annotation insertion",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 10,
+    "group": "vocabAnnotation",
     "label": "Insertion"
   },
   "operations": {

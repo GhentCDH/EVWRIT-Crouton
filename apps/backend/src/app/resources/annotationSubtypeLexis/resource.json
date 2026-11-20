@@ -15,8 +15,7 @@
   "title": "Annotation subtype lexis",
   "sidebar": {
     "hide": false,
-    "group": "vocabLexis",
-    "position": 7,
+    "group": "vocabAnnotation",
     "label": "Subtype"
   },
   "operations": {

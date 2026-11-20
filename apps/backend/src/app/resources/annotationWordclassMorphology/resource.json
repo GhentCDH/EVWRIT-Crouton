@@ -15,8 +15,7 @@
   "title": "Annotation wordclass morphology",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphology",
-    "position": 9,
+    "group": "vocabAnnotation",
     "label": "Wordclass"
   },
   "operations": {

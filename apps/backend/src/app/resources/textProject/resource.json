@@ -16,7 +16,6 @@
   "sidebar": {
     "hide": false,
     "group": "links",
-    "position": 20,
     "label": "Text ↔ Project"
   },
   "operations": {

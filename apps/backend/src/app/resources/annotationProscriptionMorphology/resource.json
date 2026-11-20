@@ -15,8 +15,7 @@
   "title": "Annotation proscription morphology",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphology",
-    "position": 5,
+    "group": "vocabAnnotation",
     "label": "Proscription"
   },
   "operations": {

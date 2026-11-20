@@ -15,8 +15,7 @@
   "title": "Annotation other rank",
   "sidebar": {
     "hide": false,
-    "group": "vocabLanguage",
-    "position": 14,
+    "group": "vocabAnnotation",
     "label": "Other: rank"
   },
   "operations": {

@@ -15,8 +15,8 @@
   "title": "Generic agentive role",
   "sidebar": {
     "hide": false,
-    "group": "levels",
-    "position": 10
+    "group": "vocabPeople",
+    "label": "Generic agentive role"
   },
   "operations": {
     "findAll": true,

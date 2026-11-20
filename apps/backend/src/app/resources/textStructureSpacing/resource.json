@@ -15,8 +15,7 @@
   "title": "Text structure spacing",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 13,
+    "group": "vocabAnnotation",
     "label": "Spacing"
   },
   "operations": {

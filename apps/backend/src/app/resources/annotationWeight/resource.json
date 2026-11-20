@@ -15,8 +15,7 @@
   "title": "Annotation weight",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 20,
+    "group": "vocabAnnotation",
     "label": "Weight"
   },
   "operations": {

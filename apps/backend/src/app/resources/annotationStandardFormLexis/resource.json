@@ -15,8 +15,7 @@
   "title": "Annotation standard form lexis",
   "sidebar": {
     "hide": false,
-    "group": "vocabLexis",
-    "position": 6,
+    "group": "vocabAnnotation",
     "label": "Standard form"
   },
   "operations": {

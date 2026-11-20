@@ -15,8 +15,8 @@
   "title": "Agentive role",
   "sidebar": {
     "hide": false,
-    "group": "levels",
-    "position": 9
+    "group": "vocabPeople",
+    "label": "Agentive role"
   },
   "operations": {
     "findAll": true,

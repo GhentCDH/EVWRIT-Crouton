@@ -15,8 +15,8 @@
   "title": "Layout text structure part",
   "sidebar": {
     "hide": false,
-    "group": "textStructure",
-    "position": 5
+    "group": "vocabAnnotation",
+    "label": "Layout text structure part"
   },
   "operations": {
     "findAll": true,

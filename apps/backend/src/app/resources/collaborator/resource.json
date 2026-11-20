@@ -15,8 +15,9 @@
   "title": "Collaborator",
   "sidebar": {
     "hide": false,
-    "group": "texts",
-    "position": 8
+    "group": "archives",
+    "position": 3,
+    "label": "Collaborators"
   },
   "operations": {
     "findAll": true,

@@ -15,8 +15,7 @@
   "title": "Annotation other comments",
   "sidebar": {
     "hide": false,
-    "group": "vocabLanguage",
-    "position": 11,
+    "group": "vocabAnnotation",
     "label": "Other: comments"
   },
   "operations": {

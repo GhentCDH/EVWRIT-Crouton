@@ -15,8 +15,7 @@
   "title": "Text structure indentation",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 6,
+    "group": "vocabAnnotation",
     "label": "Indentation"
   },
   "operations": {

@@ -15,8 +15,7 @@
   "title": "Text structure pagination",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 11,
+    "group": "vocabAnnotation",
     "label": "Pagination"
   },
   "operations": {

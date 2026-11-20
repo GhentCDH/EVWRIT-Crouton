@@ -16,7 +16,6 @@
   "sidebar": {
     "hide": false,
     "group": "links",
-    "position": 15,
     "label": "Text ↔ Keyword"
   },
   "operations": {

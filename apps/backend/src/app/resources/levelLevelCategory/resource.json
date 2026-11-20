@@ -16,7 +16,6 @@
   "sidebar": {
     "hide": false,
     "group": "links",
-    "position": 8,
     "label": "Level ↔ Level category"
   },
   "operations": {

@@ -15,8 +15,7 @@
   "title": "Text structure information status",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 7,
+    "group": "vocabAnnotation",
     "label": "Information status"
   },
   "operations": {

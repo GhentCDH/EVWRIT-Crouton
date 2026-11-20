@@ -15,8 +15,7 @@
   "title": "Url",
   "sidebar": {
     "hide": false,
-    "group": "texts",
-    "position": 5,
+    "group": "records",
     "label": "URL"
   },
   "operations": {

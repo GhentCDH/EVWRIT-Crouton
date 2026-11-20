@@ -15,8 +15,7 @@
   "title": "Annotation codeswitching domain",
   "sidebar": {
     "hide": false,
-    "group": "vocabLanguage",
-    "position": 7,
+    "group": "vocabAnnotation",
     "label": "Code-switching: domain"
   },
   "operations": {

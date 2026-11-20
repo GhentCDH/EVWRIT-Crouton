@@ -15,8 +15,7 @@
   "title": "Annotation subordination form",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphoSyntax",
-    "position": 24,
+    "group": "vocabAnnotation",
     "label": "Subordination: form"
   },
   "operations": {

@@ -15,8 +15,8 @@
   "title": "Age",
   "sidebar": {
     "hide": false,
-    "group": "people",
-    "position": 9
+    "group": "vocabPeople",
+    "label": "Age"
   },
   "operations": {
     "findAll": true,

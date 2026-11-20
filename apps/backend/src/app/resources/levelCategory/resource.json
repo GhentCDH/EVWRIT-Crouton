@@ -15,8 +15,8 @@
   "title": "Level category",
   "sidebar": {
     "hide": false,
-    "group": "levels",
-    "position": 2
+    "group": "vocabPeople",
+    "label": "Level category"
   },
   "operations": {
     "findAll": true,

@@ -15,8 +15,7 @@
   "title": "Annotation formulaicity morphology",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphology",
-    "position": 1,
+    "group": "vocabAnnotation",
     "label": "Formulaicity"
   },
   "operations": {

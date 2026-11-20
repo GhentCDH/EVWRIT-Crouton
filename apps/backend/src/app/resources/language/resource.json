@@ -15,8 +15,8 @@
   "title": "Language",
   "sidebar": {
     "hide": false,
-    "group": "description",
-    "position": 11
+    "group": "vocabText",
+    "label": "Language"
   },
   "operations": {
     "findAll": true,

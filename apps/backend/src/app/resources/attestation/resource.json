@@ -16,7 +16,8 @@
   "sidebar": {
     "hide": false,
     "group": "people",
-    "position": 2
+    "position": 2,
+    "label": "Attestations"
   },
   "operations": {
     "findAll": true,

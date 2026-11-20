@@ -15,8 +15,8 @@
   "title": "Social distance",
   "sidebar": {
     "hide": false,
-    "group": "description",
-    "position": 13
+    "group": "vocabText",
+    "label": "Social distance"
   },
   "operations": {
     "findAll": true,

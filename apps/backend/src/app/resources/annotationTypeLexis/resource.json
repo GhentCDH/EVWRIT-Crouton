@@ -15,8 +15,7 @@
   "title": "Annotation type lexis",
   "sidebar": {
     "hide": false,
-    "group": "vocabLexis",
-    "position": 8,
+    "group": "vocabAnnotation",
     "label": "Type"
   },
   "operations": {

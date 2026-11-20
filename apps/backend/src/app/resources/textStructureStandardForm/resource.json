@@ -15,8 +15,7 @@
   "title": "Text structure standard form",
   "sidebar": {
     "hide": false,
-    "group": "vocabTextStructure",
-    "position": 15,
+    "group": "vocabAnnotation",
     "label": "Standard form"
   },
   "operations": {

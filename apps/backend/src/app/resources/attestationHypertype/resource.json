@@ -15,8 +15,8 @@
   "title": "Attestation hypertype",
   "sidebar": {
     "hide": false,
-    "group": "people",
-    "position": 3
+    "group": "vocabPeople",
+    "label": "Attestation hypertype"
   },
   "operations": {
     "findAll": true,

@@ -15,8 +15,8 @@
   "title": "Generic text structure part",
   "sidebar": {
     "hide": false,
-    "group": "textStructure",
-    "position": 2
+    "group": "vocabAnnotation",
+    "label": "Generic text structure part"
   },
   "operations": {
     "findAll": true,

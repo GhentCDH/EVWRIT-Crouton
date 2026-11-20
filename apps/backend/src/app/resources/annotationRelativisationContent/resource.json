@@ -15,8 +15,7 @@
   "title": "Annotation relativisation content",
   "sidebar": {
     "hide": false,
-    "group": "vocabMorphoSyntax",
-    "position": 19,
+    "group": "vocabAnnotation",
     "label": "Relativisation: content"
   },
   "operations": {

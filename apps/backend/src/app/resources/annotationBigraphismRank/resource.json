@@ -15,8 +15,7 @@
   "title": "Annotation bigraphism rank",
   "sidebar": {
     "hide": false,
-    "group": "vocabLanguage",
-    "position": 4,
+    "group": "vocabAnnotation",
     "label": "Bigraphism: rank"
   },
   "operations": {

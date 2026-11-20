@@ -15,8 +15,7 @@
   "title": "Annotation punctuation",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 14,
+    "group": "vocabAnnotation",
     "label": "Punctuation"
   },
   "operations": {

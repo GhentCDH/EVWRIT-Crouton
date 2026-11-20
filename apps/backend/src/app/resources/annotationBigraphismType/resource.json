@@ -15,8 +15,7 @@
   "title": "Annotation bigraphism type",
   "sidebar": {
     "hide": false,
-    "group": "vocabLanguage",
-    "position": 5,
+    "group": "vocabAnnotation",
     "label": "Bigraphism: type"
   },
   "operations": {

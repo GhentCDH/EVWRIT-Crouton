@@ -16,7 +16,8 @@
   "sidebar": {
     "hide": false,
     "group": "annotations",
-    "position": 3
+    "position": 5,
+    "label": "Morphology"
   },
   "operations": {
     "findAll": {

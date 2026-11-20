@@ -15,8 +15,8 @@
   "title": "Graph type",
   "sidebar": {
     "hide": false,
-    "group": "people",
-    "position": 12
+    "group": "vocabPeople",
+    "label": "Graph type"
   },
   "operations": {
     "findAll": true,

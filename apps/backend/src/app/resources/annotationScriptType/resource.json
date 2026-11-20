@@ -15,8 +15,7 @@
   "title": "Annotation script type",
   "sidebar": {
     "hide": false,
-    "group": "vocabTypography",
-    "position": 16,
+    "group": "vocabAnnotation",
     "label": "Script type"
   },
   "operations": {

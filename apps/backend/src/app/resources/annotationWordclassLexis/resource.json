@@ -15,8 +15,7 @@
   "title": "Annotation wordclass lexis",
   "sidebar": {
     "hide": false,
-    "group": "vocabLexis",
-    "position": 9,
+    "group": "vocabAnnotation",
     "label": "Wordclass"
   },
   "operations": {

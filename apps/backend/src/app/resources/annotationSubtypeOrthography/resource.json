@@ -15,8 +15,7 @@
   "title": "Annotation subtype orthography",
   "sidebar": {
     "hide": false,
-    "group": "vocabOrthography",
-    "position": 7,
+    "group": "vocabAnnotation",
     "label": "Subtype"
   },
   "operations": {
