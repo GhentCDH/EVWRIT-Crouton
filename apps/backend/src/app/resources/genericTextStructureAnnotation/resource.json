@@ -199,12 +199,12 @@
     "genericTextStructure": {
       "hiddenInForm": true,
       "label": "Generic Text Structure",
-      "displayKey": "genericTextStructurePartNumber",
+      "displayKey": "label",
       "relation": {
         "resource": "../genericTextStructure/resource.json",
         "type": "manyToOne",
         "foreignKey": "genericTextStructureId",
-        "displayKey": "genericTextStructurePartNumber"
+        "displayKey": "label"
       }
     },
     "textStructureAnnotationSubtype": {

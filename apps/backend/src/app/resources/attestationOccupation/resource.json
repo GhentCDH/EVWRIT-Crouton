@@ -65,24 +65,34 @@
     },
     "attestation": {
       "hiddenInForm": true,
-      "displayKey": "attestationId",
+      "displayKey": "label",
       "relation": {
         "resource": "../attestation/resource.json",
         "type": "manyToOne",
         "foreignKey": "attestationId",
-        "displayKey": "attestationId"
+        "displayKey": "label"
       }
     },
     "occupation": {
       "hiddenInForm": true,
       "label": "Occupation",
-      "displayKey": "nameGr",
+      "displayKey": "label",
       "relation": {
         "resource": "../occupation/resource.json",
         "type": "manyToOne",
         "foreignKey": "occupationId",
-        "displayKey": "nameGr"
+        "displayKey": "label"
       }
+    }
+  },
+  "layout": {
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "occupation"
+        }
+      ]
     }
   }
 }

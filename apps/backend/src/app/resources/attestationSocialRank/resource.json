@@ -65,12 +65,12 @@
     },
     "attestation": {
       "hiddenInForm": true,
-      "displayKey": "attestationId",
+      "displayKey": "label",
       "relation": {
         "resource": "../attestation/resource.json",
         "type": "manyToOne",
         "foreignKey": "attestationId",
-        "displayKey": "attestationId"
+        "displayKey": "label"
       }
     },
     "socialRank": {
@@ -83,6 +83,16 @@
         "foreignKey": "socialRankId",
         "displayKey": "name"
       }
+    }
+  },
+  "layout": {
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "socialRank"
+        }
+      ]
     }
   }
 }

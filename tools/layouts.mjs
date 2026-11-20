@@ -16,7 +16,14 @@ const concept = ({ form, view, rel = [], tbl }) => ({
 });
 const linkTable = (...ids) => ({ table: { density: 'compact', items: ids.map((id) => ({ id })) } });
 
+const group = (title, ...items) => ({ type: 'group', title, items });
+
 export const COLUMN_LABELS = {
+  ancientPerson: { ancientPersonId: 'ID', tmId: 'TM ID', gender: 'Gender', genderId: 'Gender' },
+  attestation: { attestationId: 'ID', ancientPerson: 'Person', ancientPersonId: 'Person', level: 'Level', levelId: 'Level',
+    attestationHypertype: 'Hypertype', attestationHypertypeId: 'Hypertype', graphType: 'Graph type', graphTypeId: 'Graph type',
+    locationType: 'Domicile type', locationTypeId: 'Domicile type', remarkSocialBackground: 'Social background (remark)',
+    occupationIsOvert: 'Occupation is overt', occupationIsFormer: 'Former occupation', occupationIsCollective: 'Collective occupation' },
   text: { textId: 'EVWRIT ID', tmId: 'TM ID', title: 'Title', era: 'Era', eraId: 'Era', yearBegin: 'Year begin', yearEnd: 'Year end', archive: 'Archive', archiveId: 'Archive' },
   location: { locationId: 'ID', tmId: 'TM ID', locationType: 'Default type', defaultLocationTypeId: 'Default type' },
   textLocation: { isWritten: 'Written', isFound: 'Found', isUncertain: 'Uncertain' },
@@ -42,6 +49,33 @@ export const LAYOUTS = {
   textCollaborator: linkTable('text', 'collaborator'),
   textUrl: linkTable('text', 'url'),
   textKeyword: linkTable('text', 'keyword'),
+  ancientPerson: concept({
+    form: [ro('ancientPersonId'), c('name', 4), c('alias', 3), c('patronymic', 3), c('tmId', 2), c('genderId', 3)],
+    view: [c('ancientPersonId', 2), c('name', 4), c('alias', 3), c('patronymic', 3), c('tmId', 2), c('gender', 3)],
+    rel: ['attestation'],
+    tbl: table([sort('name'), s('alias', 'md'), s('patronymic', 'md'), s('tmId', 'xs'), { id: 'gender', width: 'xs' }]),
+  }),
+  attestation: {
+    form: { container: page, items: [
+      group('Who & where', grid(ro('attestationId'), c('ancientPersonId', 5), c('levelId', 3), c('attestationHypertypeId', 2))),
+      group('Social profile', grid(c('educationId', 3), c('ageId', 3), c('graphTypeId', 3), c('domicileId', 3), c('locationTypeId', 3),
+        c('occupationIsOvert', 3), c('occupationIsFormer', 3), c('occupationIsCollective', 3))),
+      group('Remarks', grid(c('remarkSocialBackground', 6), c('comment', 6))),
+      related('attestationRole', 'attestationOccupation', 'attestationSocialRank', 'attestationHonorificEpithet'),
+    ] },
+    view: { container: page, items: [
+      group('Who & where', grid(c('attestationId', 2), c('ancientPerson', 5), c('level', 3), c('attestationHypertype', 2))),
+      group('Social profile', grid(c('education', 3), c('age', 3), c('graphType', 3), c('domicile', 3), c('locationType', 3),
+        c('occupationIsOvert', 3), c('occupationIsFormer', 3), c('occupationIsCollective', 3))),
+      group('Remarks', grid(c('remarkSocialBackground', 6), c('comment', 6))),
+      related('attestationRole', 'attestationOccupation', 'attestationSocialRank', 'attestationHonorificEpithet'),
+    ] },
+    table: table([{ id: 'ancientPerson' }, { id: 'level' }, { id: 'attestationHypertype', width: 'sm' }, { id: 'education', width: 'md' }, { id: 'graphType', width: 'sm' }]),
+  },
+  attestationRole: linkTable('role'),
+  attestationOccupation: linkTable('occupation'),
+  attestationSocialRank: linkTable('socialRank'),
+  attestationHonorificEpithet: linkTable('honorificEpithet'),
   // Text: table now (Phase 5 completes form/view)
   text: { table: table([s('textId', 'xs'), s('tmId', 'xs'), sort('title'), { id: 'era', width: 'md' }, s('yearBegin', 'xs'), s('yearEnd', 'xs')]) },
 };

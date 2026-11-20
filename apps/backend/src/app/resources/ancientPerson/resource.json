@@ -49,12 +49,14 @@
       "idField": true,
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "label": "ID"
     },
     "tmId": {
       "fieldInput": {
         "type": "number"
-      }
+      },
+      "label": "TM ID"
     },
     "name": {
       "fieldInput": {
@@ -117,5 +119,130 @@
     "labels": [
       "name"
     ]
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "ancientPersonId",
+              "readonly": true,
+              "colspan": 2
+            },
+            {
+              "id": "name",
+              "colspan": 4
+            },
+            {
+              "id": "alias",
+              "colspan": 3
+            },
+            {
+              "id": "patronymic",
+              "colspan": 3
+            },
+            {
+              "id": "tmId",
+              "colspan": 2
+            },
+            {
+              "id": "genderId",
+              "colspan": 3
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Related",
+          "items": [
+            "attestation"
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "ancientPersonId",
+              "colspan": 2
+            },
+            {
+              "id": "name",
+              "colspan": 4
+            },
+            {
+              "id": "alias",
+              "colspan": 3
+            },
+            {
+              "id": "patronymic",
+              "colspan": 3
+            },
+            {
+              "id": "tmId",
+              "colspan": 2
+            },
+            {
+              "id": "gender",
+              "colspan": 3
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Related",
+          "items": [
+            "attestation"
+          ]
+        }
+      ]
+    },
+    "table": {
+      "pageSize": 50,
+      "pageSizes": [
+        20,
+        50,
+        100
+      ],
+      "density": "compact",
+      "rowClick": "edit",
+      "items": [
+        {
+          "id": "name",
+          "sortable": true,
+          "defaultSort": "asc"
+        },
+        {
+          "id": "alias",
+          "sortable": true,
+          "width": "md"
+        },
+        {
+          "id": "patronymic",
+          "sortable": true,
+          "width": "md"
+        },
+        {
+          "id": "tmId",
+          "sortable": true,
+          "width": "xs"
+        },
+        {
+          "id": "gender",
+          "width": "xs"
+        }
+      ]
+    }
   }
 }

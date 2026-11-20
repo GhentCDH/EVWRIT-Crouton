@@ -64,7 +64,8 @@
       "idField": true,
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "label": "ID"
     },
     "levelId": {
       "hiddenInTable": true,
@@ -83,7 +84,7 @@
     },
     "ancientPersonId": {
       "hiddenInTable": true,
-      "label": "Ancient Person",
+      "label": "Person",
       "hiddenInView": true,
       "fieldInput": {
         "type": "autocomplete",
@@ -98,7 +99,7 @@
     },
     "attestationHypertypeId": {
       "hiddenInTable": true,
-      "label": "Attestation Hypertype",
+      "label": "Hypertype",
       "hiddenInView": true,
       "fieldInput": {
         "type": "autocomplete",
@@ -143,7 +144,7 @@
     },
     "locationTypeId": {
       "hiddenInTable": true,
-      "label": "Location Type",
+      "label": "Domicile type",
       "hiddenInView": true,
       "fieldInput": {
         "type": "autocomplete",
@@ -158,7 +159,7 @@
     },
     "graphTypeId": {
       "hiddenInTable": true,
-      "label": "Graph Type",
+      "label": "Graph type",
       "hiddenInView": true,
       "fieldInput": {
         "type": "autocomplete",
@@ -189,7 +190,8 @@
     "remarkSocialBackground": {
       "fieldInput": {
         "type": "string"
-      }
+      },
+      "label": "Social background (remark)"
     },
     "comment": {
       "fieldInput": {
@@ -198,18 +200,24 @@
     },
     "occupationIsOvert": {
       "fieldInput": {
-        "type": "boolean"
-      }
+        "type": "boolean",
+        "defaultValue": null
+      },
+      "label": "Occupation is overt"
     },
     "occupationIsFormer": {
       "fieldInput": {
-        "type": "boolean"
-      }
+        "type": "boolean",
+        "defaultValue": null
+      },
+      "label": "Former occupation"
     },
     "occupationIsCollective": {
       "fieldInput": {
-        "type": "boolean"
-      }
+        "type": "boolean",
+        "defaultValue": null
+      },
+      "label": "Collective occupation"
     },
     "age": {
       "hiddenInForm": true,
@@ -224,18 +232,18 @@
     },
     "ancientPerson": {
       "hiddenInForm": true,
-      "label": "Ancient Person",
-      "displayKey": "name",
+      "label": "Person",
+      "displayKey": "label",
       "relation": {
         "resource": "../ancientPerson/resource.json",
         "type": "manyToOne",
         "foreignKey": "ancientPersonId",
-        "displayKey": "name"
+        "displayKey": "label"
       }
     },
     "attestationHypertype": {
       "hiddenInForm": true,
-      "label": "Attestation Hypertype",
+      "label": "Hypertype",
       "displayKey": "name",
       "relation": {
         "resource": "../attestationHypertype/resource.json",
@@ -268,7 +276,7 @@
     },
     "graphType": {
       "hiddenInForm": true,
-      "label": "Graph Type",
+      "label": "Graph type",
       "displayKey": "name",
       "relation": {
         "resource": "../graphType/resource.json",
@@ -280,17 +288,17 @@
     "level": {
       "hiddenInForm": true,
       "label": "Level",
-      "displayKey": "number",
+      "displayKey": "label",
       "relation": {
         "resource": "../level/resource.json",
         "type": "manyToOne",
         "foreignKey": "levelId",
-        "displayKey": "number"
+        "displayKey": "label"
       }
     },
     "locationType": {
       "hiddenInForm": true,
-      "label": "Location Type",
+      "label": "Domicile type",
       "displayKey": "name",
       "relation": {
         "resource": "../locationType/resource.json",
@@ -373,7 +381,252 @@
   },
   "lookup": {
     "labels": [
-      "attestationId"
+      "comment"
     ]
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "group",
+          "title": "Who & where",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "attestationId",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "ancientPersonId",
+                  "colspan": 5
+                },
+                {
+                  "id": "levelId",
+                  "colspan": 3
+                },
+                {
+                  "id": "attestationHypertypeId",
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Social profile",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "educationId",
+                  "colspan": 3
+                },
+                {
+                  "id": "ageId",
+                  "colspan": 3
+                },
+                {
+                  "id": "graphTypeId",
+                  "colspan": 3
+                },
+                {
+                  "id": "domicileId",
+                  "colspan": 3
+                },
+                {
+                  "id": "locationTypeId",
+                  "colspan": 3
+                },
+                {
+                  "id": "occupationIsOvert",
+                  "colspan": 3
+                },
+                {
+                  "id": "occupationIsFormer",
+                  "colspan": 3
+                },
+                {
+                  "id": "occupationIsCollective",
+                  "colspan": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Remarks",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "remarkSocialBackground",
+                  "colspan": 6
+                },
+                {
+                  "id": "comment",
+                  "colspan": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Related",
+          "items": [
+            "attestationRole",
+            "attestationOccupation",
+            "attestationSocialRank",
+            "attestationHonorificEpithet"
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "group",
+          "title": "Who & where",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "attestationId",
+                  "colspan": 2
+                },
+                {
+                  "id": "ancientPerson",
+                  "colspan": 5
+                },
+                {
+                  "id": "level",
+                  "colspan": 3
+                },
+                {
+                  "id": "attestationHypertype",
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Social profile",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "education",
+                  "colspan": 3
+                },
+                {
+                  "id": "age",
+                  "colspan": 3
+                },
+                {
+                  "id": "graphType",
+                  "colspan": 3
+                },
+                {
+                  "id": "domicile",
+                  "colspan": 3
+                },
+                {
+                  "id": "locationType",
+                  "colspan": 3
+                },
+                {
+                  "id": "occupationIsOvert",
+                  "colspan": 3
+                },
+                {
+                  "id": "occupationIsFormer",
+                  "colspan": 3
+                },
+                {
+                  "id": "occupationIsCollective",
+                  "colspan": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Remarks",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "remarkSocialBackground",
+                  "colspan": 6
+                },
+                {
+                  "id": "comment",
+                  "colspan": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Related",
+          "items": [
+            "attestationRole",
+            "attestationOccupation",
+            "attestationSocialRank",
+            "attestationHonorificEpithet"
+          ]
+        }
+      ]
+    },
+    "table": {
+      "pageSize": 50,
+      "pageSizes": [
+        20,
+        50,
+        100
+      ],
+      "density": "compact",
+      "rowClick": "edit",
+      "items": [
+        {
+          "id": "ancientPerson"
+        },
+        {
+          "id": "level"
+        },
+        {
+          "id": "attestationHypertype",
+          "width": "sm"
+        },
+        {
+          "id": "education",
+          "width": "md"
+        },
+        {
+          "id": "graphType",
+          "width": "sm"
+        }
+      ]
+    }
   }
 }

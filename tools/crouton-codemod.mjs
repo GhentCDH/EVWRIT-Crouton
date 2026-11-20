@@ -101,6 +101,11 @@ const lookups = (models, byModel) => {
         relation: { resource: `../${path.basename(target.dir)}/resource.json`, type: f.list ? 'oneToMany' : 'oneToOne', ...(f.backFk ? { foreignKey: f.backFk } : {}), embed: false } };
       delete cols[f.name].fieldInput;
     }
+    // nullable booleans: start as null, else the create form shows `invalid_union` and blocks saving
+    for (const f of Object.values(m.fields)) {
+      if (f.type !== 'Boolean' || !f.optional || !cols[f.name]) continue;
+      cols[f.name].fieldInput = { type: 'boolean', ...(cols[f.name].fieldInput ?? {}), defaultValue: null };
+    }
     if (targets.has(m.name)) {
       const L = labelOf(m.name);
       const search = L.search.filter((s) => cols[s] || m.fields[s]);
@@ -108,7 +113,7 @@ const lookups = (models, byModel) => {
       j.operations.findAll = { ...opObj(j.operations.findAll), search };
       const filter = uniq([...(opObj(j.operations.findAll).filter ?? []), ...search]);
       j.operations.findAll.filter = filter;
-      j.lookup = { labels: [L.display] };
+      j.lookup = { labels: [L.expr ? (L.search[0] ?? L.labelKey) : L.display] };
     }
     if (writeJson(r.file, j)) changed++;
   }
@@ -152,7 +157,7 @@ const relations = (models, byModel, sidebarMap) => {
       j.operations ??= {};
       for (const op of ['findAll', 'findOne']) {
         const o = opObj(j.operations[op]);
-        o.include = uniq([...(o.include ?? []).filter((x) => typeof x !== 'string' || !relNames.includes(x)), ...relNames]);
+        o.include = uniq([...(o.include ?? []).filter((x) => typeof x !== 'string' || !relNames.includes(x.split('.')[0])), ...relNames]);
         j.operations[op] = o;
       }
     }
@@ -177,16 +182,26 @@ const hooks = (models, byModel, sidebarMap) => {
     if (parent) {
       const others = m2o.filter((f) => f !== parent).map((f) => f.fk);
       const label = (m2o.find((f) => f !== parent)?.name ?? 'item').replace(/([A-Z])/g, ' $1').toLowerCase().trim();
-      const body = `${MARK}\nimport { childOf } from '../../shared/id-alias';\n\nexport default childOf(${JSON.stringify(m.pk)}, ${JSON.stringify(parent.fk)}, { model: ${JSON.stringify(lc(m.name))}, uniqueWith: ${JSON.stringify(others)}, label: ${JSON.stringify(label)}, parentRoute: ${JSON.stringify(byModel[lc(parent.type)]?.json.route ?? byModel[lc(parent.type)]?.json.name)} });\n`;
+      const incL = m2o.filter((f) => LABELS[f.type]?.expr).map((f) => { const T = models[f.type]; return { rel: f.name, table: T.table, pkColumn: T.pkColumn, pkField: T.pk, expr: LABELS[f.type].expr }; });
+      const imp = `import { childOf } from '../../shared/id-alias';${incL.length ? "\nimport { withIncludedLabels } from '../../shared/included-labels';" : ''}`;
+      const body = `${MARK}\n${imp}\n\nexport default childOf(${JSON.stringify(m.pk)}, ${JSON.stringify(parent.fk)}, { model: ${JSON.stringify(lc(m.name))}, uniqueWith: ${JSON.stringify(others)}, label: ${JSON.stringify(label)}, parentRoute: ${JSON.stringify(byModel[lc(parent.type)]?.json.route ?? byModel[lc(parent.type)]?.json.name)}${incL.length ? `, extra: withIncludedLabels(${JSON.stringify(incL)})` : ''} });\n`;
       if (cur !== body) { fs.writeFileSync(f, body); changed++; }
       continue;
     }
     const L = LABELS[m.name];
     const imports = ["import { withIdAlias } from '../../shared/id-alias';"];
     let inner = '';
+    const inc = Object.values(m.fields).filter((f) => f.kind === 'manyToOne' && LABELS[f.type]?.expr).map((f) => {
+      const T = models[f.type]; const TL = LABELS[f.type];
+      return { rel: f.name, table: T.table, pkColumn: T.pkColumn, pkField: T.pk, expr: TL.expr };
+    });
+    if (inc.length) {
+      imports.push("import { withIncludedLabels } from '../../shared/included-labels';");
+      inner = `withIncludedLabels(${JSON.stringify(inc)})`;
+    }
     if (L?.expr) {
       imports.push("import { withComputedLabel } from '../../shared/computed-label';");
-      inner = `withComputedLabel({ table: ${JSON.stringify(m.table)}, pkColumn: ${JSON.stringify(m.pkColumn)}, pkField: ${JSON.stringify(m.pk)}, ${L.field ? `field: ${JSON.stringify(L.field)}, ` : ''}expr: ${JSON.stringify(L.expr)} })`;
+      inner = `withComputedLabel({ table: ${JSON.stringify(m.table)}, pkColumn: ${JSON.stringify(m.pkColumn)}, pkField: ${JSON.stringify(m.pk)}, ${L.field ? `field: ${JSON.stringify(L.field)}, ` : ''}expr: ${JSON.stringify(L.expr)} }${inner ? `, ${inner}` : ''})`;
     }
     if (!m.pkHasDefault) {
       imports.push("import { withNextId } from '../../shared/next-id';");

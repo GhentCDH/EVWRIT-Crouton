@@ -66,22 +66,22 @@
     "agentiveRole": {
       "hiddenInForm": true,
       "label": "Agentive Role",
-      "displayKey": "name",
+      "displayKey": "label",
       "relation": {
         "resource": "../agentiveRole/resource.json",
         "type": "manyToOne",
         "foreignKey": "agentiveRoleId",
-        "displayKey": "name"
+        "displayKey": "label"
       }
     },
     "level": {
       "hiddenInForm": true,
-      "displayKey": "number",
+      "displayKey": "label",
       "relation": {
         "resource": "../level/resource.json",
         "type": "manyToOne",
         "foreignKey": "levelId",
-        "displayKey": "number"
+        "displayKey": "label"
       }
     }
   }

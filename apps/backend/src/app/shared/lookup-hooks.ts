@@ -27,3 +27,16 @@ export const lookupHooks: ResourceHooks = {
 };
 
 export default lookupHooks;
+
+/**
+ * Search a resource through a relation path (crouton 0.1.0 `findAll.search` only accepts own columns):
+ * moves `?q=` into a `<path>:<q>:contains` filter. The path must be in `operations.findAll.filter`.
+ */
+export const qAsFilter = <T>(path: string, params: T): T => {
+  const p = params as unknown as { q?: string; filter?: string | string[] };
+  if (!p?.q) return params;
+  const extra = `${path}:${p.q}:contains`;
+  const filter = p.filter == null ? [extra] : Array.isArray(p.filter) ? [...p.filter, extra] : [p.filter, extra];
+  const { q: _q, ...rest } = p;
+  return { ...(rest as object), filter } as T;
+};

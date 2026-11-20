@@ -76,12 +76,12 @@
     },
     "level": {
       "hiddenInForm": true,
-      "displayKey": "number",
+      "displayKey": "label",
       "relation": {
         "resource": "../level/resource.json",
         "type": "manyToOne",
         "foreignKey": "levelId",
-        "displayKey": "number"
+        "displayKey": "label"
       }
     }
   }

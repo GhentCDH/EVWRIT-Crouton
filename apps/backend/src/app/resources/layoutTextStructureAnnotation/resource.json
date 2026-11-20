@@ -250,12 +250,12 @@
     "layoutTextStructure": {
       "hiddenInForm": true,
       "label": "Layout Text Structure",
-      "displayKey": "layoutTextStructurePartNumber",
+      "displayKey": "label",
       "relation": {
         "resource": "../layoutTextStructure/resource.json",
         "type": "manyToOne",
         "foreignKey": "layoutTextStructureId",
-        "displayKey": "layoutTextStructurePartNumber"
+        "displayKey": "label"
       }
     },
     "textStructureAlignment": {

@@ -65,12 +65,12 @@
     },
     "location": {
       "hiddenInForm": true,
-      "displayKey": "name",
+      "displayKey": "label",
       "relation": {
         "resource": "../location/resource.json",
         "type": "manyToOne",
         "foreignKey": "locationId",
-        "displayKey": "name"
+        "displayKey": "label"
       }
     },
     "region": {

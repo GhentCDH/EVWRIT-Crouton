@@ -66,22 +66,22 @@
     "levelCategory": {
       "hiddenInForm": true,
       "label": "Level Category",
-      "displayKey": "category",
+      "displayKey": "label",
       "relation": {
         "resource": "../levelCategory/resource.json",
         "type": "manyToOne",
         "foreignKey": "levelCategoryId",
-        "displayKey": "category"
+        "displayKey": "label"
       }
     },
     "level": {
       "hiddenInForm": true,
-      "displayKey": "number",
+      "displayKey": "label",
       "relation": {
         "resource": "../level/resource.json",
         "type": "manyToOne",
         "foreignKey": "levelId",
-        "displayKey": "number"
+        "displayKey": "label"
       }
     }
   }

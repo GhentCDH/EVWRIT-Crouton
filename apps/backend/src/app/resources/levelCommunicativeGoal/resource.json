@@ -66,22 +66,22 @@
     "communicativeGoal": {
       "hiddenInForm": true,
       "label": "Communicative Goal",
-      "displayKey": "type",
+      "displayKey": "label",
       "relation": {
         "resource": "../communicativeGoal/resource.json",
         "type": "manyToOne",
         "foreignKey": "communicativeGoalId",
-        "displayKey": "type"
+        "displayKey": "label"
       }
     },
     "level": {
       "hiddenInForm": true,
-      "displayKey": "number",
+      "displayKey": "label",
       "relation": {
         "resource": "../level/resource.json",
         "type": "manyToOne",
         "foreignKey": "levelId",
-        "displayKey": "number"
+        "displayKey": "label"
       }
     }
   }

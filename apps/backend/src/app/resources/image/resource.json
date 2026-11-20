@@ -112,7 +112,8 @@
     },
     "isMeasurable": {
       "fieldInput": {
-        "type": "boolean"
+        "type": "boolean",
+        "defaultValue": null
       }
     },
     "publish": {

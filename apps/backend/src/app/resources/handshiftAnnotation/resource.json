@@ -513,12 +513,12 @@
     "attestation": {
       "hiddenInForm": true,
       "label": "Attestation",
-      "displayKey": "attestationId",
+      "displayKey": "label",
       "relation": {
         "resource": "../attestation/resource.json",
         "type": "manyToOne",
         "foreignKey": "attestationId",
-        "displayKey": "attestationId"
+        "displayKey": "label"
       }
     }
   }

@@ -25,9 +25,10 @@
         "attestedInText"
       ],
       "filter": [
-        "textId",
+        "attestedInText",
         "number",
-        "attestedInText"
+        "text.title",
+        "textId"
       ],
       "include": [
         "text"
@@ -177,7 +178,7 @@
   },
   "lookup": {
     "labels": [
-      "number"
+      "attestedInText"
     ]
   }
 }
