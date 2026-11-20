@@ -1594,6 +1594,15 @@
             "textTranslation",
             "textFlags"
           ]
+        },
+        {
+          "type": "collapse",
+          "title": "Annotations (in context)",
+          "items": [
+            {
+              "component": "TextAnnotations"
+            }
+          ]
         }
       ]
     },
@@ -2022,6 +2031,15 @@
           "items": [
             "textTranslation",
             "textFlags"
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Annotations (in context)",
+          "items": [
+            {
+              "component": "TextAnnotations"
+            }
           ]
         }
       ]

@@ -67,7 +67,7 @@ const labelOf = (o: Record<string, unknown> | null): string | null => {
   return null;
 };
 const humanize = (rel: string) =>
-  rel.replace(/^annotation/, '').replace(/^textStructure/, '').replace(/Ref$/, '').replace(/([A-Z])/g, ' $1').trim().replace(/^./, (c) => c.toUpperCase());
+  rel.replace(/^annotation/, '').replace(/(Orthography|Lexis|Morphology|Typography)$/, '').replace(/^textStructure/, '').replace(/Ref$/, '').replace(/([A-Z])/g, ' $1').trim().replace(/^./, (c) => c.toUpperCase());
 
 /** Annotation tables that reference text_selection, with how each is drawn. */
 const SOURCES = [

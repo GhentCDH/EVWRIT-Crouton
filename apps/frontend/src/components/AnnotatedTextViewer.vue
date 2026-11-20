@@ -37,46 +37,19 @@ import {
   createUnderlineStyle,
   TextLineAdapter,
 } from '@ghentcdh/annotated-text';
-import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
+import { annotationLayers, layerColor, layerName } from '../lib/annotation-layers';
 import { AnnotatedTextViewerProperties, type ViewerAnnotation } from './AnnotatedTextViewer.properties';
 
 const props = defineProps(AnnotatedTextViewerProperties);
 
-// Colours follow the annotated-text EVWRIT demo palette.
-const COLORS: Record<string, string> = {
-  orthography: '#f58231',
-  typography: '#e61919',
-  morpho_syntactical: '#18aa2a',
-  morphology: '#911eb4',
-  lexis: '#f032e6',
-  language: '#1e64c8',
-  handshift: '#9e2a2b',
-  gts: '#6a4c93',
-  gtsa: '#bb4430',
-  lts: '#335c67',
-  ltsa: '#0f8b8d',
-};
-
-const NAMES: Record<string, string> = {
-  orthography: 'Orthography',
-  typography: 'Typography',
-  morpho_syntactical: 'Morpho-syntax',
-  morphology: 'Morphology',
-  lexis: 'Lexis',
-  language: 'Language',
-  handshift: 'Handshift',
-  gts: 'Generic structure',
-  gtsa: 'Generic structure annotation',
-  lts: 'Layout structure',
-  ltsa: 'Layout structure annotation',
-};
-
-const colorOf = (label: string) => COLORS[label] ?? '#666666';
-const nameOf = (label: string) => NAMES[label] ?? label;
+// palette + layer visibility shared with AnnotationContextList
+const colorOf = layerColor;
+const nameOf = layerName;
 
 const containerId = `annotated-text-${Math.random().toString(36).slice(2, 10)}`;
-const visible = reactive<Record<string, boolean>>({});
+const visible = annotationLayers.visible;
 const selected = ref<ViewerAnnotation | null>(null);
 
 const types = computed(() => {
@@ -120,6 +93,7 @@ const render = async () => {
   instance.on('click', (event: unknown) => {
     const e = event as { data?: { annotation?: ViewerAnnotation }; annotation?: ViewerAnnotation };
     selected.value = e.data?.annotation ?? e.annotation ?? null;
+    annotationLayers.selectedKey = selected.value?.id ?? null;
   });
 };
 

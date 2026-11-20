@@ -134,6 +134,7 @@ export const LAYOUTS = {
       col('Materiality (lists)', 'textMaterial', 'textForm', 'textWritingDirection', 'textPreservationState'),
       col('Images & links', 'textImage', 'textUrl'),
       col('Translation & flags', 'textTranslation', 'textFlags'),
+      col('Annotations (in context)', { component: 'TextAnnotations' }),
     ];
     return {
       form: { container: page, items: sections(true) },
@@ -141,6 +142,9 @@ export const LAYOUTS = {
       table: table([s('textId', 'xs'), s('tmId', 'xs'), sort('title'), { id: 'era', width: 'md' }, s('yearBegin', 'xs'), s('yearEnd', 'xs')]),
     };
   })(),
+  annotatedText: {
+    form: { container: page, items: [grid(ro('title', 8), ro('tmId', 2), ro('annotationCount', 2), { id: 'annotatedText', colspan: 12, hideLabel: true }, { id: 'annotationList', colspan: 12, hideLabel: true })] },
+  },
   level: {
     form: { container: page, items: [
       grid(ro('levelId'), c('textId', 5), c('number', 2), c('attestedInText', 3)),

@@ -123,6 +123,43 @@
         },
         "annotationCount"
       ]
+    },
+    "form": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "title",
+              "readonly": true,
+              "colspan": 8
+            },
+            {
+              "id": "tmId",
+              "readonly": true,
+              "colspan": 2
+            },
+            {
+              "id": "annotationCount",
+              "readonly": true,
+              "colspan": 2
+            },
+            {
+              "id": "annotatedText",
+              "colspan": 12,
+              "hideLabel": true
+            },
+            {
+              "id": "annotationList",
+              "colspan": 12,
+              "hideLabel": true
+            }
+          ]
+        }
+      ]
     }
   }
 }
