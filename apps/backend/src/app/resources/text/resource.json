@@ -26,7 +26,8 @@
     },
     "findOne": {
       "include": [
-        "era"
+        "era",
+        "textKeyword"
       ]
     },
     "create": true,
@@ -481,9 +482,22 @@
       "hiddenInView": true
     },
     "textKeyword": {
+      "label": "Keywords",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true
+      "relation": {
+        "resource": "../textKeyword/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId",
+        "displayKey": "keyword.name"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table",
+          "displayKey": "keyword.name"
+        }
+      },
+      "displayKey": "keyword.name"
     },
     "textLanguage": {
       "hiddenInTable": true,
@@ -534,6 +548,83 @@
       "hiddenInTable": true,
       "hiddenInForm": true,
       "hiddenInView": true
+    }
+  },
+  "layout": {
+    "view": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "textId",
+              "label": "EVWRIT ID",
+              "colspan": 2
+            },
+            {
+              "id": "title",
+              "colspan": 4
+            },
+            {
+              "id": "tmId",
+              "label": "TM ID",
+              "colspan": 2
+            },
+            {
+              "id": "era",
+              "colspan": 4
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Keywords",
+          "items": [
+            "textKeyword"
+          ]
+        }
+      ]
+    },
+    "form": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "textId",
+              "label": "EVWRIT ID",
+              "readonly": true,
+              "colspan": 2
+            },
+            {
+              "id": "title",
+              "colspan": 4
+            },
+            {
+              "id": "tmId",
+              "label": "TM ID",
+              "colspan": 2
+            },
+            {
+              "id": "eraId",
+              "colspan": 4
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Keywords",
+          "items": [
+            "textKeyword"
+          ]
+        }
+      ]
     }
   }
 }

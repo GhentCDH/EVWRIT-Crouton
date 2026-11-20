@@ -20,8 +20,16 @@
     "label": "Text ↔ Keyword"
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "include": [
+        "keyword"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "keyword"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -37,19 +45,31 @@
     "textId": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "hiddenInView": true
     },
     "keywordId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/keyword/resource.json",
+          "labelKey": "name",
+          "valueKey": "keywordId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "keyword": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "displayKey": "name",
+      "relation": {
+        "resource": "../keyword/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "keywordId",
+        "displayKey": "name"
+      }
     },
     "text": {
       "hiddenInTable": true,

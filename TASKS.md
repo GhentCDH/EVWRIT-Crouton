@@ -64,7 +64,7 @@
 - [x] 0.3 Spike: does regeneration overwrite edits? On `R/era` and `R/text`, add a label, a relation, `lookup`, `layout.form` and `sidebar`. Run `crouton update resources --skip-pull`, then `git diff`. Also check `schema.prisma` renames and migrations. Write the regeneration rule into project.md. — verify: the surviving keys are recorded
 - [x] 0.4 Spike: lookup select (text → era): `lookup.labels` on era, plus a manyToOne `relation` and `fieldInput.type:"select"`, plus `include`. — verify: the Era dropdown on the edit form of `min(text_id)`; save; `text.era_id` changes in psql; the table shows the name; revert
 - [x] 0.5 Spike: large-lookup autocomplete (location, 3,288 rows) with server-side search. — verify: typing "Oxy" lists Oxyrhynchus in about 1 s, and the request is filtered
-- [ ] 0.6 Spike: many-to-many through an explicit join table (`text__keyword`): a oneToMany sub-table on text with a keyword select inside, and textId filled from the parent. Also try `type:manyToMany`. — verify: add/remove a keyword, the `text__keyword` row appears/disappears; a duplicate shows an error, not a 500
+- [x] 0.6 Spike: many-to-many through an explicit join table (`text__keyword`): a oneToMany sub-table on text with a keyword select inside, and textId filled from the parent. Also try `type:manyToMany`. — verify: add/remove a keyword, the `text__keyword` row appears/disappears; a duplicate shows an error, not a 500
 - [ ] 0.7 Spike: relations with no DB FK (`text.archive_id`, `text__project.text_id`, `text_translation.text_id`) via a Prisma-only relation field. Confirm it creates no migration and survives regeneration. Fallbacks: user-approved FK SQL after an orphan check, or a custom component. — verify: decision recorded; `\d text__project` is unchanged
 - [ ] 0.8 Id hook: `apps/backend/src/app/shared/next-id.ts` (`pg_advisory_xact_lock(hashtext(table))` + `max(id)+1`), wired from `hooks.ts`. First check whether the create schema requires the id and whether `beforeWrite` runs before validation. Test on archive. — verify: create an archive in the UI, `max(archive_id)` +1; delete it through the UI
 - [ ] 0.9 Spike: custom component inside `layout.view` (does it receive the record id?), opening crouton's edit modal for another resource, and click/selection events in annotated-text 1.3.1. — verify: a throwaway Probe component; result in Log; Probe removed
@@ -93,6 +93,9 @@
 - [ ] 1.3 `--relations`: wire every manyToOne FK from `schema.prisma` (select vs autocomplete based on `tools/lookup-sizes.json`), add includes, and unhide FKs. The misspelled `annotation_modality_for_id` is labelled "Modality form". — verify: `node tools/check-fk-wiring.mjs` reports 0; validate passes
 - [ ] 1.4 Idempotency: codemod ×2, update `--skip-pull`, codemod again. — verify: `git diff --stat` is empty
 - [ ] 1.5 Read-only `tools/sql/vocab-quality.sql` ('null', empty, case and near-duplicates). — verify: output goes under ## Discovered
+- 120 of 180 id sequences were behind max(id) in the test dump → every default-id insert failed (500). Fixed by `db/sql/sync-sequences.sql` (user-approved); must be re-run after the QAS dump.
+- `pnpm typecheck` fails in the scaffold itself (Nx typescript-sync: no root tsconfig.json; tsc: rootDir vs generated types, `title` not in CroutonAppConfig). Baseline problem, not ours. Interim check: `cd apps/backend && npx tsc --noEmit | grep -E 'src/app/(shared|resources/[^/]+/hooks)'` must be empty. Fixing the scaffold typecheck = new task 10.0.
+- Crouton UI does not show the 409 message from a sub-resource create (dialog just stays open). Candidate crouton issue / later custom toast.
 
 ## Phase 2 — Place (parallel)
 Files: `R/location`, `R/locationRegion`, `R/region`, `R/locationType`
@@ -208,6 +211,7 @@ Files: `R/handshiftAnnotation`
 - [ ] 9.2 Purple margin bar over the hand's line range in the workbench, which opens the edit form. — verify: visual check + the form opens
 
 ## Phase 10 — Final verification
+- [ ] 10.0 Make `pnpm typecheck` work (root tsconfig for Nx sync, rootDir/paths for generated types, CroutonAppConfig title) — verify: exit 0
 - [ ] 10.1 validate + typecheck + lint pass
 - [ ] 10.2 Regeneration drill: update `--skip-pull` + `codemod --all` → `git diff --stat` is empty
 - [ ] 10.3 Walkthrough in the research order (metadata/people → levels → materiality → structure → hands → annotations) on a text chosen by SQL, with psql per step; tick Done-means with evidence in the Log
@@ -222,6 +226,7 @@ Files: `R/handshiftAnnotation`
 - Deferred: create annotation from a selection; "fix anchor" offset rewriting; vocabulary merges.
 
 ## Blocked on user
+- (resolved 2026-11-20) Sequence sync approved and run: `db/sql/sync-sequences.sql` (133 sequences; idempotent; re-run after every dump).
 - 0.7 FK constraints, only if the Prisma-only relation fails.
 
 ## Unconfirmed
@@ -241,3 +246,8 @@ Files: `R/handshiftAnnotation`
   - Crouton bug worked around: crouton-vue resolves the current label with `?filter=eraId:1:eq`, crouton-api has no `eq` operator → falls back to `contains` on an Int → Prisma 500. `lookup-hooks.ts` beforeFindAll rewrites `f:v:eq` → `f:[v]:in`. (Candidate crouton issue.)
 - Dev loop fix: nodemon `exec` now uses `exec tsx` + `signal: SIGTERM` + `delay`, so hot reload no longer leaves the old server on :3000 (EADDRINUSE). Verified: 3 reloads, 0 errors.
 - 0.5 Location (3,288 rows) autocomplete on textLocation.locationId with the 0.4 pattern: typing "Oxy" lists Oxyryncha/Oxyrynchos/Oxyrynchites/Oxyrhynchus in ~0.6 s via server-side `?q=` (API ~20 ms); current value shows as "Egypt". Needs `findAll.search:["name"]` on the target.
+- 0.6 Many-to-many through explicit join table (text__keyword) WORKS as a oneToMany sub-table, verified on text 60: added "Jar" → POST /api/text/60/textKeyword 201 → row (18,60,4) in psql; duplicate → 409 "This keyword is already linked."; deleted via table trash + "Ok" → row gone. Recipe:
+  - Parent (text): column `textKeyword` = `relation{oneToMany, resource:"../textKeyword/resource.json", foreignKey:"textId"}` + `fieldInput{type:"relation", options:{display:"table"}}` (chips mode shows no labels — options.displayKey is not passed through); `findOne.include += textKeyword`. Parent needs `hooks.ts` = `withIdAlias('<pk>')` (shared/id-alias.ts): crouton-vue's relation control checks `formValues.id` (hard-coded) → without it "Create first the main object…". With an explicit `layout.form`, the PK must be in the layout too (read-only item).
+  - Child (textKeyword): FK to the lookup wired with the 0.4 autocomplete pattern; parent FK `textId` hidden but creatable; `textKeyword/hooks.ts` = `childOf('textKeywordId','textId',{model:'textKeyword', uniqueWith:['keywordId'], label:'keyword'})`. Sub-resource hooks in `text/hooks/textKeyword.ts` were NOT loaded; the child's own `hooks.ts` is.
+  - Page mode: `layout.view/form.container.mode:"page"` gives full-width pages (part of 0.13). The URL `?id=&event=view` does not open a record on direct load.
+  - `type:"manyToMany"` not tried: Prisma has no implicit m2m here (explicit join models), so it does not apply.
