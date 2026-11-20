@@ -84,5 +84,15 @@
         "displayKey": "name"
       }
     }
+  },
+  "layout": {
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "writingDirection"
+        }
+      ]
+    }
   }
 }

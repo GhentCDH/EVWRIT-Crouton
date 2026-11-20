@@ -49,7 +49,8 @@
       "idField": true,
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "label": "ID"
     },
     "textId": {
       "hiddenInTable": true,
@@ -69,12 +70,15 @@
     "number": {
       "fieldInput": {
         "type": "number"
-      }
+      },
+      "label": "Level",
+      "type": "integer"
     },
     "attestedInText": {
       "fieldInput": {
         "type": "string"
-      }
+      },
+      "label": "Attested in text"
     },
     "attestation": {
       "hiddenInTable": true,

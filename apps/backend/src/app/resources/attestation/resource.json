@@ -203,21 +203,39 @@
         "type": "boolean",
         "defaultValue": null
       },
-      "label": "Occupation is overt"
+      "label": "Occupation is overt",
+      "type": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
     },
     "occupationIsFormer": {
       "fieldInput": {
         "type": "boolean",
         "defaultValue": null
       },
-      "label": "Former occupation"
+      "label": "Former occupation",
+      "type": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
     },
     "occupationIsCollective": {
       "fieldInput": {
         "type": "boolean",
         "defaultValue": null
       },
-      "label": "Collective occupation"
+      "label": "Collective occupation",
+      "type": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
     },
     "age": {
       "hiddenInForm": true,

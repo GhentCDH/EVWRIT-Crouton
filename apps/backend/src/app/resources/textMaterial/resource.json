@@ -84,5 +84,15 @@
         "displayKey": "title"
       }
     }
+  },
+  "layout": {
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "material"
+        }
+      ]
+    }
   }
 }

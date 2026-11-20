@@ -56,7 +56,13 @@
       "fieldInput": {
         "type": "number"
       },
-      "label": "TM ID"
+      "label": "TM ID",
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
     },
     "name": {
       "fieldInput": {

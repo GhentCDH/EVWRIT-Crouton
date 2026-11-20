@@ -22,7 +22,7 @@ for (const m of Object.values(parsePrisma())) {
     if (f.kind !== 'manyToOne') continue;
     total++;
     const c = j.columns?.[f.fk] ?? {};
-    const parentFk = map[j.name]?.group === 'links' && m.name.startsWith(f.type);
+    const parentFk = (map[j.name]?.group === 'links' && m.name.startsWith(f.type)) || /@unique\b/.test(m.fields[f.fk]?.attrs ?? '');
     if (KEEP_HIDDEN_FK.has(f.fk) || parentFk) {
       if (parentFk && (c.creatable === false || c.updatable === false)) bad.push(`${j.name}.${f.fk}: parent FK not creatable`); else hidden++;
       continue;

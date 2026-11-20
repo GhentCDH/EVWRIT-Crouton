@@ -61,7 +61,13 @@
       "fieldInput": {
         "type": "number"
       },
-      "label": "TM ID"
+      "label": "TM ID",
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
     },
     "defaultLocationTypeId": {
       "hiddenInTable": true,

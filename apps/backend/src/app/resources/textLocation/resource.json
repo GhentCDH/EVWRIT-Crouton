@@ -65,21 +65,27 @@
     },
     "isWritten": {
       "fieldInput": {
-        "type": "boolean"
+        "type": "boolean",
+        "defaultValue": false
       },
-      "label": "Written"
+      "label": "Written",
+      "type": "boolean"
     },
     "isFound": {
       "fieldInput": {
-        "type": "boolean"
+        "type": "boolean",
+        "defaultValue": false
       },
-      "label": "Found"
+      "label": "Found",
+      "type": "boolean"
     },
     "isUncertain": {
       "fieldInput": {
-        "type": "boolean"
+        "type": "boolean",
+        "defaultValue": false
       },
-      "label": "Uncertain"
+      "label": "Uncertain",
+      "type": "boolean"
     },
     "location": {
       "hiddenInForm": true,

@@ -54,19 +54,22 @@
           "storeValue": true,
           "clearable": true
         }
-      }
+      },
+      "hiddenInForm": true
     },
     "needsAttention": {
       "fieldInput": {
         "type": "boolean",
         "defaultValue": false
-      }
+      },
+      "type": "boolean"
     },
     "reviewDone": {
       "fieldInput": {
         "type": "boolean",
         "defaultValue": false
-      }
+      },
+      "type": "boolean"
     },
     "text": {
       "hiddenInForm": true,
@@ -78,6 +81,19 @@
         "foreignKey": "textId",
         "displayKey": "title"
       }
+    }
+  },
+  "layout": {
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "needsAttention"
+        },
+        {
+          "id": "reviewDone"
+        }
+      ]
     }
   }
 }

@@ -42,7 +42,13 @@ export const KEEP_HIDDEN_FK = new Set(['textSelectionId']);
 // Back-relation columns shown as editable sub-tables (resource name -> column -> label).
 // Everything else stays `embed:false` and hidden.
 export const SUBTABLES = {
-  text: { textKeyword: 'Keywords', textProject: 'Projects' },
+  text: {
+    level: 'Levels', textLocation: 'Places (written / found)',
+    textKeyword: 'Keywords', textProject: 'Projects', textLanguage: 'Languages', textScript: 'Scripts',
+    textSocialDistance: 'Social distance', textCollaborator: 'Collaborators',
+    textMaterial: 'Material', textForm: 'Form', textWritingDirection: 'Writing direction', textPreservationState: 'Preservation state',
+    textImage: 'Images', textUrl: 'Links', textTranslation: 'Translation', textFlags: 'Flags',
+  },
   location: { locationRegion: 'Regions', textLocation: 'Texts (written / found here)' },
   region: { locationRegion: 'Locations' },
   archive: { text: 'Texts' },

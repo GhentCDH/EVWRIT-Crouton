@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parsePrisma, scalars } from './prisma-model.mjs';
 import { LABELS, DEFAULT_LABEL, KEEP_HIDDEN_FK, SUBTABLES } from './codemod-config.mjs';
-import { LAYOUTS, COLUMN_LABELS } from './layouts.mjs';
+import { LAYOUTS, COLUMN_LABELS, COLUMN_PROPS } from './layouts.mjs';
 
 const RES = 'apps/backend/src/app/resources';
 const args = new Set(process.argv.slice(2));
@@ -102,9 +102,21 @@ const lookups = (models, byModel) => {
       delete cols[f.name].fieldInput;
     }
     // nullable booleans: start as null, else the create form shows `invalid_union` and blocks saving
+    // explicit scalar types: crouton's sub-resource schemas (/<parent>/<child>/schemas) otherwise type
+    // Boolean/Int/Float columns as "string" (minLength 1) and the create form can never be saved
+    const fkCols = new Set(Object.values(m.fields).filter((g) => g.fk).map((g) => g.fk));
     for (const f of Object.values(m.fields)) {
-      if (f.type !== 'Boolean' || !f.optional || !cols[f.name]) continue;
-      cols[f.name].fieldInput = { type: 'boolean', ...(cols[f.name].fieldInput ?? {}), defaultValue: null };
+      if (f.isRelation || f.name === m.pk || fkCols.has(f.name) || !cols[f.name]) continue;
+      const t = { Boolean: 'boolean', Int: 'integer', BigInt: 'integer', Float: 'number', Decimal: 'number' }[f.type];
+      if (!t) continue;
+      cols[f.name].type = f.optional ? { type: [t, 'null'] } : t;
+    }
+    // booleans: start with the DB default (or null when nullable), else crouton leaves them undefined and blocks Save
+    for (const f of Object.values(m.fields)) {
+      if (f.type !== 'Boolean' || !cols[f.name]) continue;
+      const def = /@default\((true|false)\)/.exec(f.attrs)?.[1];
+      const dv = def != null ? def === 'true' : f.optional ? null : false;
+      cols[f.name].fieldInput = { type: 'boolean', ...(cols[f.name].fieldInput ?? {}), defaultValue: dv };
     }
     if (targets.has(m.name)) {
       const L = labelOf(m.name);
@@ -136,7 +148,7 @@ const relations = (models, byModel, sidebarMap) => {
       if (!target) { console.warn(`relations: no resource for ${f.type} (${j.name}.${f.name})`); continue; }
       const L = labelOf(f.type);
       const route = target.json.route ?? target.json.name;
-      const parentFk = isLink && m.name.startsWith(f.type);
+      const parentFk = (isLink && m.name.startsWith(f.type)) || /@unique\b/.test(m.fields[f.fk]?.attrs ?? '');
       const fkCol = cols[f.fk] ?? {};
       if (KEEP_HIDDEN_FK.has(f.fk) || parentFk) {
         cols[f.fk] = { ...fkCol, hiddenInTable: true, hiddenInForm: true, hiddenInView: true };
@@ -178,10 +190,12 @@ const hooks = (models, byModel, sidebarMap) => {
     if (cur && !cur.includes(MARK) && cur.trim() !== LOOKUP_REEXPORT) { kept.push(r.json.name); continue; }
     const isLink = sidebarMap[r.json.name]?.group === 'links';
     const m2o = Object.values(m.fields).filter((f) => f.kind === 'manyToOne');
-    const parent = isLink ? m2o.find((f) => m.name.startsWith(f.type)) : null;
+    // one-per-parent records (FK column marked @unique, e.g. text_translation.text_id) behave like link children
+    const uniqueFk = !isLink ? Object.values(m.fields).find((f) => !f.isRelation && /@unique\b/.test(f.attrs) && m2o.some((r) => r.fk === f.name)) : null;
+    const parent = isLink ? m2o.find((f) => m.name.startsWith(f.type)) : uniqueFk ? m2o.find((r) => r.fk === uniqueFk.name) : null;
     if (parent) {
-      const others = m2o.filter((f) => f !== parent).map((f) => f.fk);
-      const label = (m2o.find((f) => f !== parent)?.name ?? 'item').replace(/([A-Z])/g, ' $1').toLowerCase().trim();
+      const others = uniqueFk ? [] : m2o.filter((f) => f !== parent).map((f) => f.fk);
+      const label = uniqueFk ? lc(m.name).replace(/^text/, '').toLowerCase() : (m2o.find((f) => f !== parent)?.name ?? 'item').replace(/([A-Z])/g, ' $1').toLowerCase().trim();
       const incL = m2o.filter((f) => LABELS[f.type]?.expr).map((f) => { const T = models[f.type]; return { rel: f.name, table: T.table, pkColumn: T.pkColumn, pkField: T.pk, expr: LABELS[f.type].expr }; });
       const imp = `import { childOf } from '../../shared/id-alias';${incL.length ? "\nimport { withIncludedLabels } from '../../shared/included-labels';" : ''}`;
       const body = `${MARK}\n${imp}\n\nexport default childOf(${JSON.stringify(m.pk)}, ${JSON.stringify(parent.fk)}, { model: ${JSON.stringify(lc(m.name))}, uniqueWith: ${JSON.stringify(others)}, label: ${JSON.stringify(label)}, parentRoute: ${JSON.stringify(byModel[lc(parent.type)]?.json.route ?? byModel[lc(parent.type)]?.json.name)}${incL.length ? `, extra: withIncludedLabels(${JSON.stringify(incL)})` : ''} });\n`;
@@ -219,7 +233,13 @@ const layouts = () => {
     const j = readJson(f);
     const L = LAYOUTS[j.name];
     const labels = COLUMN_LABELS[j.name];
-    if (!L && !labels) continue;
+    const props = COLUMN_PROPS[j.name];
+    if (!L && !labels && !props) continue;
+    for (const [col, extra] of Object.entries(props ?? {})) {
+      if (!j.columns?.[col]) continue;
+      const cur = j.columns[col];
+      j.columns[col] = { ...cur, ...extra, ...(extra.fieldInput ? { fieldInput: { ...(cur.fieldInput ?? {}), ...extra.fieldInput, options: { ...(cur.fieldInput?.options ?? {}), ...(extra.fieldInput.options ?? {}) } } } : {}) };
+    }
     if (L) j.layout = { ...(j.layout ?? {}), ...L };
     for (const [col, label] of Object.entries(labels ?? {})) if (j.columns?.[col]) j.columns[col].label = label;
     if (writeJson(f, j)) changed++;

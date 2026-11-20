@@ -43,6 +43,20 @@
       "include": [
         "textKeyword",
         "textProject",
+        "level",
+        "textCollaborator",
+        "textForm",
+        "textImage",
+        "textLanguage",
+        "textLocation",
+        "textMaterial",
+        "textPreservationState",
+        "textScript",
+        "textSocialDistance",
+        "textUrl",
+        "textWritingDirection",
+        "textFlags",
+        "textTranslation",
         "drawing",
         "era",
         "marginFiller",
@@ -71,7 +85,13 @@
       "fieldInput": {
         "type": "number"
       },
-      "label": "TM ID"
+      "label": "TM ID",
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
     },
     "archiveId": {
       "fieldInput": {
@@ -96,23 +116,42 @@
     },
     "text": {
       "fieldInput": {
-        "type": "string"
-      }
+        "type": "textarea",
+        "options": {
+          "disabledWhen": {
+            "field": "textId",
+            "exists": true
+          }
+        }
+      },
+      "label": "Text (edition)"
     },
     "textLemmas": {
       "fieldInput": {
-        "type": "string"
-      }
+        "type": "string",
+        "defaultValue": " ",
+        "options": {}
+      },
+      "label": "Lemmas",
+      "required": false
     },
     "textScrubbed": {
       "fieldInput": {
-        "type": "string"
-      }
+        "type": "string",
+        "defaultValue": " ",
+        "options": {}
+      },
+      "label": "Text (scrubbed)",
+      "required": false
     },
     "textEdited": {
       "fieldInput": {
-        "type": "string"
-      }
+        "type": "string",
+        "defaultValue": " ",
+        "options": {}
+      },
+      "label": "Text (edited)",
+      "required": false
     },
     "comment": {
       "fieldInput": {
@@ -131,8 +170,10 @@
     },
     "noKnownTranslation": {
       "fieldInput": {
-        "type": "boolean"
-      }
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
     },
     "archeologicalContext": {
       "fieldInput": {
@@ -156,25 +197,42 @@
     },
     "apparatus": {
       "fieldInput": {
-        "type": "string"
-      }
+        "type": "string",
+        "defaultValue": " ",
+        "options": {}
+      },
+      "required": false
     },
     "yearBegin": {
       "fieldInput": {
         "type": "number"
       },
-      "label": "Year begin"
+      "label": "Year begin",
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
     },
     "yearEnd": {
       "fieldInput": {
         "type": "number"
       },
-      "label": "Year end"
+      "label": "Year end",
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
     },
     "dateUncertain": {
       "fieldInput": {
-        "type": "boolean"
-      }
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
     },
     "eraId": {
       "label": "Era",
@@ -194,61 +252,127 @@
     "marginTop": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "marginBottom": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "marginLeft": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "marginRight": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "countLinesAuto": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "countWords": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "linesMin": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "linesMax": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "columnsMin": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "columnsMax": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "width": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "preservationStatusWId": {
       "hiddenInTable": true,
-      "label": "Preservation Status W",
+      "label": "Preservation (width)",
       "hiddenInView": true,
       "fieldInput": {
         "type": "autocomplete",
@@ -264,11 +388,17 @@
     "height": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "preservationStatusHId": {
       "hiddenInTable": true,
-      "label": "Preservation Status H",
+      "label": "Preservation (height)",
       "hiddenInView": true,
       "fieldInput": {
         "type": "autocomplete",
@@ -284,44 +414,89 @@
     "lettersPerLineAuto": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "lettersPerLineMin": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "lettersPerLineMax": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "isRecto": {
       "fieldInput": {
         "type": "boolean",
         "defaultValue": null
+      },
+      "label": "Recto",
+      "type": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       }
     },
     "isVerso": {
       "fieldInput": {
         "type": "boolean",
         "defaultValue": null
+      },
+      "label": "Verso",
+      "type": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       }
     },
     "isTransversaCharta": {
       "fieldInput": {
         "type": "boolean",
         "defaultValue": null
+      },
+      "label": "Transversa charta",
+      "type": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       }
     },
     "interlinearSpace": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "revisionStatusId": {
       "hiddenInTable": true,
-      "label": "Revision Status",
+      "label": "Revision status",
       "hiddenInView": true,
       "fieldInput": {
         "type": "autocomplete",
@@ -336,7 +511,7 @@
     },
     "textFormatId": {
       "hiddenInTable": true,
-      "label": "Text Format",
+      "label": "Format",
       "hiddenInView": true,
       "fieldInput": {
         "type": "autocomplete",
@@ -351,12 +526,20 @@
     },
     "textFormatUncertain": {
       "fieldInput": {
-        "type": "boolean"
-      }
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
     },
     "kollesis": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "kollesisDir": {
@@ -366,19 +549,29 @@
     },
     "kollesisUncertain": {
       "fieldInput": {
-        "type": "boolean"
-      }
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
     },
     "tomosSynkollesimos": {
       "fieldInput": {
         "type": "boolean",
         "defaultValue": null
+      },
+      "type": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       }
     },
     "tomosSynkollesimosUncertain": {
       "fieldInput": {
-        "type": "boolean"
-      }
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
     },
     "dimension": {
       "fieldInput": {
@@ -389,6 +582,12 @@
       "fieldInput": {
         "type": "boolean",
         "defaultValue": null
+      },
+      "type": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       }
     },
     "imageStatus": {
@@ -403,13 +602,17 @@
     },
     "writingDirectionUncertain": {
       "fieldInput": {
-        "type": "boolean"
-      }
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
     },
     "rectoVersoUncertain": {
       "fieldInput": {
-        "type": "boolean"
-      }
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
     },
     "created": {
       "hiddenInTable": true,
@@ -435,46 +638,95 @@
     "revisionStatus": {
       "fieldInput": {
         "type": "string"
-      }
+      },
+      "label": "Revision status (legacy text)"
     },
     "arabicRelative": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "greekRelative": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "latinRelative": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "copticRelative": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "arabicAbsolute": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "greekAbsolute": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "latinAbsolute": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "copticAbsolute": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
       }
     },
     "drawingId": {
@@ -494,7 +746,7 @@
     },
     "marginFillerId": {
       "hiddenInTable": true,
-      "label": "Margin Filler",
+      "label": "Margin filler",
       "hiddenInView": true,
       "fieldInput": {
         "type": "autocomplete",
@@ -509,7 +761,7 @@
     },
     "marginWritingId": {
       "hiddenInTable": true,
-      "label": "Margin Writing",
+      "label": "Writing in margin",
       "hiddenInView": true,
       "fieldInput": {
         "type": "autocomplete",
@@ -523,14 +775,18 @@
       }
     },
     "level": {
+      "label": "Levels",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../level/resource.json",
         "type": "oneToMany",
-        "foreignKey": "textId",
-        "embed": false
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "drawing": {
@@ -557,7 +813,7 @@
     },
     "marginFiller": {
       "hiddenInForm": true,
-      "label": "Margin Filler",
+      "label": "Margin filler",
       "displayKey": "name",
       "relation": {
         "resource": "../marginFiller/resource.json",
@@ -568,7 +824,7 @@
     },
     "marginWriting": {
       "hiddenInForm": true,
-      "label": "Margin Writing",
+      "label": "Writing in margin",
       "displayKey": "name",
       "relation": {
         "resource": "../marginWriting/resource.json",
@@ -579,7 +835,7 @@
     },
     "preservationStatusH": {
       "hiddenInForm": true,
-      "label": "Preservation Status H",
+      "label": "Preservation (height)",
       "displayKey": "name",
       "relation": {
         "resource": "../preservationStatusH/resource.json",
@@ -590,7 +846,7 @@
     },
     "preservationStatusW": {
       "hiddenInForm": true,
-      "label": "Preservation Status W",
+      "label": "Preservation (width)",
       "displayKey": "name",
       "relation": {
         "resource": "../preservationStatusW/resource.json",
@@ -601,7 +857,7 @@
     },
     "revisionStatusRef": {
       "hiddenInForm": true,
-      "label": "Revision Status",
+      "label": "Revision status",
       "displayKey": "name",
       "relation": {
         "resource": "../revisionStatus/resource.json",
@@ -612,7 +868,7 @@
     },
     "textFormat": {
       "hiddenInForm": true,
-      "label": "Text Format",
+      "label": "Format",
       "displayKey": "name",
       "relation": {
         "resource": "../textFormat/resource.json",
@@ -622,36 +878,48 @@
       }
     },
     "textCollaborator": {
+      "label": "Collaborators",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textCollaborator/resource.json",
         "type": "oneToMany",
-        "foreignKey": "textId",
-        "embed": false
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "textForm": {
+      "label": "Form",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textForm/resource.json",
         "type": "oneToMany",
-        "foreignKey": "textId",
-        "embed": false
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "textImage": {
+      "label": "Images",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textImage/resource.json",
         "type": "oneToMany",
-        "foreignKey": "textId",
-        "embed": false
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "textKeyword": {
@@ -670,102 +938,138 @@
       }
     },
     "textLanguage": {
+      "label": "Languages",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textLanguage/resource.json",
         "type": "oneToMany",
-        "foreignKey": "textId",
-        "embed": false
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "textLocation": {
+      "label": "Places (written / found)",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textLocation/resource.json",
         "type": "oneToMany",
-        "foreignKey": "textId",
-        "embed": false
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "textMaterial": {
+      "label": "Material",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textMaterial/resource.json",
         "type": "oneToMany",
-        "foreignKey": "textId",
-        "embed": false
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "textPreservationState": {
+      "label": "Preservation state",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textPreservationState/resource.json",
         "type": "oneToMany",
-        "foreignKey": "textId",
-        "embed": false
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "textScript": {
+      "label": "Scripts",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textScript/resource.json",
         "type": "oneToMany",
-        "foreignKey": "textId",
-        "embed": false
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "textSocialDistance": {
+      "label": "Social distance",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textSocialDistance/resource.json",
         "type": "oneToMany",
-        "foreignKey": "textId",
-        "embed": false
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "textUrl": {
+      "label": "Links",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textUrl/resource.json",
         "type": "oneToMany",
-        "foreignKey": "textId",
-        "embed": false
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "textWritingDirection": {
+      "label": "Writing direction",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textWritingDirection/resource.json",
         "type": "oneToMany",
-        "foreignKey": "textId",
-        "embed": false
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "textFlags": {
+      "label": "Flags",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textFlags/resource.json",
-        "type": "oneToOne",
-        "foreignKey": "textId",
-        "embed": false
+        "type": "oneToMany",
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "textSelection": {
@@ -806,117 +1110,22 @@
       }
     },
     "textTranslation": {
+      "label": "Translation",
       "hiddenInTable": true,
       "relation": {
         "resource": "../textTranslation/resource.json",
-        "type": "oneToOne",
-        "foreignKey": "textId",
-        "embed": false
+        "type": "oneToMany",
+        "foreignKey": "textId"
       },
-      "hiddenInForm": true,
-      "hiddenInView": true
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
+      }
     }
   },
   "layout": {
-    "view": {
-      "container": {
-        "mode": "page"
-      },
-      "items": [
-        {
-          "type": "grid",
-          "items": [
-            {
-              "id": "textId",
-              "label": "EVWRIT ID",
-              "colspan": 2
-            },
-            {
-              "id": "title",
-              "colspan": 4
-            },
-            {
-              "id": "tmId",
-              "label": "TM ID",
-              "colspan": 2
-            },
-            {
-              "id": "era",
-              "colspan": 4
-            },
-            {
-              "id": "archive",
-              "label": "Archive",
-              "colspan": 6
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "title": "Keywords",
-          "items": [
-            "textKeyword"
-          ]
-        },
-        {
-          "type": "group",
-          "title": "Projects",
-          "items": [
-            "textProject"
-          ]
-        }
-      ]
-    },
-    "form": {
-      "container": {
-        "mode": "page"
-      },
-      "items": [
-        {
-          "type": "grid",
-          "items": [
-            {
-              "id": "textId",
-              "label": "EVWRIT ID",
-              "readonly": true,
-              "colspan": 2
-            },
-            {
-              "id": "title",
-              "colspan": 4
-            },
-            {
-              "id": "tmId",
-              "label": "TM ID",
-              "colspan": 2
-            },
-            {
-              "id": "eraId",
-              "colspan": 4
-            },
-            {
-              "id": "archiveId",
-              "label": "Archive",
-              "colspan": 6
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "title": "Keywords",
-          "items": [
-            "textKeyword"
-          ]
-        },
-        {
-          "type": "group",
-          "title": "Projects",
-          "items": [
-            "textProject"
-          ]
-        }
-      ]
-    },
     "table": {
       "pageSize": 50,
       "pageSizes": [
@@ -955,6 +1164,865 @@
           "id": "yearEnd",
           "sortable": true,
           "width": "xs"
+        }
+      ]
+    },
+    "form": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "group",
+          "title": "Identification",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "textId",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "title",
+                  "colspan": 4
+                },
+                {
+                  "id": "tmId",
+                  "colspan": 2
+                },
+                {
+                  "id": "archiveId",
+                  "colspan": 4
+                },
+                {
+                  "id": "revisionStatusId",
+                  "colspan": 3
+                },
+                {
+                  "id": "textFormatId",
+                  "colspan": 3
+                },
+                {
+                  "id": "textFormatUncertain",
+                  "colspan": 2
+                },
+                {
+                  "id": "noKnownTranslation",
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Date",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "yearBegin",
+                  "colspan": 3
+                },
+                {
+                  "id": "yearEnd",
+                  "colspan": 3
+                },
+                {
+                  "id": "eraId",
+                  "colspan": 4
+                },
+                {
+                  "id": "dateUncertain",
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Content",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "text",
+                  "colspan": 12,
+                  "type": "textarea"
+                },
+                {
+                  "id": "apparatus",
+                  "colspan": 6,
+                  "type": "textarea"
+                },
+                {
+                  "id": "summary",
+                  "colspan": 6,
+                  "type": "textarea"
+                },
+                {
+                  "id": "content",
+                  "colspan": 6,
+                  "type": "textarea"
+                },
+                {
+                  "id": "remark",
+                  "colspan": 6,
+                  "type": "textarea"
+                },
+                {
+                  "id": "comment",
+                  "colspan": 4
+                },
+                {
+                  "id": "note",
+                  "colspan": 4
+                },
+                {
+                  "id": "inventory",
+                  "colspan": 4
+                },
+                {
+                  "id": "archeologicalContext",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Materiality",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "isRecto",
+                  "colspan": 2
+                },
+                {
+                  "id": "isVerso",
+                  "colspan": 2
+                },
+                {
+                  "id": "isTransversaCharta",
+                  "colspan": 2
+                },
+                {
+                  "id": "rectoVersoUncertain",
+                  "colspan": 3
+                },
+                {
+                  "id": "writingDirectionUncertain",
+                  "colspan": 3
+                },
+                {
+                  "id": "width",
+                  "colspan": 2
+                },
+                {
+                  "id": "preservationStatusWId",
+                  "colspan": 4
+                },
+                {
+                  "id": "height",
+                  "colspan": 2
+                },
+                {
+                  "id": "preservationStatusHId",
+                  "colspan": 4
+                },
+                {
+                  "id": "isMeasurable",
+                  "colspan": 2
+                },
+                {
+                  "id": "dimension",
+                  "colspan": 2
+                },
+                {
+                  "id": "kollesis",
+                  "colspan": 2
+                },
+                {
+                  "id": "kollesisDir",
+                  "colspan": 2
+                },
+                {
+                  "id": "kollesisUncertain",
+                  "colspan": 2
+                },
+                {
+                  "id": "tomosSynkollesimos",
+                  "colspan": 2
+                },
+                {
+                  "id": "linesMin",
+                  "colspan": 2
+                },
+                {
+                  "id": "linesMax",
+                  "colspan": 2
+                },
+                {
+                  "id": "columnsMin",
+                  "colspan": 2
+                },
+                {
+                  "id": "columnsMax",
+                  "colspan": 2
+                },
+                {
+                  "id": "lettersPerLineMin",
+                  "colspan": 2
+                },
+                {
+                  "id": "lettersPerLineMax",
+                  "colspan": 2
+                },
+                {
+                  "id": "interlinearSpace",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginTop",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginBottom",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginLeft",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginRight",
+                  "colspan": 2
+                },
+                {
+                  "id": "tomosSynkollesimosUncertain",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginFillerId",
+                  "colspan": 4
+                },
+                {
+                  "id": "marginWritingId",
+                  "colspan": 4
+                },
+                {
+                  "id": "drawingId",
+                  "colspan": 4
+                },
+                {
+                  "id": "imageStatus",
+                  "colspan": 3
+                },
+                {
+                  "id": "materialityStatus",
+                  "colspan": 3
+                },
+                {
+                  "id": "countLinesAuto",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "countWords",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "lettersPerLineAuto",
+                  "readonly": true,
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Admin & derived data",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "created",
+                  "readonly": true,
+                  "colspan": 3
+                },
+                {
+                  "id": "createdBy",
+                  "readonly": true,
+                  "colspan": 3
+                },
+                {
+                  "id": "modified",
+                  "readonly": true,
+                  "colspan": 3
+                },
+                {
+                  "id": "modifiedBy",
+                  "readonly": true,
+                  "colspan": 3
+                },
+                {
+                  "id": "revisionStatus",
+                  "readonly": true,
+                  "colspan": 4
+                },
+                {
+                  "id": "greekRelative",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "latinRelative",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "copticRelative",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "arabicRelative",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "greekAbsolute",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "latinAbsolute",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "copticAbsolute",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "arabicAbsolute",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "textLemmas",
+                  "readonly": true,
+                  "colspan": 12,
+                  "type": "textarea"
+                },
+                {
+                  "id": "textEdited",
+                  "readonly": true,
+                  "colspan": 12,
+                  "type": "textarea"
+                },
+                {
+                  "id": "textScrubbed",
+                  "readonly": true,
+                  "colspan": 12,
+                  "type": "textarea"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Levels & people",
+          "items": [
+            "level"
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Places",
+          "items": [
+            "textLocation"
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Classification",
+          "items": [
+            "textKeyword",
+            "textProject",
+            "textLanguage",
+            "textScript",
+            "textSocialDistance",
+            "textCollaborator"
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Materiality (lists)",
+          "items": [
+            "textMaterial",
+            "textForm",
+            "textWritingDirection",
+            "textPreservationState"
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Images & links",
+          "items": [
+            "textImage",
+            "textUrl"
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Translation & flags",
+          "items": [
+            "textTranslation",
+            "textFlags"
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "group",
+          "title": "Identification",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "textId",
+                  "colspan": 2
+                },
+                {
+                  "id": "title",
+                  "colspan": 4
+                },
+                {
+                  "id": "tmId",
+                  "colspan": 2
+                },
+                {
+                  "id": "archive",
+                  "colspan": 4
+                },
+                {
+                  "id": "revisionStatusRef",
+                  "colspan": 3
+                },
+                {
+                  "id": "textFormat",
+                  "colspan": 3
+                },
+                {
+                  "id": "textFormatUncertain",
+                  "colspan": 2
+                },
+                {
+                  "id": "noKnownTranslation",
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Date",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "yearBegin",
+                  "colspan": 3
+                },
+                {
+                  "id": "yearEnd",
+                  "colspan": 3
+                },
+                {
+                  "id": "era",
+                  "colspan": 4
+                },
+                {
+                  "id": "dateUncertain",
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Content",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "text",
+                  "colspan": 12,
+                  "type": "textarea"
+                },
+                {
+                  "id": "apparatus",
+                  "colspan": 6,
+                  "type": "textarea"
+                },
+                {
+                  "id": "summary",
+                  "colspan": 6,
+                  "type": "textarea"
+                },
+                {
+                  "id": "content",
+                  "colspan": 6,
+                  "type": "textarea"
+                },
+                {
+                  "id": "remark",
+                  "colspan": 6,
+                  "type": "textarea"
+                },
+                {
+                  "id": "comment",
+                  "colspan": 4
+                },
+                {
+                  "id": "note",
+                  "colspan": 4
+                },
+                {
+                  "id": "inventory",
+                  "colspan": 4
+                },
+                {
+                  "id": "archeologicalContext",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Materiality",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "isRecto",
+                  "colspan": 2
+                },
+                {
+                  "id": "isVerso",
+                  "colspan": 2
+                },
+                {
+                  "id": "isTransversaCharta",
+                  "colspan": 2
+                },
+                {
+                  "id": "rectoVersoUncertain",
+                  "colspan": 3
+                },
+                {
+                  "id": "writingDirectionUncertain",
+                  "colspan": 3
+                },
+                {
+                  "id": "width",
+                  "colspan": 2
+                },
+                {
+                  "id": "preservationStatusW",
+                  "colspan": 4
+                },
+                {
+                  "id": "height",
+                  "colspan": 2
+                },
+                {
+                  "id": "preservationStatusH",
+                  "colspan": 4
+                },
+                {
+                  "id": "isMeasurable",
+                  "colspan": 2
+                },
+                {
+                  "id": "dimension",
+                  "colspan": 2
+                },
+                {
+                  "id": "kollesis",
+                  "colspan": 2
+                },
+                {
+                  "id": "kollesisDir",
+                  "colspan": 2
+                },
+                {
+                  "id": "kollesisUncertain",
+                  "colspan": 2
+                },
+                {
+                  "id": "tomosSynkollesimos",
+                  "colspan": 2
+                },
+                {
+                  "id": "linesMin",
+                  "colspan": 2
+                },
+                {
+                  "id": "linesMax",
+                  "colspan": 2
+                },
+                {
+                  "id": "columnsMin",
+                  "colspan": 2
+                },
+                {
+                  "id": "columnsMax",
+                  "colspan": 2
+                },
+                {
+                  "id": "lettersPerLineMin",
+                  "colspan": 2
+                },
+                {
+                  "id": "lettersPerLineMax",
+                  "colspan": 2
+                },
+                {
+                  "id": "interlinearSpace",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginTop",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginBottom",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginLeft",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginRight",
+                  "colspan": 2
+                },
+                {
+                  "id": "tomosSynkollesimosUncertain",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginFiller",
+                  "colspan": 4
+                },
+                {
+                  "id": "marginWriting",
+                  "colspan": 4
+                },
+                {
+                  "id": "drawing",
+                  "colspan": 4
+                },
+                {
+                  "id": "imageStatus",
+                  "colspan": 3
+                },
+                {
+                  "id": "materialityStatus",
+                  "colspan": 3
+                },
+                {
+                  "id": "countLinesAuto",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "countWords",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "lettersPerLineAuto",
+                  "readonly": true,
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Admin & derived data",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "created",
+                  "readonly": true,
+                  "colspan": 3
+                },
+                {
+                  "id": "createdBy",
+                  "readonly": true,
+                  "colspan": 3
+                },
+                {
+                  "id": "modified",
+                  "readonly": true,
+                  "colspan": 3
+                },
+                {
+                  "id": "modifiedBy",
+                  "readonly": true,
+                  "colspan": 3
+                },
+                {
+                  "id": "revisionStatus",
+                  "readonly": true,
+                  "colspan": 4
+                },
+                {
+                  "id": "greekRelative",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "latinRelative",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "copticRelative",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "arabicRelative",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "greekAbsolute",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "latinAbsolute",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "copticAbsolute",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "arabicAbsolute",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "textLemmas",
+                  "readonly": true,
+                  "colspan": 12,
+                  "type": "textarea"
+                },
+                {
+                  "id": "textEdited",
+                  "readonly": true,
+                  "colspan": 12,
+                  "type": "textarea"
+                },
+                {
+                  "id": "textScrubbed",
+                  "readonly": true,
+                  "colspan": 12,
+                  "type": "textarea"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Levels & people",
+          "items": [
+            "level"
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Places",
+          "items": [
+            "textLocation"
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Classification",
+          "items": [
+            "textKeyword",
+            "textProject",
+            "textLanguage",
+            "textScript",
+            "textSocialDistance",
+            "textCollaborator"
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Materiality (lists)",
+          "items": [
+            "textMaterial",
+            "textForm",
+            "textWritingDirection",
+            "textPreservationState"
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Images & links",
+          "items": [
+            "textImage",
+            "textUrl"
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Translation & flags",
+          "items": [
+            "textTranslation",
+            "textFlags"
+          ]
         }
       ]
     }

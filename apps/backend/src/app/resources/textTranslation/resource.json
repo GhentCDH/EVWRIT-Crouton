@@ -54,17 +54,20 @@
       },
       "label": "Text",
       "hiddenInTable": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "hiddenInForm": true
     },
     "text": {
       "fieldInput": {
         "type": "string"
-      }
+      },
+      "label": "Translation"
     },
     "isoLanguageId": {
       "fieldInput": {
         "type": "string"
-      }
+      },
+      "label": "Language (ISO)"
     },
     "textRef": {
       "relation": {
@@ -76,6 +79,20 @@
       "label": "Text",
       "hiddenInForm": true,
       "displayKey": "title"
+    }
+  },
+  "layout": {
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "isoLanguageId",
+          "width": "xs"
+        },
+        {
+          "id": "text"
+        }
+      ]
     }
   }
 }

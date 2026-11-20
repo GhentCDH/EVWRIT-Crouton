@@ -48,41 +48,89 @@
     "width": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "height": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "marginTop": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "marginBottom": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "marginLeft": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "marginRight": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "lineHeight": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "interlinearSpace": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "kollemata": {
@@ -98,6 +146,12 @@
     "pxPerCm": {
       "fieldInput": {
         "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
       }
     },
     "orientation": {
@@ -107,19 +161,29 @@
     },
     "isIncomplete": {
       "fieldInput": {
-        "type": "boolean"
-      }
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
     },
     "isMeasurable": {
       "fieldInput": {
         "type": "boolean",
         "defaultValue": null
+      },
+      "type": {
+        "type": [
+          "boolean",
+          "null"
+        ]
       }
     },
     "publish": {
       "fieldInput": {
-        "type": "boolean"
-      }
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
     },
     "source": {
       "fieldInput": {

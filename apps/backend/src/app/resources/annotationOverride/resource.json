@@ -36,7 +36,8 @@
     "annotationId": {
       "fieldInput": {
         "type": "number"
-      }
+      },
+      "type": "integer"
     },
     "annotationType": {
       "fieldInput": {
@@ -47,24 +48,29 @@
       "fieldInput": {
         "type": "number"
       },
-      "hiddenInTable": true
+      "hiddenInTable": true,
+      "type": "integer"
     },
     "selectionLength": {
       "fieldInput": {
         "type": "number"
       },
-      "hiddenInTable": true
+      "hiddenInTable": true,
+      "type": "integer"
     },
     "selectionEnd": {
       "fieldInput": {
         "type": "number"
       },
-      "hiddenInTable": true
+      "hiddenInTable": true,
+      "type": "integer"
     },
     "isDeleted": {
       "fieldInput": {
-        "type": "boolean"
-      }
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
     },
     "created": {
       "hiddenInTable": true,

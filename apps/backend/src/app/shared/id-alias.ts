@@ -60,7 +60,7 @@ export const childOf = (idField: string, parentFk: string, opts: ChildOptions = 
         const pid = Number(ctx.parent.id);
         d = { ...d, [parentFk]: Number.isNaN(pid) ? ctx.parent.id : pid };
       }
-      if ((ctx.op === 'create' || ctx.op === 'update' || ctx.op === 'patch') && opts.model && opts.uniqueWith?.length && d) {
+      if ((ctx.op === 'create' || ctx.op === 'update' || ctx.op === 'patch') && opts.model && opts.uniqueWith && d) {
         const where: Record<string, unknown> = {};
         const parentVal = d[parentFk] ?? (underParent ? Number(ctx.parent!.id) : undefined);
         if (parentVal != null) where[parentFk] = parentVal;
@@ -70,7 +70,7 @@ export const childOf = (idField: string, parentFk: string, opts: ChildOptions = 
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const delegate = (ctx.prisma as any)[opts.model];
           if (delegate && (await delegate.findFirst({ where }))) {
-            throw new ConflictException(`This ${opts.label ?? 'item'} is already linked.`);
+            throw new ConflictException(opts.uniqueWith!.length ? `This ${opts.label ?? 'item'} is already linked.` : `This record already has a ${opts.label ?? 'child'}.`);
           }
         }
       }

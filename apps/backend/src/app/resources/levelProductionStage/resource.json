@@ -65,8 +65,10 @@
     },
     "isUncertain": {
       "fieldInput": {
-        "type": "boolean"
-      }
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
     },
     "level": {
       "hiddenInForm": true,

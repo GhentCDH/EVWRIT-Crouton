@@ -18,13 +18,30 @@ const linkTable = (...ids) => ({ table: { density: 'compact', items: ids.map((id
 
 const group = (title, ...items) => ({ type: 'group', title, items });
 
+// Extra column properties merged by --layouts (data rules the layout can't express).
+export const COLUMN_PROPS = {
+  text: {
+    // the edition text anchors all annotation offsets: editable when creating, locked afterwards
+    text: { fieldInput: { type: 'textarea', options: { disabledWhen: { field: 'textId', exists: true } } } },
+    // NOT NULL in the DB but produced by import/processing: start as ' ' (crouton adds minLength 1 to non-null strings); the text hook stores ''
+    textLemmas: { required: false, fieldInput: { defaultValue: ' ' } }, textScrubbed: { required: false, fieldInput: { defaultValue: ' ' } },
+    textEdited: { required: false, fieldInput: { defaultValue: ' ' } }, apparatus: { required: false, fieldInput: { defaultValue: ' ' } },
+  },
+};
+
 export const COLUMN_LABELS = {
   ancientPerson: { ancientPersonId: 'ID', tmId: 'TM ID', gender: 'Gender', genderId: 'Gender' },
   attestation: { attestationId: 'ID', ancientPerson: 'Person', ancientPersonId: 'Person', level: 'Level', levelId: 'Level',
     attestationHypertype: 'Hypertype', attestationHypertypeId: 'Hypertype', graphType: 'Graph type', graphTypeId: 'Graph type',
     locationType: 'Domicile type', locationTypeId: 'Domicile type', remarkSocialBackground: 'Social background (remark)',
     occupationIsOvert: 'Occupation is overt', occupationIsFormer: 'Former occupation', occupationIsCollective: 'Collective occupation' },
-  text: { textId: 'EVWRIT ID', tmId: 'TM ID', title: 'Title', era: 'Era', eraId: 'Era', yearBegin: 'Year begin', yearEnd: 'Year end', archive: 'Archive', archiveId: 'Archive' },
+  text: { textId: 'EVWRIT ID', tmId: 'TM ID', title: 'Title', era: 'Era', eraId: 'Era', yearBegin: 'Year begin', yearEnd: 'Year end', archive: 'Archive', archiveId: 'Archive',
+    revisionStatusRef: 'Revision status', revisionStatusId: 'Revision status', revisionStatus: 'Revision status (legacy text)', textFormat: 'Format', textFormatId: 'Format',
+    preservationStatusW: 'Preservation (width)', preservationStatusWId: 'Preservation (width)', preservationStatusH: 'Preservation (height)', preservationStatusHId: 'Preservation (height)',
+    marginFiller: 'Margin filler', marginFillerId: 'Margin filler', marginWriting: 'Writing in margin', marginWritingId: 'Writing in margin', drawing: 'Drawing', drawingId: 'Drawing',
+    text: 'Text (edition)', textLemmas: 'Lemmas', textScrubbed: 'Text (scrubbed)', textEdited: 'Text (edited)', isRecto: 'Recto', isVerso: 'Verso', isTransversaCharta: 'Transversa charta' },
+  textTranslation: { text: 'Translation', isoLanguageId: 'Language (ISO)' },
+  level: { levelId: 'ID', number: 'Level', attestedInText: 'Attested in text' },
   location: { locationId: 'ID', tmId: 'TM ID', locationType: 'Default type', defaultLocationTypeId: 'Default type' },
   textLocation: { isWritten: 'Written', isFound: 'Found', isUncertain: 'Uncertain' },
   archive: { archiveId: 'ID' }, project: { projectId: 'ID' }, collaborator: { collaboratorId: 'ID' }, url: { urlId: 'ID', url: 'URL' },
@@ -76,6 +93,44 @@ export const LAYOUTS = {
   attestationOccupation: linkTable('occupation'),
   attestationSocialRank: linkTable('socialRank'),
   attestationHonorificEpithet: linkTable('honorificEpithet'),
-  // Text: table now (Phase 5 completes form/view)
-  text: { table: table([s('textId', 'xs'), s('tmId', 'xs'), sort('title'), { id: 'era', width: 'md' }, s('yearBegin', 'xs'), s('yearEnd', 'xs')]) },
+  // Text: page with sections; FK ids in the form, relation chips in the view
+  text: (() => {
+    const col = (title, ...items) => ({ type: 'collapse', title, items });
+    const sections = (fk) => [
+      group('Identification', grid(fk ? ro('textId') : c('textId', 2), c('title', 4), c('tmId', 2), c(fk ? 'archiveId' : 'archive', 4),
+        c(fk ? 'revisionStatusId' : 'revisionStatusRef', 3), c(fk ? 'textFormatId' : 'textFormat', 3), c('textFormatUncertain', 2), c('noKnownTranslation', 2))),
+      group('Date', grid(c('yearBegin', 3), c('yearEnd', 3), c(fk ? 'eraId' : 'era', 4), c('dateUncertain', 2))),
+      group('Content', grid({ id: 'text', colspan: 12, type: 'textarea' }, { id: 'apparatus', colspan: 6, type: 'textarea' }, { id: 'summary', colspan: 6, type: 'textarea' },
+        { id: 'content', colspan: 6, type: 'textarea' }, { id: 'remark', colspan: 6, type: 'textarea' }, c('comment', 4), c('note', 4), c('inventory', 4), c('archeologicalContext', 12))),
+      col('Materiality', grid(
+        c('isRecto', 2), c('isVerso', 2), c('isTransversaCharta', 2), c('rectoVersoUncertain', 3), c('writingDirectionUncertain', 3),
+        c('width', 2), c(fk ? 'preservationStatusWId' : 'preservationStatusW', 4), c('height', 2), c(fk ? 'preservationStatusHId' : 'preservationStatusH', 4),
+        c('isMeasurable', 2), c('dimension', 2), c('kollesis', 2), c('kollesisDir', 2), c('kollesisUncertain', 2), c('tomosSynkollesimos', 2),
+        c('linesMin', 2), c('linesMax', 2), c('columnsMin', 2), c('columnsMax', 2), c('lettersPerLineMin', 2), c('lettersPerLineMax', 2),
+        c('interlinearSpace', 2), c('marginTop', 2), c('marginBottom', 2), c('marginLeft', 2), c('marginRight', 2), c('tomosSynkollesimosUncertain', 2),
+        c(fk ? 'marginFillerId' : 'marginFiller', 4), c(fk ? 'marginWritingId' : 'marginWriting', 4), c(fk ? 'drawingId' : 'drawing', 4),
+        c('imageStatus', 3), c('materialityStatus', 3),
+        ro('countLinesAuto'), ro('countWords'), ro('lettersPerLineAuto'))),
+      col('Admin & derived data', grid(ro('created', 3), ro('createdBy', 3), ro('modified', 3), ro('modifiedBy', 3), ro('revisionStatus', 4),
+        ro('greekRelative'), ro('latinRelative'), ro('copticRelative'), ro('arabicRelative'),
+        ro('greekAbsolute'), ro('latinAbsolute'), ro('copticAbsolute'), ro('arabicAbsolute'),
+        { id: 'textLemmas', readonly: true, colspan: 12, type: 'textarea' }, { id: 'textEdited', readonly: true, colspan: 12, type: 'textarea' }, { id: 'textScrubbed', readonly: true, colspan: 12, type: 'textarea' })),
+      group('Levels & people', 'level'),
+      group('Places', 'textLocation'),
+      col('Classification', 'textKeyword', 'textProject', 'textLanguage', 'textScript', 'textSocialDistance', 'textCollaborator'),
+      col('Materiality (lists)', 'textMaterial', 'textForm', 'textWritingDirection', 'textPreservationState'),
+      col('Images & links', 'textImage', 'textUrl'),
+      col('Translation & flags', 'textTranslation', 'textFlags'),
+    ];
+    return {
+      form: { container: page, items: sections(true) },
+      view: { container: page, items: sections(false) },
+      table: table([s('textId', 'xs'), s('tmId', 'xs'), sort('title'), { id: 'era', width: 'md' }, s('yearBegin', 'xs'), s('yearEnd', 'xs')]),
+    };
+  })(),
+  textLanguage: linkTable('language'), textScript: linkTable('script'), textSocialDistance: linkTable('socialDistance'),
+  textMaterial: linkTable('material'), textForm: linkTable('form'), textWritingDirection: linkTable('writingDirection'),
+  textPreservationState: linkTable('preservationState'), textImage: linkTable('image'),
+  textTranslation: { table: { density: 'compact', items: [{ id: 'isoLanguageId', width: 'xs' }, { id: 'text' }] } },
+  textFlags: { table: { density: 'compact', items: [{ id: 'needsAttention' }, { id: 'reviewDone' }] } },
 };
