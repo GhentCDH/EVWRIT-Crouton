@@ -160,6 +160,9 @@
           ]
         },
         {
+          "component": "PlaceLinks"
+        },
+        {
           "type": "group",
           "title": "Related",
           "items": [
@@ -194,6 +197,9 @@
               "colspan": 4
             }
           ]
+        },
+        {
+          "component": "PlaceLinks"
         },
         {
           "type": "group",

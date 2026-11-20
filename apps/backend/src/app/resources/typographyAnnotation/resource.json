@@ -681,6 +681,9 @@
       },
       "items": [
         {
+          "component": "AnnotationContextHeader"
+        },
+        {
           "type": "group",
           "title": "Attributes",
           "items": [
@@ -832,6 +835,9 @@
               "label": "Selected text"
             }
           ]
+        },
+        {
+          "component": "AnnotationContextHeader"
         },
         {
           "type": "group",

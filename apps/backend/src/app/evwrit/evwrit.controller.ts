@@ -5,6 +5,7 @@ import { ConfigService } from '@nestjs/config';
 
 import client from '../data-sources/default';
 import { loadPapyrus } from '../shared/papyrus';
+import { levelSummaries, selectionContext, textPeople } from '../shared/text-context';
 
 const MEDIA_URL = 'https://media.evwrit.ugent.be/image.php';
 const DEFAULT_PUBLIC_URL = 'https://qas.data.evwrit.ugent.be';
@@ -33,6 +34,26 @@ export class EvwritController {
     const p = await loadPapyrus(client, textId);
     if (!p.text) throw new NotFoundException(`Text ${textId} not found`);
     return p;
+  }
+
+  /** Per level of a text: text types, communicative goals, agentive roles, production stages (11.4). */
+  @Get('text/:textId/level-summary')
+  levelSummary(@Param('textId', ParseIntPipe) textId: number) {
+    return levelSummaries(client, textId);
+  }
+
+  /** Everyone attested in a text, over all its levels, with roles (11.3). */
+  @Get('text/:textId/people')
+  people(@Param('textId', ParseIntPipe) textId: number) {
+    return textPeople(client, textId);
+  }
+
+  /** Text context of an annotation's selection: title, TM, era, years, archive, level summaries (11.6). */
+  @Get('selection/:textSelectionId/context')
+  async context(@Param('textSelectionId', ParseIntPipe) id: number) {
+    const c = await selectionContext(client, id);
+    if (!c) throw new NotFoundException(`Selection ${id} not found`);
+    return c;
   }
 
   /**

@@ -2,7 +2,8 @@
   <div class="child-list my-2">
     <div class="mb-2 flex items-center justify-between">
       <h3 class="text-base font-semibold">{{ title }}</h3>
-      <button v-if="parentId" type="button" class="btn btn-primary btn-sm" @click="add">+ Add</button>
+      <button v-if="parentId && canAdd" type="button" class="btn btn-primary btn-sm" @click="add">+ Add</button>
+      <span v-else-if="parentId && hint" class="text-xs opacity-60">{{ hint }}</span>
     </div>
     <div v-if="!parentId" class="text-sm italic opacity-60">Save the record first to add {{ title.toLowerCase() }}.</div>
     <div v-else-if="error" class="alert alert-error text-sm">{{ error }}</div>
@@ -23,7 +24,7 @@
           </td>
           <td class="whitespace-nowrap text-right">
             <button type="button" class="btn btn-ghost btn-xs" title="Edit" @click="edit(r)">Edit</button>
-            <button type="button" class="btn btn-ghost btn-xs text-error" title="Delete" @click="remove(r)">Delete</button>
+            <button v-if="canDelete" type="button" class="btn btn-ghost btn-xs text-error" title="Delete" @click="remove(r)">Delete</button>
           </td>
         </tr>
       </tbody>
@@ -59,6 +60,13 @@ const props = defineProps({
   foreignKey: { type: String, required: true }, // child FK to the parent, e.g. "textId"
   columns: { type: Array as PropType<ChildColumn[]>, required: true },
   sort: { type: String, default: '' }, // field to sort by client-side
+  // list from another endpoint than /<parent>/<id>/<child> ("{id}" = parent id), e.g. an evwrit summary
+  listUrl: { type: String, default: '' },
+  // extra fields merged into each row by `childId` from an endpoint returning an array ("{id}" = parent id)
+  enrichUrl: { type: String, default: '' },
+  canAdd: { type: Boolean, default: true },
+  canDelete: { type: Boolean, default: true },
+  hint: { type: String, default: '' },
 });
 
 const api = useApi();
@@ -86,8 +94,16 @@ const reload = async () => {
   if (!parentId.value) { rows.value = []; return; }
   loading.value = true;
   try {
-    const res = await api.get(`/${props.parent}/${parentId.value}/${props.child}`, { params: { pageSize: 200 } });
-    const data = (res.data?.data ?? res.data ?? []) as Record<string, unknown>[];
+    const url = (u: string) => u.replace('{id}', String(parentId.value));
+    const res = props.listUrl
+      ? await api.get(url(props.listUrl))
+      : await api.get(`/${props.parent}/${parentId.value}/${props.child}`, { params: { pageSize: 200 } });
+    let data = (res.data?.data ?? res.data ?? []) as Record<string, unknown>[];
+    if (props.enrichUrl) {
+      const extra = ((await api.get(url(props.enrichUrl))).data ?? []) as Record<string, unknown>[];
+      const byId = new Map(extra.map((e) => [String(e[props.childId]), e]));
+      data = data.map((r) => ({ ...(byId.get(String(r[props.childId])) ?? {}), ...r }));
+    }
     rows.value = props.sort
       ? [...data].sort((a, b) => String(get(a, props.sort) ?? '').localeCompare(String(get(b, props.sort) ?? ''), undefined, { numeric: true }))
       : data;

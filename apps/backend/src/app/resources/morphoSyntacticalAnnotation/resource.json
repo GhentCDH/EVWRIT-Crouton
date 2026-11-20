@@ -844,6 +844,9 @@
       },
       "items": [
         {
+          "component": "AnnotationContextHeader"
+        },
+        {
           "type": "group",
           "title": "Coherence",
           "items": [
@@ -1098,6 +1101,9 @@
               "label": "Selected text"
             }
           ]
+        },
+        {
+          "component": "AnnotationContextHeader"
         },
         {
           "type": "group",

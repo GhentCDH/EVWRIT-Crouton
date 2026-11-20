@@ -163,6 +163,9 @@
           ]
         },
         {
+          "component": "PersonLinks"
+        },
+        {
           "type": "group",
           "title": "Related",
           "items": [
@@ -206,6 +209,9 @@
               "colspan": 3
             }
           ]
+        },
+        {
+          "component": "PersonLinks"
         },
         {
           "type": "group",

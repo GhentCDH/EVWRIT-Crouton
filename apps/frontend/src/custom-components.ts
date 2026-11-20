@@ -3,7 +3,9 @@ import { defineComponent, h, markRaw, type Component } from 'vue';
 
 import AnnotatedTextViewer from './components/AnnotatedTextViewer.vue';
 import AnnotationContextList from './components/AnnotationContextList.vue';
+import AnnotationContextHeader from './components/AnnotationContextHeader.vue';
 import ChildList, { type ChildColumn } from './components/ChildList.vue';
+import ExternalLinks from './components/ExternalLinks.vue';
 import PapyrusImage from './components/PapyrusImage.vue';
 import TextAnnotations from './components/TextAnnotations.vue';
 import TextPapyrus from './components/TextPapyrus.vue';
@@ -11,18 +13,32 @@ import TextPapyrus from './components/TextPapyrus.vue';
 type ChildListConfig = {
   title: string; parent: string; child: string; childId: string; foreignKey: string;
   columns: ChildColumn[]; sort?: string;
+  listUrl?: string; enrichUrl?: string; canAdd?: boolean; canDelete?: boolean; hint?: string;
 };
 
 // Layout components get no props from crouton, so each ChildList usage is a named wrapper.
 const childList = (name: string, cfg: ChildListConfig): Component =>
   defineComponent({ name, setup: () => () => h(ChildList, cfg) });
 
+const links = (name: string, kind: 'text' | 'person' | 'place'): Component =>
+  defineComponent({ name, setup: () => () => h(ExternalLinks, { kind }) });
+
 const person = { resource: 'ancientPerson', idField: 'ancientPersonId' };
 
 const CHILD_LISTS: Record<string, ChildListConfig> = {
   TextLevels: {
     title: 'Levels', parent: 'text', child: 'level', childId: 'levelId', foreignKey: 'textId', sort: 'number',
-    columns: [{ field: 'number', label: 'Level' }, { field: 'attestedInText', label: 'Attested in text' }],
+    enrichUrl: '/evwrit/text/{id}/level-summary',
+    columns: [{ field: 'number', label: 'Level' }, { field: 'textTypes', label: 'Text type' }, { field: 'goals', label: 'Communicative goal' },
+      { field: 'agentiveRoles', label: 'Agentive role' }, { field: 'productionStages', label: 'Production stage' },
+      { field: 'attestedInText', label: 'Attested in text' }],
+  },
+  // everyone attested in the text, over all levels (FileMaker "Persons" box); added via the level
+  TextPeople: {
+    title: 'People', parent: 'text', child: 'attestation', childId: 'attestationId', foreignKey: 'levelId',
+    listUrl: '/evwrit/text/{id}/people', canAdd: false, canDelete: false, hint: 'Add people on a level (Edit level → Attestations)',
+    columns: [{ field: 'name', label: 'Person', open: person }, { field: 'tmId', label: 'TM ID' }, { field: 'roles', label: 'Role' },
+      { field: 'levelNumber', label: 'Level' }],
   },
   LevelAttestations: {
     title: 'Attestations', parent: 'level', child: 'attestation', childId: 'attestationId', foreignKey: 'levelId', sort: 'ancientPerson.label',
@@ -58,6 +74,10 @@ export const customComponents: CustomComponentEntry[] = [
     tester: customComponentIs('TextAnnotations', 10),
     renderer: markRaw(TextAnnotations),
   },
+  { tester: customComponentIs('AnnotationContextHeader', 10), renderer: markRaw(AnnotationContextHeader) },
+  { tester: customComponentIs('TextLinks', 10), renderer: markRaw(links('TextLinks', 'text')) },
+  { tester: customComponentIs('PersonLinks', 10), renderer: markRaw(links('PersonLinks', 'person')) },
+  { tester: customComponentIs('PlaceLinks', 10), renderer: markRaw(links('PlaceLinks', 'place')) },
   { tester: customComponentIs('PapyrusImage', 10), renderer: markRaw(PapyrusImage) },
   { tester: customComponentIs('TextPapyrus', 10), renderer: markRaw(TextPapyrus) },
   ...Object.entries(CHILD_LISTS).map(([name, cfg]) => ({

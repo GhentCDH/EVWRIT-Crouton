@@ -9,9 +9,10 @@ const table = (items, extra = {}) => ({ pageSize: 50, pageSizes: [20, 50, 100], 
 const sort = (id, dir = 'asc') => ({ id, sortable: true, defaultSort: dir });
 const s = (id, width) => ({ id, sortable: true, ...(width ? { width } : {}) });
 // form uses FK ids (autocomplete), view uses relation columns (label chips)
-const concept = ({ form, view, rel = [], tbl }) => ({
-  form: { container: page, items: [grid(...form), ...(rel.length ? [related(...rel)] : [])] },
-  view: { container: page, items: [grid(...(view ?? form.map((i) => (typeof i === 'object' && i.readonly ? { id: i.id, colspan: i.colspan } : i)))), ...(rel.length ? [related(...rel)] : [])] },
+// `after`: extra items under the field grid (e.g. external links)
+const concept = ({ form, view, rel = [], tbl, after = [] }) => ({
+  form: { container: page, items: [grid(...form), ...after, ...(rel.length ? [related(...rel)] : [])] },
+  view: { container: page, items: [grid(...(view ?? form.map((i) => (typeof i === 'object' && i.readonly ? { id: i.id, colspan: i.colspan } : i)))), ...after, ...(rel.length ? [related(...rel)] : [])] },
   ...(tbl ? { table: tbl } : {}),
 });
 const linkTable = (...ids) => ({ table: { density: 'compact', items: ids.map((id) => ({ id })) } });
@@ -55,6 +56,8 @@ const annotationForm = (cats, extraTop = [], rel = []) => (j) => {
   const rest = fks.filter((k) => !catOf(k, cats));
   const span = (n) => (n >= 3 ? 4 : n === 2 ? 6 : 12);
   const body = [
+    // read-only text context (title, era, archive, level types/goals) — task 11.6
+    ...(j.columns?.textSelectionId ? [{ component: 'AnnotationContextHeader' }] : []),
     ...(extraTop.length ? [grid(...extraTop.filter((x) => j.columns?.[x.id ?? x]))] : []),
     ...groups.map((g) => group(g.cat.replace(/([A-Z])/g, ' $1').trim(), grid(...g.items.map((k) => c(k, span(g.items.length)))))),
     ...(rest.length ? [group('Attributes', grid(...rest.map((k) => c(k, 4))))] : []),
@@ -108,6 +111,7 @@ export const LAYOUTS = {
     form: [ro('locationId'), c('name', 4), c('tmId', 2), c('defaultLocationTypeId', 4)],
     view: [c('locationId', 2), c('name', 4), c('tmId', 2), c('locationType', 4)],
     rel: ['locationRegion', 'textLocation'],
+    after: [{ component: 'PlaceLinks' }],
     tbl: table([sort('name'), s('tmId', 'sm'), { id: 'locationType', width: 'md' }]),
   }),
   region: concept({ form: [ro('regionId'), c('name', 10)], rel: ['locationRegion'], tbl: table([sort('name')]) }),
@@ -125,6 +129,7 @@ export const LAYOUTS = {
     form: [ro('ancientPersonId'), c('name', 4), c('alias', 3), c('patronymic', 3), c('tmId', 2), c('genderId', 3)],
     view: [c('ancientPersonId', 2), c('name', 4), c('alias', 3), c('patronymic', 3), c('tmId', 2), c('gender', 3)],
     rel: [{ component: 'PersonAttestations' }],
+    after: [{ component: 'PersonLinks' }],
     tbl: table([sort('name'), s('alias', 'md'), s('patronymic', 'md'), s('tmId', 'xs'), { id: 'gender', width: 'xs' }]),
   }),
   attestation: {
@@ -153,7 +158,8 @@ export const LAYOUTS = {
     const col = (title, ...items) => ({ type: 'collapse', title, items });
     const sections = (fk) => [
       group('Identification', grid(fk ? ro('textId') : c('textId', 2), c('title', 4), c('tmId', 2), c(fk ? 'archiveId' : 'archive', 4),
-        c(fk ? 'revisionStatusId' : 'revisionStatusRef', 3), c(fk ? 'textFormatId' : 'textFormat', 3), c('textFormatUncertain', 2), c('noKnownTranslation', 2))),
+        c(fk ? 'revisionStatusId' : 'revisionStatusRef', 3), c(fk ? 'textFormatId' : 'textFormat', 3), c('textFormatUncertain', 2), c('noKnownTranslation', 2)),
+        { component: 'TextLinks' }),
       group('Date', grid(c('yearBegin', 3), c('yearEnd', 3), c(fk ? 'eraId' : 'era', 4), c('dateUncertain', 2))),
       group('Content', grid({ id: 'text', colspan: 12, type: 'textarea' }, { id: 'apparatus', colspan: 6, type: 'textarea' }, { id: 'summary', colspan: 6, type: 'textarea' },
         { id: 'content', colspan: 6, type: 'textarea' }, { id: 'remark', colspan: 6, type: 'textarea' }, c('comment', 4), c('note', 4), c('inventory', 4), c('archeologicalContext', 12))),
@@ -170,7 +176,7 @@ export const LAYOUTS = {
         ro('greekRelative'), ro('latinRelative'), ro('copticRelative'), ro('arabicRelative'),
         ro('greekAbsolute'), ro('latinAbsolute'), ro('copticAbsolute'), ro('arabicAbsolute'),
         { id: 'textLemmas', readonly: true, colspan: 12, type: 'textarea' }, { id: 'textEdited', readonly: true, colspan: 12, type: 'textarea' }, { id: 'textScrubbed', readonly: true, colspan: 12, type: 'textarea' })),
-      group('Levels & people', { component: 'TextLevels' }),
+      group('Levels & people', { component: 'TextLevels' }, { component: 'TextPeople' }),
       group('Places', 'textLocation'),
       col('Classification', 'textKeyword', 'textProject', 'textLanguage', 'textScript', 'textSocialDistance', 'textCollaborator'),
       col('Materiality (lists)', 'textMaterial', 'textForm', 'textWritingDirection', 'textPreservationState'),

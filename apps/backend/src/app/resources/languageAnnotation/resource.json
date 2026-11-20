@@ -536,6 +536,9 @@
       },
       "items": [
         {
+          "component": "AnnotationContextHeader"
+        },
+        {
           "type": "group",
           "title": "Codeswitching",
           "items": [
@@ -680,6 +683,9 @@
               "label": "Selected text"
             }
           ]
+        },
+        {
+          "component": "AnnotationContextHeader"
         },
         {
           "type": "group",

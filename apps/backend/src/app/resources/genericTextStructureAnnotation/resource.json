@@ -293,6 +293,9 @@
       },
       "items": [
         {
+          "component": "AnnotationContextHeader"
+        },
+        {
           "type": "grid",
           "items": [
             {
@@ -357,6 +360,9 @@
               "label": "Selected text"
             }
           ]
+        },
+        {
+          "component": "AnnotationContextHeader"
         },
         {
           "type": "grid",
