@@ -84,5 +84,18 @@
       "hiddenInForm": true,
       "displayKey": "title"
     }
+  },
+  "layout": {
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "text"
+        },
+        {
+          "id": "project"
+        }
+      ]
+    }
   }
 }

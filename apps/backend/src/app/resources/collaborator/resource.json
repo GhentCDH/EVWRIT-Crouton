@@ -43,7 +43,8 @@
       "idField": true,
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "label": "ID"
     },
     "name": {
       "fieldInput": {
@@ -70,5 +71,79 @@
     "labels": [
       "name"
     ]
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "collaboratorId",
+              "readonly": true,
+              "colspan": 2
+            },
+            {
+              "id": "name",
+              "colspan": 10
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Related",
+          "items": [
+            "textCollaborator"
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "collaboratorId",
+              "colspan": 2
+            },
+            {
+              "id": "name",
+              "colspan": 10
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Related",
+          "items": [
+            "textCollaborator"
+          ]
+        }
+      ]
+    },
+    "table": {
+      "pageSize": 50,
+      "pageSizes": [
+        20,
+        50,
+        100
+      ],
+      "density": "compact",
+      "rowClick": "edit",
+      "items": [
+        {
+          "id": "name",
+          "sortable": true,
+          "defaultSort": "asc"
+        }
+      ]
+    }
   }
 }

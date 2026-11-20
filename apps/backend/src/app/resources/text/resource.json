@@ -64,12 +64,14 @@
       "idField": true,
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "label": "EVWRIT ID"
     },
     "tmId": {
       "fieldInput": {
         "type": "number"
-      }
+      },
+      "label": "TM ID"
     },
     "archiveId": {
       "fieldInput": {
@@ -89,7 +91,8 @@
     "title": {
       "fieldInput": {
         "type": "string"
-      }
+      },
+      "label": "Title"
     },
     "text": {
       "fieldInput": {
@@ -159,12 +162,14 @@
     "yearBegin": {
       "fieldInput": {
         "type": "number"
-      }
+      },
+      "label": "Year begin"
     },
     "yearEnd": {
       "fieldInput": {
         "type": "number"
-      }
+      },
+      "label": "Year end"
     },
     "dateUncertain": {
       "fieldInput": {
@@ -904,6 +909,47 @@
           "items": [
             "textProject"
           ]
+        }
+      ]
+    },
+    "table": {
+      "pageSize": 50,
+      "pageSizes": [
+        20,
+        50,
+        100
+      ],
+      "density": "compact",
+      "rowClick": "edit",
+      "items": [
+        {
+          "id": "textId",
+          "sortable": true,
+          "width": "xs"
+        },
+        {
+          "id": "tmId",
+          "sortable": true,
+          "width": "xs"
+        },
+        {
+          "id": "title",
+          "sortable": true,
+          "defaultSort": "asc"
+        },
+        {
+          "id": "era",
+          "width": "md"
+        },
+        {
+          "id": "yearBegin",
+          "sortable": true,
+          "width": "xs"
+        },
+        {
+          "id": "yearEnd",
+          "sortable": true,
+          "width": "xs"
         }
       ]
     }

@@ -114,16 +114,13 @@
           "id": "location"
         },
         {
-          "id": "isWritten",
-          "width": "xs"
+          "id": "isWritten"
         },
         {
-          "id": "isFound",
-          "width": "xs"
+          "id": "isFound"
         },
         {
-          "id": "isUncertain",
-          "width": "xs"
+          "id": "isUncertain"
         }
       ]
     }

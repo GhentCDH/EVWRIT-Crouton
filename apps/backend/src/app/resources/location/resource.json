@@ -173,7 +173,6 @@
           "items": [
             {
               "id": "locationId",
-              "label": "ID",
               "colspan": 2
             },
             {
@@ -182,12 +181,10 @@
             },
             {
               "id": "tmId",
-              "label": "TM ID",
               "colspan": 2
             },
             {
               "id": "locationType",
-              "label": "Default type",
               "colspan": 4
             }
           ]

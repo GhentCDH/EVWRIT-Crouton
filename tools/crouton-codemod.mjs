@@ -4,11 +4,13 @@
 //   node tools/crouton-codemod.mjs --lookups     lookup labels + search on FK targets, back-relations embed:false
 //   node tools/crouton-codemod.mjs --relations   every manyToOne FK -> autocomplete + label display
 //   node tools/crouton-codemod.mjs --hooks       generated hooks.ts (id alias, eq-filter fix, next id, computed label)
+//   node tools/crouton-codemod.mjs --layouts     tools/layouts.mjs (merged per context: form/view/table)
 //   node tools/crouton-codemod.mjs --all         everything below
 import fs from 'node:fs';
 import path from 'node:path';
 import { parsePrisma, scalars } from './prisma-model.mjs';
 import { LABELS, DEFAULT_LABEL, KEEP_HIDDEN_FK, SUBTABLES } from './codemod-config.mjs';
+import { LAYOUTS, COLUMN_LABELS } from './layouts.mjs';
 
 const RES = 'apps/backend/src/app/resources';
 const args = new Set(process.argv.slice(2));
@@ -196,6 +198,20 @@ const hooks = (models, byModel, sidebarMap) => {
   console.log(`hooks: ${changed} file(s) written; hand-written kept: ${kept.join(', ')}`);
 };
 
+const layouts = () => {
+  let changed = 0;
+  for (const f of resources()) {
+    const j = readJson(f);
+    const L = LAYOUTS[j.name];
+    const labels = COLUMN_LABELS[j.name];
+    if (!L && !labels) continue;
+    if (L) j.layout = { ...(j.layout ?? {}), ...L };
+    for (const [col, label] of Object.entries(labels ?? {})) if (j.columns?.[col]) j.columns[col].label = label;
+    if (writeJson(f, j)) changed++;
+  }
+  console.log(`layouts: ${changed} file(s) changed`);
+};
+
 if (all || args.has('--sidebar')) sidebar();
 if (all || args.has('--lookups') || args.has('--relations') || args.has('--hooks')) {
   const models = parsePrisma();
@@ -203,3 +219,4 @@ if (all || args.has('--lookups') || args.has('--relations') || args.has('--hooks
   if (all || args.has('--relations')) relations(models, loadResources(), readJson('tools/sidebar-map.json'));
   if (all || args.has('--hooks')) hooks(models, loadResources(), readJson('tools/sidebar-map.json'));
 }
+if (all || args.has('--layouts')) layouts();

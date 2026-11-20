@@ -44,7 +44,8 @@
       "idField": true,
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "label": "ID"
     },
     "title": {
       "fieldInput": {
@@ -54,7 +55,8 @@
     "url": {
       "fieldInput": {
         "type": "string"
-      }
+      },
+      "label": "URL"
     },
     "textUrl": {
       "label": "Texts",
@@ -76,5 +78,90 @@
     "labels": [
       "title"
     ]
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "urlId",
+              "readonly": true,
+              "colspan": 2
+            },
+            {
+              "id": "title",
+              "colspan": 4
+            },
+            {
+              "id": "url",
+              "colspan": 6
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Related",
+          "items": [
+            "textUrl"
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "urlId",
+              "colspan": 2
+            },
+            {
+              "id": "title",
+              "colspan": 4
+            },
+            {
+              "id": "url",
+              "colspan": 6
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Related",
+          "items": [
+            "textUrl"
+          ]
+        }
+      ]
+    },
+    "table": {
+      "pageSize": 50,
+      "pageSizes": [
+        20,
+        50,
+        100
+      ],
+      "density": "compact",
+      "rowClick": "edit",
+      "items": [
+        {
+          "id": "title",
+          "sortable": true,
+          "defaultSort": "asc"
+        },
+        {
+          "id": "url"
+        }
+      ]
+    }
   }
 }

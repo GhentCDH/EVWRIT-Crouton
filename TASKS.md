@@ -107,9 +107,9 @@ Files: `R/location`, `R/locationRegion`, `R/region`, `R/locationType`
 
 ## Phase 3 — Archive & Project (parallel)
 Files: `R/archive`, `R/project`, `R/textProject`, `R/collaborator`, `R/url`
-- [ ] 3.1 Archive form and view (texts sub-table via 0.7, otherwise a computed count). — verify: create, edit and delete with psql checks
-- [ ] 3.2 Project view: texts via textProject. — verify: the count matches `text__project`
-- [ ] 3.3 Collaborator and Url forms with a texts sub-table. — verify: an edit shows up in psql
+- [x] 3.1 Archive form and view (texts sub-table via 0.7, otherwise a computed count). — verify: create, edit and delete with psql checks
+- [x] 3.2 Project view: texts via textProject. — verify: the count matches `text__project`
+- [x] 3.3 Collaborator and Url forms with a texts sub-table. — verify: an edit shows up in psql
 
 ## Phase 4 — Person (ancient_person + attestation) (parallel)
 Files: `R/ancientPerson`, `R/attestation`, `R/attestation{Role,Occupation,SocialRank,HonorificEpithet}`
@@ -281,3 +281,5 @@ Files: `R/handshiftAnnotation`
   - 1.4 drill: `crouton update resources --skip-pull --yes` → "nothing to write"; codemod --all → 0 changes; `git diff` empty.
 - Codemod additions: link tables get generated `childOf(pk, parentFk, {model, uniqueWith, label, parentRoute})` hooks (24); parent FK back-fill only under its own parent route (a link table can be a sub-table of two parents, e.g. textLocation under text and location); `SUBTABLES` in `tools/codemod-config.mjs` declares which back-relations are editable sub-tables (text, location, region, archive, project, collaborator, url, ancientPerson, attestation).
 - Phase 2 Place: Location page (page mode): ID / Name / TM ID / Default type row + Related: Regions sub-table and "Texts (written / found here)" sub-table (text title chips + Written/Found/Uncertain). Verified on Oxyrynchos (1524): 4 texts listed (sb.16.12994, p.oxy.16.2058, basp.47.71, sb.16.13003); added region "Arabia" via the sub-table → appeared (sequence moved 3147→3148), deleted via trash+Ok → only Aegyptus left. Created "ZZ test location" → POST 201 with locationId 45425 = max 45424 + 1 (withNextId); deleted via UI → 0 rows. Region page with Locations sub-table; Location table: name/TM ID/default type, page size 50, compact, row click = edit. `layout.table` item `label` is ignored by crouton → labels live on columns.
+- Layouts now live in `tools/layouts.mjs` (LAYOUTS + COLUMN_LABELS), applied by `crouton-codemod.mjs --layouts` (merged per context, idempotent).
+- Phase 3 Archive & Project: Archive / Project / Collaborator / URL pages (page mode: ID + name/title/url, Related sub-tables of texts). Verified: Project "ERC (main corpus)" lists 6 texts = psql `count(*) from text__project where project_id=3` = 6; Archive "Pakysis priest" (165) → Texts sub-table with compact Text columns (EVWRIT ID, TM ID, Title, Era, Year begin/end) and /api/archive/165/text → bgu.1.321rpdupl; URL 1 title edited via the page (autosave) → psql "Papyri.info ZZ", reverted → "Papyri.info". Archive create/delete with max+1 id already verified in 0.8. Text table now compact (6 key columns).
