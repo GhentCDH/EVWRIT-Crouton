@@ -71,9 +71,7 @@
         "type": "manyToOne",
         "foreignKey": "locationId",
         "displayKey": "name"
-      },
-      "hiddenInTable": true,
-      "hiddenInView": true
+      }
     },
     "region": {
       "hiddenInForm": true,
@@ -85,6 +83,19 @@
         "foreignKey": "regionId",
         "displayKey": "name"
       }
+    }
+  },
+  "layout": {
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "location"
+        },
+        {
+          "id": "region"
+        }
+      ]
     }
   }
 }

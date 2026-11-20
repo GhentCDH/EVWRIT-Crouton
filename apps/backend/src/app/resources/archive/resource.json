@@ -28,7 +28,11 @@
         "name"
       ]
     },
-    "findOne": true,
+    "findOne": {
+      "include": [
+        "text"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -47,15 +51,19 @@
       }
     },
     "text": {
+      "label": "Texts",
       "hiddenInTable": true,
       "relation": {
         "resource": "../text/resource.json",
         "type": "oneToMany",
-        "foreignKey": "archiveId",
-        "embed": false
+        "foreignKey": "archiveId"
       },
-      "hiddenInForm": true,
-      "hiddenInView": true
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
+      }
     }
   },
   "lookup": {

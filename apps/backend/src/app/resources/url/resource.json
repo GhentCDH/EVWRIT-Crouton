@@ -29,7 +29,11 @@
         "url"
       ]
     },
-    "findOne": true,
+    "findOne": {
+      "include": [
+        "textUrl"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -53,14 +57,18 @@
       }
     },
     "textUrl": {
+      "label": "Texts",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textUrl/resource.json",
         "type": "oneToMany",
-        "foreignKey": "urlId",
-        "embed": false
+        "foreignKey": "urlId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     }
   },

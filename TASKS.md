@@ -101,9 +101,9 @@
 
 ## Phase 2 — Place (parallel)
 Files: `R/location`, `R/locationRegion`, `R/region`, `R/locationType`
-- [ ] 2.1 Location form: Place (name, TM ID, type) / Regions sub-table / Texts sub-table (read-only: written/found/uncertain). — verify: add a region and check `location__region` in psql
-- [ ] 2.2 Location table: search on name and tmId, page size 50; create uses the id hook. — verify: "ZZ test" gets max+1; delete it
-- [ ] 2.3 Region view with a locations sub-table. — verify: locations are listed
+- [x] 2.1 Location form: Place (name, TM ID, type) / Regions sub-table / Texts sub-table (read-only: written/found/uncertain). — verify: add a region and check `location__region` in psql
+- [x] 2.2 Location table: search on name and tmId, page size 50; create uses the id hook. — verify: "ZZ test" gets max+1; delete it
+- [x] 2.3 Region view with a locations sub-table. — verify: locations are listed
 
 ## Phase 3 — Archive & Project (parallel)
 Files: `R/archive`, `R/project`, `R/textProject`, `R/collaborator`, `R/url`
@@ -279,3 +279,5 @@ Files: `R/handshiftAnnotation`
   - Smoke test (`/tmp/smoke.sh` → move to tools in 10.x): list + first record of all 197 resources → 200, none >300 kB or >2 s; status.json resourceErrors 0.
   - UI: attestation edit form shows 8 labelled dropdowns (Level "bgu.1.321rpdupl · L1", Ancient Person "Aurelius Didymus (TM 34854)", Domicile "Arsinoiton Polis", …).
   - 1.4 drill: `crouton update resources --skip-pull --yes` → "nothing to write"; codemod --all → 0 changes; `git diff` empty.
+- Codemod additions: link tables get generated `childOf(pk, parentFk, {model, uniqueWith, label, parentRoute})` hooks (24); parent FK back-fill only under its own parent route (a link table can be a sub-table of two parents, e.g. textLocation under text and location); `SUBTABLES` in `tools/codemod-config.mjs` declares which back-relations are editable sub-tables (text, location, region, archive, project, collaborator, url, ancientPerson, attestation).
+- Phase 2 Place: Location page (page mode): ID / Name / TM ID / Default type row + Related: Regions sub-table and "Texts (written / found here)" sub-table (text title chips + Written/Found/Uncertain). Verified on Oxyrynchos (1524): 4 texts listed (sb.16.12994, p.oxy.16.2058, basp.47.71, sb.16.13003); added region "Arabia" via the sub-table → appeared (sequence moved 3147→3148), deleted via trash+Ok → only Aegyptus left. Created "ZZ test location" → POST 201 with locationId 45425 = max 45424 + 1 (withNextId); deleted via UI → 0 rows. Region page with Locations sub-table; Location table: name/TM ID/default type, page size 50, compact, row click = edit. `layout.table` item `label` is ignored by crouton → labels live on columns.

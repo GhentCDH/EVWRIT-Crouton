@@ -650,17 +650,14 @@
       "relation": {
         "resource": "../textKeyword/resource.json",
         "type": "oneToMany",
-        "foreignKey": "textId",
-        "displayKey": "keyword.name"
+        "foreignKey": "textId"
       },
       "fieldInput": {
         "type": "relation",
         "options": {
-          "display": "table",
-          "displayKey": "keyword.name"
+          "display": "table"
         }
-      },
-      "displayKey": "keyword.name"
+      }
     },
     "textLanguage": {
       "hiddenInTable": true,

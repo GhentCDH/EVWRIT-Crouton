@@ -34,6 +34,8 @@
     },
     "findOne": {
       "include": [
+        "locationRegion",
+        "textLocation",
         "locationType"
       ]
     },
@@ -47,7 +49,8 @@
       "idField": true,
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "label": "ID"
     },
     "name": {
       "fieldInput": {
@@ -57,11 +60,12 @@
     "tmId": {
       "fieldInput": {
         "type": "number"
-      }
+      },
+      "label": "TM ID"
     },
     "defaultLocationTypeId": {
       "hiddenInTable": true,
-      "label": "Location Type",
+      "label": "Default type",
       "hiddenInView": true,
       "fieldInput": {
         "type": "autocomplete",
@@ -76,7 +80,7 @@
     },
     "locationType": {
       "hiddenInForm": true,
-      "label": "Location Type",
+      "label": "Default type",
       "displayKey": "name",
       "relation": {
         "resource": "../locationType/resource.json",
@@ -86,25 +90,33 @@
       }
     },
     "locationRegion": {
+      "label": "Regions",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../locationRegion/resource.json",
         "type": "oneToMany",
-        "foreignKey": "locationId",
-        "embed": false
+        "foreignKey": "locationId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "textLocation": {
+      "label": "Texts (written / found here)",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textLocation/resource.json",
         "type": "oneToMany",
-        "foreignKey": "locationId",
-        "embed": false
+        "foreignKey": "locationId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     }
   },
@@ -112,5 +124,109 @@
     "labels": [
       "name"
     ]
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "locationId",
+              "readonly": true,
+              "colspan": 2
+            },
+            {
+              "id": "name",
+              "colspan": 4
+            },
+            {
+              "id": "tmId",
+              "colspan": 2
+            },
+            {
+              "id": "defaultLocationTypeId",
+              "colspan": 4
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Related",
+          "items": [
+            "locationRegion",
+            "textLocation"
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "locationId",
+              "label": "ID",
+              "colspan": 2
+            },
+            {
+              "id": "name",
+              "colspan": 4
+            },
+            {
+              "id": "tmId",
+              "label": "TM ID",
+              "colspan": 2
+            },
+            {
+              "id": "locationType",
+              "label": "Default type",
+              "colspan": 4
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Related",
+          "items": [
+            "locationRegion",
+            "textLocation"
+          ]
+        }
+      ]
+    },
+    "table": {
+      "pageSize": 50,
+      "pageSizes": [
+        20,
+        50,
+        100
+      ],
+      "density": "compact",
+      "rowClick": "edit",
+      "items": [
+        {
+          "id": "name",
+          "sortable": true,
+          "defaultSort": "asc"
+        },
+        {
+          "id": "tmId",
+          "sortable": true,
+          "width": "sm"
+        },
+        {
+          "id": "locationType",
+          "width": "md"
+        }
+      ]
+    }
   }
 }

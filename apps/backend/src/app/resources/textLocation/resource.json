@@ -66,17 +66,20 @@
     "isWritten": {
       "fieldInput": {
         "type": "boolean"
-      }
+      },
+      "label": "Written"
     },
     "isFound": {
       "fieldInput": {
         "type": "boolean"
-      }
+      },
+      "label": "Found"
     },
     "isUncertain": {
       "fieldInput": {
         "type": "boolean"
-      }
+      },
+      "label": "Uncertain"
     },
     "location": {
       "hiddenInForm": true,
@@ -97,9 +100,32 @@
         "type": "manyToOne",
         "foreignKey": "textId",
         "displayKey": "title"
-      },
-      "hiddenInTable": true,
-      "hiddenInView": true
+      }
+    }
+  },
+  "layout": {
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "text"
+        },
+        {
+          "id": "location"
+        },
+        {
+          "id": "isWritten",
+          "width": "xs"
+        },
+        {
+          "id": "isFound",
+          "width": "xs"
+        },
+        {
+          "id": "isUncertain",
+          "width": "xs"
+        }
+      ]
     }
   }
 }

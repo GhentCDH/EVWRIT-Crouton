@@ -76,9 +76,7 @@
         "type": "manyToOne",
         "foreignKey": "levelId",
         "displayKey": "number"
-      },
-      "hiddenInTable": true,
-      "hiddenInView": true
+      }
     },
     "productionStage": {
       "hiddenInForm": true,

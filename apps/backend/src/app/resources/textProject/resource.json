@@ -82,9 +82,7 @@
         "displayKey": "title"
       },
       "hiddenInForm": true,
-      "displayKey": "title",
-      "hiddenInTable": true,
-      "hiddenInView": true
+      "displayKey": "title"
     }
   }
 }

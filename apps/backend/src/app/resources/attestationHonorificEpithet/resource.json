@@ -71,9 +71,7 @@
         "type": "manyToOne",
         "foreignKey": "attestationId",
         "displayKey": "attestationId"
-      },
-      "hiddenInTable": true,
-      "hiddenInView": true
+      }
     },
     "honorificEpithet": {
       "hiddenInForm": true,

@@ -35,6 +35,7 @@
     },
     "findOne": {
       "include": [
+        "attestation",
         "gender"
       ]
     },
@@ -97,14 +98,18 @@
       }
     },
     "attestation": {
+      "label": "Attestations",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../attestation/resource.json",
         "type": "oneToMany",
-        "foreignKey": "ancientPersonId",
-        "embed": false
+        "foreignKey": "ancientPersonId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     }
   },

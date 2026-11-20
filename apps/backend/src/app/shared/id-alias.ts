@@ -42,6 +42,10 @@ export interface ChildOptions {
   uniqueWith?: string[];
   /** Human label for the conflict message, e.g. "keyword". */
   label?: string;
+  /** Route of the parent this link table belongs to (e.g. "text"). The parent FK is only
+   *  back-filled from ctx.parent when the sub-table is mounted under that route; crouton itself
+   *  sets the FK of whichever parent it is mounted under (e.g. location → locationId). */
+  parentRoute?: string;
   extra?: ResourceHooks;
 }
 
@@ -51,13 +55,14 @@ export const childOf = (idField: string, parentFk: string, opts: ChildOptions = 
     ...extra,
     beforeWrite: async (data, ctx) => {
       let d = data as Record<string, unknown>;
-      if (ctx.op === 'create' && ctx.parent?.id != null && d && d[parentFk] == null) {
+      const underParent = ctx.parent?.id != null && (!opts.parentRoute || ctx.parent.route === opts.parentRoute);
+      if (ctx.op === 'create' && underParent && d && d[parentFk] == null) {
         const pid = Number(ctx.parent.id);
         d = { ...d, [parentFk]: Number.isNaN(pid) ? ctx.parent.id : pid };
       }
       if ((ctx.op === 'create' || ctx.op === 'update' || ctx.op === 'patch') && opts.model && opts.uniqueWith?.length && d) {
         const where: Record<string, unknown> = {};
-        const parentVal = d[parentFk] ?? (ctx.parent?.id != null ? Number(ctx.parent.id) : undefined);
+        const parentVal = d[parentFk] ?? (underParent ? Number(ctx.parent!.id) : undefined);
         if (parentVal != null) where[parentFk] = parentVal;
         for (const k of opts.uniqueWith) if (d[k] != null) where[k] = d[k];
         if (Object.keys(where).length === opts.uniqueWith.length + 1) {

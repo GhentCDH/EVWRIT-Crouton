@@ -82,9 +82,7 @@
         "type": "manyToOne",
         "foreignKey": "textId",
         "displayKey": "title"
-      },
-      "hiddenInTable": true,
-      "hiddenInView": true
+      }
     }
   }
 }

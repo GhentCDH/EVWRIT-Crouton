@@ -28,7 +28,11 @@
         "name"
       ]
     },
-    "findOne": true,
+    "findOne": {
+      "include": [
+        "textProject"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -47,14 +51,18 @@
       }
     },
     "textProject": {
+      "label": "Texts",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../textProject/resource.json",
         "type": "oneToMany",
-        "foreignKey": "projectId",
-        "embed": false
+        "foreignKey": "projectId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     }
   },

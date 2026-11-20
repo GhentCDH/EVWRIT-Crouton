@@ -40,6 +40,10 @@
     },
     "findOne": {
       "include": [
+        "attestationHonorificEpithet",
+        "attestationOccupation",
+        "attestationRole",
+        "attestationSocialRank",
         "age",
         "ancientPerson",
         "attestationHypertype",
@@ -296,47 +300,63 @@
       }
     },
     "attestationHonorificEpithet": {
+      "label": "Honorific epithets",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../attestationHonorificEpithet/resource.json",
         "type": "oneToMany",
-        "foreignKey": "attestationId",
-        "embed": false
+        "foreignKey": "attestationId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "attestationOccupation": {
+      "label": "Occupations",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../attestationOccupation/resource.json",
         "type": "oneToMany",
-        "foreignKey": "attestationId",
-        "embed": false
+        "foreignKey": "attestationId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "attestationRole": {
+      "label": "Roles",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../attestationRole/resource.json",
         "type": "oneToMany",
-        "foreignKey": "attestationId",
-        "embed": false
+        "foreignKey": "attestationId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "attestationSocialRank": {
+      "label": "Social rank",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../attestationSocialRank/resource.json",
         "type": "oneToMany",
-        "foreignKey": "attestationId",
-        "embed": false
+        "foreignKey": "attestationId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "handshiftAnnotation": {

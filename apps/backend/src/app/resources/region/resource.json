@@ -28,7 +28,11 @@
         "name"
       ]
     },
-    "findOne": true,
+    "findOne": {
+      "include": [
+        "locationRegion"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -47,14 +51,18 @@
       }
     },
     "locationRegion": {
+      "label": "Locations",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../locationRegion/resource.json",
         "type": "oneToMany",
-        "foreignKey": "regionId",
-        "embed": false
+        "foreignKey": "regionId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     }
   },
@@ -62,5 +70,81 @@
     "labels": [
       "name"
     ]
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "regionId",
+              "label": "ID",
+              "readonly": true,
+              "colspan": 2
+            },
+            {
+              "id": "name",
+              "colspan": 10
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Related",
+          "items": [
+            "locationRegion"
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "regionId",
+              "label": "ID",
+              "colspan": 2
+            },
+            {
+              "id": "name",
+              "colspan": 10
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Related",
+          "items": [
+            "locationRegion"
+          ]
+        }
+      ]
+    },
+    "table": {
+      "pageSize": 50,
+      "pageSizes": [
+        20,
+        50,
+        100
+      ],
+      "density": "compact",
+      "rowClick": "edit",
+      "items": [
+        {
+          "id": "name",
+          "sortable": true,
+          "defaultSort": "asc"
+        }
+      ]
+    }
   }
 }

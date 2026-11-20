@@ -39,3 +39,16 @@ export const LABELS = {
 export const DEFAULT_LABEL = { labelKey: 'name', display: 'name', search: ['name'] };
 // FK columns that stay hidden (anchors / set by the app, never picked by hand).
 export const KEEP_HIDDEN_FK = new Set(['textSelectionId']);
+// Back-relation columns shown as editable sub-tables (resource name -> column -> label).
+// Everything else stays `embed:false` and hidden.
+export const SUBTABLES = {
+  text: { textKeyword: 'Keywords', textProject: 'Projects' },
+  location: { locationRegion: 'Regions', textLocation: 'Texts (written / found here)' },
+  region: { locationRegion: 'Locations' },
+  archive: { text: 'Texts' },
+  project: { textProject: 'Texts' },
+  collaborator: { textCollaborator: 'Texts' },
+  url: { textUrl: 'Texts' },
+  ancientPerson: { attestation: 'Attestations' },
+  attestation: { attestationRole: 'Roles', attestationOccupation: 'Occupations', attestationSocialRank: 'Social rank', attestationHonorificEpithet: 'Honorific epithets' },
+};
