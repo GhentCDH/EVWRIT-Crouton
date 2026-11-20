@@ -19,7 +19,15 @@
     "position": 10
   },
   "operations": {
-    "findAll": true,
+    "findAll": {
+      "search": [
+        "name"
+      ],
+      "filter": [
+        "eraId",
+        "name"
+      ]
+    },
     "findOne": true,
     "create": true,
     "update": true,
@@ -43,5 +51,10 @@
       "hiddenInForm": true,
       "hiddenInView": true
     }
+  },
+  "lookup": {
+    "labels": [
+      "name"
+    ]
   }
 }

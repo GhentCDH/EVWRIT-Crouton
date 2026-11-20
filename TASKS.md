@@ -46,8 +46,8 @@
 ---
 
 ## Phase 0 — Foundations and spikes (sequential; results go in ## Log and project.md)
-- [ ] 0.1 `git init`, a `.gitignore` (node_modules, generated, .env, .nx), and a baseline commit. — verify: `git status` is clean
-- [ ] 0.2 Read the installed crouton docs inside the container (`node_modules/@ghentcdh/crouton-core/agent-docs`). Record:
+- [x] 0.1 `git init`, a `.gitignore` (node_modules, generated, .env, .nx), and a baseline commit. — verify: `git status` is clean
+- [x] 0.2 Read the installed crouton docs inside the container (`node_modules/@ghentcdh/crouton-core/agent-docs`). Record:
   - which syntax 0.1.0 accepts: `relation`+`fieldInput.type`+`layout` vs the old `relationType`
   - the `hooks.ts` signature
   - whether `sidebarGroups` can be collapsed
@@ -55,8 +55,8 @@
   - the frontend URL patterns
 
   — verify: findings in ## Log with doc paths
-- [ ] 0.3 Spike: does regeneration overwrite edits? On `R/era` and `R/text`, add a label, a relation, `lookup`, `layout.form` and `sidebar`. Run `crouton update resources --skip-pull`, then `git diff`. Also check `schema.prisma` renames and migrations. Write the regeneration rule into project.md. — verify: the surviving keys are recorded
-- [ ] 0.4 Spike: lookup select (text → era): `lookup.labels` on era, plus a manyToOne `relation` and `fieldInput.type:"select"`, plus `include`. — verify: the Era dropdown on the edit form of `min(text_id)`; save; `text.era_id` changes in psql; the table shows the name; revert
+- [x] 0.3 Spike: does regeneration overwrite edits? On `R/era` and `R/text`, add a label, a relation, `lookup`, `layout.form` and `sidebar`. Run `crouton update resources --skip-pull`, then `git diff`. Also check `schema.prisma` renames and migrations. Write the regeneration rule into project.md. — verify: the surviving keys are recorded
+- [x] 0.4 Spike: lookup select (text → era): `lookup.labels` on era, plus a manyToOne `relation` and `fieldInput.type:"select"`, plus `include`. — verify: the Era dropdown on the edit form of `min(text_id)`; save; `text.era_id` changes in psql; the table shows the name; revert
 - [ ] 0.5 Spike: large-lookup autocomplete (location, 3,288 rows) with server-side search. — verify: typing "Oxy" lists Oxyrhynchus in about 1 s, and the request is filtered
 - [ ] 0.6 Spike: many-to-many through an explicit join table (`text__keyword`): a oneToMany sub-table on text with a keyword select inside, and textId filled from the parent. Also try `type:manyToMany`. — verify: add/remove a keyword, the `text__keyword` row appears/disappears; a duplicate shows an error, not a 500
 - [ ] 0.7 Spike: relations with no DB FK (`text.archive_id`, `text__project.text_id`, `text_translation.text_id`) via a Prisma-only relation field. Confirm it creates no migration and survives regeneration. Fallbacks: user-approved FK SQL after an orphan check, or a custom component. — verify: decision recorded; `\d text__project` is unchanged
@@ -221,3 +221,13 @@ Files: `R/handshiftAnnotation`
 
 ## Log
 
+- 0.1 git init + baseline commit ddc3541 (.nx/ added to .gitignore).
+- 0.2 Docs (crouton-core 0.1.0 agent-docs, copied out of the container): the new syntax is current — `column.relation{resource,type,foreignKey,name,displayKey,sort}` + `fieldInput.type` (autocomplete|select|relation|custom) + `layout.{form,view,table}`; `relationType`/`display`/`modalSize` are removed (2.resources/relations.md, layout.md). Root `lookup{labels[],separator}` sets the dropdown label (resource.schema.json). `sidebarGroups` only has label+position (no collapse option; groups render as collapsible sections). `parent` is only valid on kind:"custom". Hooks: `hooks.ts` default-exports {beforeWrite(data,ctx{prisma,op,id,parent}),afterWrite,afterRead,beforeFindAll,afterFindAll}; beforeWrite gets the *validated* payload (2.resources/hooks.md). Frontend: `useCrouton().openFormModal(resource,{id})`, `RelationButton`, `RelationInline` (4.frontend/modals-and-relations.md). Layout component items `{component}` resolve from customComponents. `crouton update resources` is interactive per resource (keep/overwrite/merge); `--yes` accepts recommended; `--dry-run` exists; custom resources are ignored (5.tooling/cli.md). crouton.json `autoSave` defaults to true: forms save as you edit.
+- 0.3 `crouton update resources --skip-pull --yes` (all models) and `--dry-run --models era,text`: "Everything is up to date — nothing to write"; hand edits (lookup, fieldInput, relation, operations, hooks.ts) survive; schema.prisma untouched. Rule: regenerate only with `--skip-pull --yes`, review `git diff`.
+- 0.4 Lookup dropdown pattern that WORKS (verified on text 60: Era changed to Hellenistic → era_id=2 in psql, reverted → 1; form opens showing "Roman period (I-III AD)"):
+  - FK column (e.g. `eraId`): NO `relation` key; `fieldInput: {type:"autocomplete", options:{resource:"/era/resource.json", labelKey:"name", valueKey:"eraId", storeValue:true, clearable:true}}`, hiddenInTable/hiddenInView.
+  - Relation column (`era`): `relation{manyToOne, foreignKey:"eraId", displayKey:"name"}`, `displayKey`, hiddenInForm; add to findAll/findOne include → label shown in table/view.
+  - Target lookup: `operations.findAll.search:["name"]` (else `?q=` → 500) + `hooks.ts` re-exporting `apps/backend/src/app/shared/lookup-hooks.ts`.
+  - Does NOT work: `relation` on the FK column (relation columns are excluded from the form data schema → control silently not rendered); `fieldInput.type:"select"` (loses to the integer renderer, rank 12 vs 11 → plain number box); `options.resource:"../era/resource.json"` (frontend fetches it as a URL).
+  - Crouton bug worked around: crouton-vue resolves the current label with `?filter=eraId:1:eq`, crouton-api has no `eq` operator → falls back to `contains` on an Int → Prisma 500. `lookup-hooks.ts` beforeFindAll rewrites `f:v:eq` → `f:[v]:in`. (Candidate crouton issue.)
+- Dev loop fix: nodemon `exec` now uses `exec tsx` + `signal: SIGTERM` + `delay`, so hot reload no longer leaves the old server on :3000 (EADDRINUSE). Verified: 3 reloads, 0 errors.

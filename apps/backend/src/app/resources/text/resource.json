@@ -19,8 +19,16 @@
     "position": 1
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "include": [
+        "era"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "era"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -129,10 +137,19 @@
       }
     },
     "eraId": {
+      "label": "Era",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/era/resource.json",
+          "labelKey": "name",
+          "valueKey": "eraId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "marginTop": {
       "fieldInput": {
@@ -408,9 +425,15 @@
       "hiddenInView": true
     },
     "era": {
-      "hiddenInTable": true,
+      "label": "Era",
       "hiddenInForm": true,
-      "hiddenInView": true
+      "displayKey": "name",
+      "relation": {
+        "resource": "../era/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "eraId",
+        "displayKey": "name"
+      }
     },
     "marginFiller": {
       "hiddenInTable": true,

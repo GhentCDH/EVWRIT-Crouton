@@ -2,5 +2,7 @@
   "watch": ["src", "../../generated"],
   "ext": "ts,json,js,cjs,mjs",
   "ignore": ["src/**/*.spec.ts", "src/**/*.test.ts"],
-  "exec": "NODE_PATH=../../node_modules tsx --tsconfig tsconfig.json src/main.ts"
+  "signal": "SIGTERM",
+  "delay": 1000,
+  "exec": "NODE_PATH=../../node_modules exec tsx --tsconfig tsconfig.json src/main.ts"
 }
