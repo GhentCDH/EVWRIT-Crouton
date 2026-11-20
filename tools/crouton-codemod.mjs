@@ -259,7 +259,8 @@ const layouts = () => {
 // rows still point at the record (crouton-api never runs beforeWrite on delete, CROUTON-ISSUES #30).
 const deleteGuards = (models) => {
   const lc = (n) => n[0].toLowerCase() + n.slice(1);
-  const words = (n) => n.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase();
+  // friendly resource titles where they exist (TITLES: plural, e.g. 'Text type', 'Keywords'), else split camel case
+  const words = (n) => (TITLES[lc(n)] ? TITLES[lc(n)].replace(/s$/, '') : n.replace(/([a-z0-9])([A-Z])/g, '$1 $2')).toLowerCase();
   const guards = {};
   for (const m of Object.values(models).sort((a, b) => a.name.localeCompare(b.name))) {
     for (const f of Object.values(m.fields).sort((a, b) => a.name.localeCompare(b.name))) {

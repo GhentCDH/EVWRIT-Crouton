@@ -17,3 +17,8 @@ main .card,
 main table {
   max-width: none;
 }
+/* crouton wraps every resource page (table, view, edit) in `max-w-screen-xl m-auto` (1280px), so on a
+   1920px screen pages used ~1250 of the ~1640px content area. Let the content column use its full width. */
+main > .flex-1 > .max-w-screen-xl {
+  max-width: none;
+}

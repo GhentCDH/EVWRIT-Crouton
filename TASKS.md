@@ -232,7 +232,7 @@ Gaps:
 - [x] 10.0 Make `pnpm typecheck` work (root tsconfig for Nx sync, rootDir/paths for generated types, CroutonAppConfig title) — verify: exit 0
 - [x] 10.1 validate + typecheck + lint pass
 - [x] 10.2 Regeneration drill: update `--skip-pull` + `codemod --all` → `git diff --stat` is empty
-- [ ] 10.3 Walkthrough in the research order (metadata/people → levels → materiality → structure → hands → annotations) on a text chosen by SQL, with psql per step; tick Done-means with evidence in the Log
+- [x] 10.3 Walkthrough in the research order (metadata/people → levels → materiality → structure → hands → annotations) on a text chosen by SQL, with psql per step; tick Done-means with evidence in the Log
 - [x] 10.4 Dump-readiness: no hardcoded ids (grep), and the anchor report and id hook make no 17-text assumptions
 - [x] 10.5 Review delete on core concepts (FK NoAction); propose disable or confirm under Blocked on user
 
@@ -342,3 +342,12 @@ Gaps:
   - 11.5 `ExternalLinks` (TextLinks / PersonLinks / PlaceLinks, reads tmId + id from the form context): Trismegistos text/person/place, papyri.info/trismegistos/{tm}, EVWRIT public page from `GET evwrit/config` (`EVWRIT_PUBLIC_URL`, default https://qas.data.evwrit.ugent.be). Verified on text 65190 (TM 16338 → 3 links) and Philokrates.
   - 11.6 `AnnotationContextHeader` first item of every annotation form with a textSelectionId (annotationForm in layouts.mjs): syntax #22205 modal shows "bgu.1.321rpdupl · TM 9053 · Roman period (I-III AD) · 216 · Archive: Pakysis priest · L1 ADMINISTRATION › Petition › Petition · making a request · Citizen (writing to official)".
 - 10.5 Delete guard: crouton-api never calls beforeWrite on delete (#30), so `shared/delete-guard.interceptor.ts` (APP_INTERCEPTOR) checks `DELETE /<route>/<id>` and `DELETE /<p>/<pid>/<child>/<cid>` against `shared/delete-guards.generated.ts` (codemod `--delete-guards`, part of `--all`: 160 referenced models / 221 FKs from schema.prisma incl. the hand relation Text.archive) and answers 409 "Cannot delete: still used by 1 level, 1 text keyword, 1 text location. Remove or re-link those first." Verified with ZZ rows via the API: archive with a text, text with level/keyword/place, person with attestation, level with attestation, location with a place link → all 409, rows kept; then deleting in dependency order (incl. child sub-routes) → all 200, psql counts 0, 17 texts. Regeneration drill still a no-op.
+- 10.3 Walkthrough on text 4769 (p.cair.zen.3.59526), research order, psql per step, all reverted:
+  1. metadata: year_begin -250→-251→-250 (autosave); links TM/papyri.info/EVWRIT; people: 7 rows = psql 7.
+  2. levels: level 4825 modal 1 text type / 7 attestations / 3 GTS (psql 1/7/3); added communicative goal "thanking someone" inside the modal → psql row 6314 → deleted → 0; level summary columns; deleting level 4825 → "Cannot delete: still used by 7 attestations, 3 generic text structures, 1 text type." shown in the list, level intact.
+  3. materiality: papyrus images on the Text page + workbench, zoom, thumbnails; copy to text (on 65190, see 11.2).
+  4. structure: GTS #21170 part number 1→2 via the workbench card modal (psql 2) → 1.
+  5. hands: hand #1626 number 1→2→1 (API); scribe from text 60 → 400 "The scribe must be attested in the same text …", attestation unchanged.
+  6. annotations: syntax #83206 revision status → "done" via card modal (badge + psql) → null; context header in the modal.
+  Widths (CDP emulation): 1440 px → content column 1158, table 1109, form 1077, modal 1224 (85%); 1920 px → column 1638, table 1589, form 1557, modal 1632 (85%) — after lifting crouton's 1280px page wrapper (before: table 1246 / form 1214 at 1920; CROUTON-ISSUES #33).
+- Done-means status (2026-11-20): sidebar concept groups ✓ (0.11); FK wiring 0 unwired ✓ (1.3); layouts for all concepts ✓; Text related lists ✓ (5.x, 11.3/11.4); annotation-in-context list + edit refresh ✓ (7c); anchor locator + tests + report ✓ (7a); creation with max+1 ✓ (0.8, 2.2, 5.8, 11.7 level); validate/typecheck/lint ✓ + regeneration drill ✓ (10.0–10.2); project.md ✓; screen real estate ✓ (above); related concepts ✓ — open in modals (user decision 2026-11-20, crouton can't deep-link #15).

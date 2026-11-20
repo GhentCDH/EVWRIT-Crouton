@@ -24,6 +24,8 @@ Read this before changing any resource. Evidence for every rule is in `TASKS.md`
   - the parent FK is hidden but creatable;
   - its own `hooks.ts` (not `<parent>/hooks/<child>.ts`) is `childOf('<childPk>','<parentFk>',{model, uniqueWith:[otherFk], label})`. This gives a duplicate check that returns 409.
 - Relations without a DB FK: add a Prisma-only relation field (no migration). [0.7]
+- **Children that have sub-tables of their own** (text → levels, level → attestations / generic structure, person → attestations, archive → texts) are NOT crouton sub-tables: crouton's inline nested forms replay the shared `relation_*` URL params at every depth (CROUTON-ISSUES #31). Use a `ChildList` entry in `apps/frontend/src/custom-components.ts` (`{ component: 'TextLevels' }` in layouts.mjs); it edits/creates in modals (`useEditModal` / `useCreateModal`) and deletes through the parent sub-route. Options: `listUrl`, `enrichUrl` (extra fields by child id), `canAdd`, `canDelete`, `hint`. [11.7]
+- `shared/scope-subresource-schemas.interceptor.ts` scopes the grandchild sub-tables in `GET /<parent>/<child>/schemas` (CROUTON-ISSUES #29) — keep it, it protects any remaining inline nesting.
 
 ## Ids [0.8]
 - These tables have no id default: text, level, attestation, ancient_person, location, archive, agentive_role, communicative_goal, greek_latin, level_category, object, production_stage, generic/layout_text_structure(+_annotation). For them, compose `withIdAlias(pk, withNextId(model, pk))`, which gives max+1 per process.
@@ -32,7 +34,15 @@ Read this before changing any resource. Evidence for every rule is in `TASKS.md`
 - **Core concepts** use `layout.view/form.container.mode:"page"` (full width), with explicit `layout.form`/`layout.view` sections and a short `layout.table`.
 - **Modals** are 85vw via `apps/frontend/src/style.css`.
 - **Related concepts** go at the bottom of both view and edit layouts as sub-tables. A related chip opens that concept's view modal; there are no page links, because crouton can't route to a record.
-- **Custom layout components** get no props. They read the record id from `useRoute().query.id` (page mode). To edit another resource from custom code, use `apps/frontend/src/lib/edit-modal.ts` `useEditModal()`. [0.9]
+- **Custom layout components** get no props, but they render inside crouton's vee-validate form: read the record with `useRecordId(field = 'id')` (`apps/frontend/src/lib/record-id.ts`, `useFormContext().values`). It works in page mode, inline child forms and modals — never use `useRoute().query.id` (inside an inline child or a modal it is the outer page's id). To edit/create another resource from custom code use `useEditModal()` / `useCreateModal()` in `lib/edit-modal.ts` (crouton's `openFormModal` does nothing from a click handler, #32). [0.9, step 1 spike]
+- Pages use the full content width: `style.css` lifts crouton's `max-w-screen-xl` page wrapper. [10.3]
+
+## EVWRIT backend endpoints (`apps/backend/src/app/evwrit/evwrit.controller.ts`, prefix `evwrit/`)
+- `media/image/:imageId` image proxy (secret `EVWRIT_MEDIA_SECRET` in `.env`, server-side only), `papyrus/:textId`, `config` (public text URL, `EVWRIT_PUBLIC_URL`, default QAS), `text/:id/level-summary`, `text/:id/people`, `selection/:id/context`. Plain SQL in `shared/papyrus.ts` / `shared/text-context.ts`.
+- Nest DI under tsx (esbuild, no decorator metadata): inject with `@Inject(Token)`.
+- Interceptors in `app.module.ts`: schema scoping (#29) and the delete guard: `DELETE` is refused with 409 while rows still reference the record (`shared/delete-guards.generated.ts`, `crouton-codemod.mjs --delete-guards`; crouton never runs beforeWrite on delete, #30). [10.5]
+- `main.ts` logs unhandled rejections (a disallowed `?filter=` field used to kill the process, #28).
+- Blank NOT NULL strings: wrap the resource's hooks in `withBlankStrings([...fields])` (`shared/blank-strings.ts`) or the edit form can never save (#27).
 
 ## Select vs autocomplete
 - Every lookup uses autocomplete (server-side search), whatever its size, because select doesn't work on integer FKs.
@@ -43,4 +53,6 @@ Read this before changing any resource. Evidence for every rule is in `TASKS.md`
 
 ## Checks
 - `pnpm exec crouton validate` after every resource change.
-- `pnpm typecheck` is broken in the scaffold (task 10.0). Until it's fixed, run `cd apps/backend && npx tsc --noEmit | grep -E 'src/app/(shared|resources/[^/]+/hooks)'`, which must print nothing, and for the frontend `npx vue-tsc --noEmit | grep -E 'src/(lib|components)'`.
+- `pnpm typecheck` (backend: `tsc -p tsconfig.typecheck.json`; the frontend has no typecheck — vue-tsc is not installed) and `pnpm lint` must exit 0. [10.0, 10.1]
+- Regeneration drill: `crouton update resources --skip-pull --yes` + `node tools/crouton-codemod.mjs --all` → `git diff` empty. [10.2]
+- `tools/smoke.sh` (backend up): every resource lists + reads with 200.

@@ -71,32 +71,32 @@ export const DELETE_GUARDS: Record<string, { model: string; fk: string; label: s
     {
       "model": "levelAgentiveRole",
       "fk": "levelId",
-      "label": "level agentive role"
+      "label": "agentive role"
     },
     {
       "model": "levelCommunicativeGoal",
       "fk": "levelId",
-      "label": "level communicative goal"
+      "label": "communicative goal"
     },
     {
       "model": "levelGreekLatin",
       "fk": "levelId",
-      "label": "level greek latin"
+      "label": "ancient label"
     },
     {
       "model": "levelLevelCategory",
       "fk": "levelId",
-      "label": "level level category"
+      "label": "text type"
     },
     {
       "model": "levelObject",
       "fk": "levelId",
-      "label": "level object"
+      "label": "object"
     },
     {
       "model": "levelProductionStage",
       "fk": "levelId",
-      "label": "level production stage"
+      "label": "production stage"
     }
   ],
   "locationType": [
@@ -115,22 +115,22 @@ export const DELETE_GUARDS: Record<string, { model: string; fk: string; label: s
     {
       "model": "attestationHonorificEpithet",
       "fk": "attestationId",
-      "label": "attestation honorific epithet"
+      "label": "honorific epithet"
     },
     {
       "model": "attestationOccupation",
       "fk": "attestationId",
-      "label": "attestation occupation"
+      "label": "occupation"
     },
     {
       "model": "attestationRole",
       "fk": "attestationId",
-      "label": "attestation role"
+      "label": "role"
     },
     {
       "model": "attestationSocialRank",
       "fk": "attestationId",
-      "label": "attestation social rank"
+      "label": "social rank"
     },
     {
       "model": "handshiftAnnotation",
@@ -142,28 +142,28 @@ export const DELETE_GUARDS: Record<string, { model: string; fk: string; label: s
     {
       "model": "attestationHonorificEpithet",
       "fk": "honorificEpithetId",
-      "label": "attestation honorific epithet"
+      "label": "honorific epithet"
     }
   ],
   "occupation": [
     {
       "model": "attestationOccupation",
       "fk": "occupationId",
-      "label": "attestation occupation"
+      "label": "occupation"
     }
   ],
   "role": [
     {
       "model": "attestationRole",
       "fk": "roleId",
-      "label": "attestation role"
+      "label": "role"
     }
   ],
   "socialRank": [
     {
       "model": "attestationSocialRank",
       "fk": "socialRankId",
-      "label": "attestation social rank"
+      "label": "social rank"
     }
   ],
   "communicativeGoalSubtype": [
@@ -692,57 +692,57 @@ export const DELETE_GUARDS: Record<string, { model: string; fk: string; label: s
     {
       "model": "textCollaborator",
       "fk": "textId",
-      "label": "text collaborator"
+      "label": "collaborator"
     },
     {
       "model": "textFlags",
       "fk": "textId",
-      "label": "text flags"
+      "label": "flag"
     },
     {
       "model": "textForm",
       "fk": "textId",
-      "label": "text form"
+      "label": "form"
     },
     {
       "model": "textImage",
       "fk": "textId",
-      "label": "text image"
+      "label": "image"
     },
     {
       "model": "textKeyword",
       "fk": "textId",
-      "label": "text keyword"
+      "label": "keyword"
     },
     {
       "model": "textLanguage",
       "fk": "textId",
-      "label": "text language"
+      "label": "language"
     },
     {
       "model": "textLocation",
       "fk": "textId",
-      "label": "text location"
+      "label": "place"
     },
     {
       "model": "textMaterial",
       "fk": "textId",
-      "label": "text material"
+      "label": "material"
     },
     {
       "model": "textPreservationState",
       "fk": "textId",
-      "label": "text preservation state"
+      "label": "preservation state"
     },
     {
       "model": "textProject",
       "fk": "textId",
-      "label": "text project"
+      "label": "project"
     },
     {
       "model": "textScript",
       "fk": "textId",
-      "label": "text script"
+      "label": "script"
     },
     {
       "model": "textSelection",
@@ -752,29 +752,29 @@ export const DELETE_GUARDS: Record<string, { model: string; fk: string; label: s
     {
       "model": "textSocialDistance",
       "fk": "textId",
-      "label": "text social distance"
+      "label": "social distance"
     },
     {
       "model": "textTranslation",
       "fk": "textId",
-      "label": "text translation"
+      "label": "translation"
     },
     {
       "model": "textUrl",
       "fk": "textId",
-      "label": "text url"
+      "label": "link"
     },
     {
       "model": "textWritingDirection",
       "fk": "textId",
-      "label": "text writing direction"
+      "label": "writing direction"
     }
   ],
   "agentiveRole": [
     {
       "model": "levelAgentiveRole",
       "fk": "agentiveRoleId",
-      "label": "level agentive role"
+      "label": "agentive role"
     }
   ],
   "levelCategoryCategory": [
@@ -802,35 +802,35 @@ export const DELETE_GUARDS: Record<string, { model: string; fk: string; label: s
     {
       "model": "levelCommunicativeGoal",
       "fk": "communicativeGoalId",
-      "label": "level communicative goal"
+      "label": "communicative goal"
     }
   ],
   "greekLatin": [
     {
       "model": "levelGreekLatin",
       "fk": "greekLatinId",
-      "label": "level greek latin"
+      "label": "ancient label"
     }
   ],
   "levelCategory": [
     {
       "model": "levelLevelCategory",
       "fk": "levelCategoryId",
-      "label": "level level category"
+      "label": "text type"
     }
   ],
   "object": [
     {
       "model": "levelObject",
       "fk": "objectId",
-      "label": "level object"
+      "label": "object"
     }
   ],
   "productionStage": [
     {
       "model": "levelProductionStage",
       "fk": "productionStageId",
-      "label": "level production stage"
+      "label": "production stage"
     }
   ],
   "annotationFormulaicityLexis": [
@@ -900,19 +900,19 @@ export const DELETE_GUARDS: Record<string, { model: string; fk: string; label: s
     {
       "model": "locationRegion",
       "fk": "locationId",
-      "label": "location region"
+      "label": "region"
     },
     {
       "model": "textLocation",
       "fk": "locationId",
-      "label": "text location"
+      "label": "place"
     }
   ],
   "region": [
     {
       "model": "locationRegion",
       "fk": "regionId",
-      "label": "location region"
+      "label": "region"
     }
   ],
   "annotationFormulaicityMorphology": [
@@ -1290,84 +1290,84 @@ export const DELETE_GUARDS: Record<string, { model: string; fk: string; label: s
     {
       "model": "textCollaborator",
       "fk": "collaboratorId",
-      "label": "text collaborator"
+      "label": "collaborator"
     }
   ],
   "form": [
     {
       "model": "textForm",
       "fk": "formId",
-      "label": "text form"
+      "label": "form"
     }
   ],
   "image": [
     {
       "model": "textImage",
       "fk": "imageId",
-      "label": "text image"
+      "label": "image"
     }
   ],
   "keyword": [
     {
       "model": "textKeyword",
       "fk": "keywordId",
-      "label": "text keyword"
+      "label": "keyword"
     }
   ],
   "language": [
     {
       "model": "textLanguage",
       "fk": "languageId",
-      "label": "text language"
+      "label": "language"
     }
   ],
   "material": [
     {
       "model": "textMaterial",
       "fk": "materialId",
-      "label": "text material"
+      "label": "material"
     }
   ],
   "preservationState": [
     {
       "model": "textPreservationState",
       "fk": "preservationStateId",
-      "label": "text preservation state"
+      "label": "preservation state"
     }
   ],
   "project": [
     {
       "model": "textProject",
       "fk": "projectId",
-      "label": "text project"
+      "label": "project"
     }
   ],
   "script": [
     {
       "model": "textScript",
       "fk": "scriptId",
-      "label": "text script"
+      "label": "script"
     }
   ],
   "socialDistance": [
     {
       "model": "textSocialDistance",
       "fk": "socialDistanceId",
-      "label": "text social distance"
+      "label": "social distance"
     }
   ],
   "url": [
     {
       "model": "textUrl",
       "fk": "urlId",
-      "label": "text url"
+      "label": "link"
     }
   ],
   "writingDirection": [
     {
       "model": "textWritingDirection",
       "fk": "writingDirectionId",
-      "label": "text writing direction"
+      "label": "writing direction"
     }
   ],
   "annotationAccronym": [

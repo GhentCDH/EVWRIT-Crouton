@@ -15,4 +15,5 @@ for r in $(curl -s "$base/crouton/status.json" | jq -r '.resources[].path'); do
   if [ -n "$id" ]; then c=$(curl -s -o /dev/null -w '%{http_code}' "$base/$r/$id"); [ "$c" != "200" ] && { echo "ONE $r/$id -> $c"; fail=$((fail+1)); }; fi
 done
 echo "resources: $n, failures: $fail"
+[ "$n" -gt 0 ] || { echo "no resources listed — is the backend up?"; exit 1; }
 [ "$fail" = 0 ]
