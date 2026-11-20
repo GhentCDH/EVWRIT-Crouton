@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "textStructureStandardForm",
+  "route": "textStructureStandardForm",
+  "source": {
+    "model": "textStructureStandardForm",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "TextStructureStandardForm"
+  },
+  "title": "Text structure standard form",
+  "sidebar": {
+    "hide": false,
+    "group": "vocabTextStructure",
+    "position": 15,
+    "label": "Standard form"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "textStructureStandardFormId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "genericTextStructureAnnotation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "orthographyAnnotation",
+  "route": "orthographyAnnotation",
+  "source": {
+    "model": "orthographyAnnotation",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "OrthographyAnnotation"
+  },
+  "title": "Orthography annotation",
+  "sidebar": {
+    "hide": false,
+    "group": "annotations",
+    "position": 4
+  },
+  "operations": {
+    "findAll": {
+      "include": [
+        "textSelection"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "textSelection"
+      ]
+    },
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "textSelection": {
+      "label": "Selected text",
+      "hiddenInForm": true,
+      "displayKey": "text",
+      "relation": {
+        "resource": "../textSelection/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textSelectionId",
+        "displayKey": "text"
+      },
+      "hiddenInView": false
+    },
+    "orthographyAnnotationId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textSelectionId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationStandardFormOrthographyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationTypeOrthographyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationSubtypeOrthographyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationWordclassOrthographyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationFormulaicityOrthographyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationPrescriptionOrthographyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationProscriptionOrthographyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationPositionInWordOrthographyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationIdentifierOrthographyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "created": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "createdBy": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "modified": {
+      "fieldInput": {
+        "type": "date"
+      }
+    },
+    "modifiedBy": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "revisionStatus": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "annotationFormulaicityOrthography": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationIdentifierOrthography": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationPositionInWordOrthography": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationPrescriptionOrthography": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationProscriptionOrthography": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationStandardFormOrthography": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationSubtypeOrthography": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationTypeOrthography": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationWordclassOrthography": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

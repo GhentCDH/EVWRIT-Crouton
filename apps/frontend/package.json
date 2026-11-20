@@ -1,0 +1,31 @@
+{
+  "name": "@crouton/frontend",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "serve": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@crouton/generated-default-types": "workspace:*",
+    "@ghentcdh/annotated-text": "1.3.1",
+    "@ghentcdh/crouton-vue": "0.1.0",
+    "axios": "^1.7.0",
+    "vee-validate": "5.0.0-beta.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/node": "^22.0.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "daisyui": "^5.6.0",
+    "eslint-plugin-vue": "^10.0.0",
+    "tailwindcss": "^4.3.0",
+    "typescript": "~5.9.0",
+    "vite": "^6.0.0"
+  }
+}

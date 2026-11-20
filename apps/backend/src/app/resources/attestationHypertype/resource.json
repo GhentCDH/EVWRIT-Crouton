@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "attestationHypertype",
+  "route": "attestationHypertype",
+  "source": {
+    "model": "attestationHypertype",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "AttestationHypertype"
+  },
+  "title": "Attestation hypertype",
+  "sidebar": {
+    "hide": false,
+    "group": "people",
+    "position": 3
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "attestationHypertypeId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "attestation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

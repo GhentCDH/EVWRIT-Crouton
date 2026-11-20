@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "textTranslation",
+  "route": "textTranslation",
+  "source": {
+    "model": "textTranslation",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "TextTranslation"
+  },
+  "title": "Text translation",
+  "sidebar": {
+    "hide": false,
+    "group": "texts",
+    "position": 2
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "textTranslationId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textId": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "text": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "isoLanguageId": {
+      "fieldInput": {
+        "type": "string"
+      }
+    }
+  }
+}

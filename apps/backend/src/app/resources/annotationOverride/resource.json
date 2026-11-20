@@ -1,0 +1,81 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "annotationOverride",
+  "route": "annotationOverride",
+  "source": {
+    "model": "annotationOverride",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "AnnotationOverride"
+  },
+  "title": "Annotation override",
+  "sidebar": {
+    "hide": false,
+    "group": "annotations",
+    "position": 9
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "annotationOverrideId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationId": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "annotationType": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "selectionStart": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "hiddenInTable": true
+    },
+    "selectionLength": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "hiddenInTable": true
+    },
+    "selectionEnd": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "hiddenInTable": true
+    },
+    "isDeleted": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "created": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "modified": {
+      "fieldInput": {
+        "type": "date"
+      }
+    }
+  }
+}

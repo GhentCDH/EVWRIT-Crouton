@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "annotationAccronym",
+  "route": "annotationAccronym",
+  "source": {
+    "model": "annotationAccronym",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "AnnotationAccronym"
+  },
+  "title": "Annotation accronym",
+  "sidebar": {
+    "hide": false,
+    "group": "vocabTypography",
+    "position": 3,
+    "label": "Accronym"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "annotationAccronymId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "typographyAnnotation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

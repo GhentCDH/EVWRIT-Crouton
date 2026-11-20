@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "textForm",
+  "route": "textForm",
+  "source": {
+    "model": "textForm",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "TextForm"
+  },
+  "title": "Text form",
+  "sidebar": {
+    "hide": false,
+    "group": "links",
+    "position": 13,
+    "label": "Text ↔ Form"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "textFormId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "formId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "form": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "text": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

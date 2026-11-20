@@ -1,0 +1,182 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "layoutTextStructure",
+  "route": "layoutTextStructure",
+  "source": {
+    "model": "layoutTextStructure",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "LayoutTextStructure"
+  },
+  "title": "Layout text structure",
+  "sidebar": {
+    "hide": false,
+    "group": "textStructure",
+    "position": 4
+  },
+  "operations": {
+    "findAll": {
+      "include": [
+        "textSelection"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "textSelection"
+      ]
+    },
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "textSelection": {
+      "label": "Selected text",
+      "hiddenInForm": true,
+      "displayKey": "text",
+      "relation": {
+        "resource": "../textSelection/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textSelectionId",
+        "displayKey": "text"
+      },
+      "hiddenInView": false
+    },
+    "layoutTextStructureId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textSelectionId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "layoutTextStructurePartId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "layoutTextStructurePartNumber": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "textStructureSpacingId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "textStructureSeparationId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "textStructureOrientationId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "textStructureAlignmentId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "textStructureIndentationId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "textStructureLectionalSignsId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "textStructureLineationId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "textStructurePaginationId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "comment": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "preservationStatus": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "layoutTextStructurePart": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textStructureAlignment": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textStructureIndentation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textStructureLectionalSigns": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textStructureLineation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textStructureOrientation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textStructurePagination": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textStructureSeparation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textStructureSpacing": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "layoutTextStructureAnnotation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

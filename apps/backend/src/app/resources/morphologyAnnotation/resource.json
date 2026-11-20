@@ -1,0 +1,188 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "morphologyAnnotation",
+  "route": "morphologyAnnotation",
+  "source": {
+    "model": "morphologyAnnotation",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "MorphologyAnnotation"
+  },
+  "title": "Morphology annotation",
+  "sidebar": {
+    "hide": false,
+    "group": "annotations",
+    "position": 3
+  },
+  "operations": {
+    "findAll": {
+      "include": [
+        "textSelection"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "textSelection"
+      ]
+    },
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "textSelection": {
+      "label": "Selected text",
+      "hiddenInForm": true,
+      "displayKey": "text",
+      "relation": {
+        "resource": "../textSelection/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textSelectionId",
+        "displayKey": "text"
+      },
+      "hiddenInView": false
+    },
+    "morphologyAnnotationId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textSelectionId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationStandardFormMorphologyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationTypeMorphologyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationSubtypeMorphologyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationWordclassMorphologyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationFormulaicityMorphologyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationPrescriptionMorphologyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationProscriptionMorphologyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationPositionInWordMorphologyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationIdentifierMorphologyId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "created": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "createdBy": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "modified": {
+      "fieldInput": {
+        "type": "date"
+      }
+    },
+    "modifiedBy": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "revisionStatus": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "annotationFormulaicityMorphology": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationIdentifierMorphology": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationPositionInWordMorphology": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationPrescriptionMorphology": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationProscriptionMorphology": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationStandardFormMorphology": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationSubtypeMorphology": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationTypeMorphology": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationWordclassMorphology": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

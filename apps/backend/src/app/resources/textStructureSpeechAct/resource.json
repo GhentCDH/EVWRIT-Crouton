@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "textStructureSpeechAct",
+  "route": "textStructureSpeechAct",
+  "source": {
+    "model": "textStructureSpeechAct",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "TextStructureSpeechAct"
+  },
+  "title": "Text structure speech act",
+  "sidebar": {
+    "hide": false,
+    "group": "vocabTextStructure",
+    "position": 14,
+    "label": "Speech act"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "textStructureSpeechActId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "genericTextStructureAnnotation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

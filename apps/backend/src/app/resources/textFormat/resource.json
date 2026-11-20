@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "textFormat",
+  "route": "textFormat",
+  "source": {
+    "model": "textFormat",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "TextFormat"
+  },
+  "title": "Text format",
+  "sidebar": {
+    "hide": false,
+    "group": "description",
+    "position": 3
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "textFormatId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "text": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

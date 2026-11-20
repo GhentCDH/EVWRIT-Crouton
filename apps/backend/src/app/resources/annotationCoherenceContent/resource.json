@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "annotationCoherenceContent",
+  "route": "annotationCoherenceContent",
+  "source": {
+    "model": "annotationCoherenceContent",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "AnnotationCoherenceContent"
+  },
+  "title": "Annotation coherence content",
+  "sidebar": {
+    "hide": false,
+    "group": "vocabMorphoSyntax",
+    "position": 10,
+    "label": "Coherence: content"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "annotationCoherenceContentId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "morphoSyntacticalAnnotation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

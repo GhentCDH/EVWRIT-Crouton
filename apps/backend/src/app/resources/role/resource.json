@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "role",
+  "route": "role",
+  "source": {
+    "model": "role",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "Role"
+  },
+  "title": "Role",
+  "sidebar": {
+    "hide": false,
+    "group": "people",
+    "position": 4
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "roleId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "attestationRole": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

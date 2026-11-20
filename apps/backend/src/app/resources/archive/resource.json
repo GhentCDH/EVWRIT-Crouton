@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "archive",
+  "route": "archive",
+  "source": {
+    "model": "archive",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "Archive"
+  },
+  "title": "Archive",
+  "sidebar": {
+    "hide": false,
+    "group": "texts",
+    "position": 6
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "archiveId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    }
+  }
+}

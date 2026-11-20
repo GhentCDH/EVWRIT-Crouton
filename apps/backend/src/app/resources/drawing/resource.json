@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "drawing",
+  "route": "drawing",
+  "source": {
+    "model": "drawing",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "Drawing"
+  },
+  "title": "Drawing",
+  "sidebar": {
+    "hide": false,
+    "group": "description",
+    "position": 10
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "drawingId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "text": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

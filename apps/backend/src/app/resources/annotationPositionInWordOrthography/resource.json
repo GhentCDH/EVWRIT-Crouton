@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "annotationPositionInWordOrthography",
+  "route": "annotationPositionInWordOrthography",
+  "source": {
+    "model": "annotationPositionInWordOrthography",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "AnnotationPositionInWordOrthography"
+  },
+  "title": "Annotation position in word orthography",
+  "sidebar": {
+    "hide": false,
+    "group": "vocabOrthography",
+    "position": 3,
+    "label": "Position in word"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "annotationPositionInWordOrthographyId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "orthographyAnnotation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

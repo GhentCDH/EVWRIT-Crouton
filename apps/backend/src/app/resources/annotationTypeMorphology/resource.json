@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "annotationTypeMorphology",
+  "route": "annotationTypeMorphology",
+  "source": {
+    "model": "annotationTypeMorphology",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "AnnotationTypeMorphology"
+  },
+  "title": "Annotation type morphology",
+  "sidebar": {
+    "hide": false,
+    "group": "vocabMorphology",
+    "position": 8,
+    "label": "Type"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "annotationTypeMorphologyId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "morphologyAnnotation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "genericAgentiveRole",
+  "route": "genericAgentiveRole",
+  "source": {
+    "model": "genericAgentiveRole",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "GenericAgentiveRole"
+  },
+  "title": "Generic agentive role",
+  "sidebar": {
+    "hide": false,
+    "group": "levels",
+    "position": 10
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "genericAgentiveRoleId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "agentiveRole": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

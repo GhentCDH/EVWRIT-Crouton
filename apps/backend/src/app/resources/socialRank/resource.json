@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "socialRank",
+  "route": "socialRank",
+  "source": {
+    "model": "socialRank",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "SocialRank"
+  },
+  "title": "Social rank",
+  "sidebar": {
+    "hide": false,
+    "group": "people",
+    "position": 6
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "socialRankId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "attestationSocialRank": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

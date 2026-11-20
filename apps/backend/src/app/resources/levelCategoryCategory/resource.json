@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "levelCategoryCategory",
+  "route": "levelCategoryCategory",
+  "source": {
+    "model": "levelCategoryCategory",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "LevelCategoryCategory"
+  },
+  "title": "Level category category",
+  "sidebar": {
+    "hide": false,
+    "group": "levels",
+    "position": 4,
+    "label": "Level category: category"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "levelCategoryCategoryId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "levelCategory": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

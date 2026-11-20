@@ -1,0 +1,34 @@
+{
+  ".claude/skills/crouton/SKILL.md": {
+    "version": "0.1.0",
+    "hash": "f7cce2fbde930fb39e21410bd7b799db89fa1392a4e9ac64335def1078e23197"
+  },
+  ".claude/skills/crouton/references/common-mistakes.md": {
+    "version": "0.1.0",
+    "hash": "da4885e38676197d3b5a41a94cfd08974805b6027ae32bd02503e1a31e87c548"
+  },
+  ".claude/skills/crouton/references/data-sources.md": {
+    "version": "0.1.0",
+    "hash": "d47602fa1762f28367fafaeed33a9d6039942d42075debf8bd2167e6df9664e1"
+  },
+  ".claude/skills/crouton/references/field-inputs.md": {
+    "version": "0.1.0",
+    "hash": "5761d8efd2c913825b774af5d2ede3754e17da1c0059a05586b0931c729130c7"
+  },
+  ".claude/skills/crouton/references/recipes.md": {
+    "version": "0.1.0",
+    "hash": "b4aa68bb7d234a3815009bbda4c47164287ec81214e54333a539ffae90558959"
+  },
+  ".claude/skills/crouton/references/relations.md": {
+    "version": "0.1.0",
+    "hash": "2d00d6a782620a34fa3c7396af1d15dc0496bf5f2723a1d06cfdef62ea09cb23"
+  },
+  ".claude/skills/crouton/references/resource-json.md": {
+    "version": "0.1.0",
+    "hash": "f527030e2b61448e02fe2b846894165e15d6b2c4f76814d34d341d70a0a62b85"
+  },
+  ".cursor/rules/crouton.mdc": {
+    "version": "0.1.0",
+    "hash": "760d0e547146e34d38f9a39099e1678d75341bce38df61d3136b64680aba6d9c"
+  }
+}

@@ -1,0 +1,13 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../generated/default/client"
+}
+
+generator crouton {
+  provider  = "crouton-prisma"
+  zodOutput = "../../generated/default/types/src"
+}
+
+datasource db {
+  provider = "postgresql"
+}

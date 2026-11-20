@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "keyword",
+  "route": "keyword",
+  "source": {
+    "model": "keyword",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "Keyword"
+  },
+  "title": "Keyword",
+  "sidebar": {
+    "hide": false,
+    "group": "texts",
+    "position": 9
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "keywordId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "textKeyword": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

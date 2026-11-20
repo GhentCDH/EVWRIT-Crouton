@@ -1,0 +1,2191 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../generated/default/client"
+}
+
+generator crouton {
+  provider  = "crouton-prisma"
+  zodOutput = "../../generated/default/types/src"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Age {
+  ageId       Int           @id(map: "age_pk") @default(autoincrement()) @map("age_id")
+  name        String?       @unique(map: "age_name_index") @db.VarChar(250)
+  attestation Attestation[]
+
+  @@map("age")
+}
+
+model AgentiveRole {
+  agentiveRoleId        Int                  @id(map: "agentive_role_pk") @map("agentive_role_id")
+  name                  String               @db.VarChar
+  genericName           String               @map("generic_name") @db.VarChar
+  genericAgentiveRoleId Int?                 @map("generic_agentive_role_id")
+  genericAgentiveRole   GenericAgentiveRole? @relation(fields: [genericAgentiveRoleId], references: [genericAgentiveRoleId], onDelete: NoAction, onUpdate: NoAction, map: "generic_agentive_role_id_fk")
+  levelAgentiveRole     LevelAgentiveRole[]
+
+  @@map("agentive_role")
+}
+
+model AncientPerson {
+  ancientPersonId Int           @id(map: "ancient_person_pk") @map("ancient_person_id")
+  tmId            Int?          @map("tm_id")
+  name            String?       @db.VarChar
+  alias           String?       @db.VarChar
+  patronymic      String?       @db.VarChar
+  genderId        Int?          @map("gender_id")
+  gender          Gender?       @relation(fields: [genderId], references: [genderId], onDelete: NoAction, onUpdate: NoAction, map: "gender_id_fk")
+  attestation     Attestation[]
+
+  @@map("ancient_person")
+}
+
+model AnnotationAbbreviation {
+  annotationAbbreviationId Int                    @id(map: "annotation_abbreviation_pk") @default(autoincrement()) @map("annotation_abbreviation_id")
+  name                     String?                @unique(map: "annotation_abbreviation_name_index") @db.VarChar(250)
+  handshiftAnnotation      HandshiftAnnotation[]
+  typographyAnnotation     TypographyAnnotation[]
+
+  @@map("annotation_abbreviation")
+}
+
+model AnnotationAccentuation {
+  annotationAccentuationId Int                    @id(map: "annotation_accentuation_pk") @default(autoincrement()) @map("annotation_accentuation_id")
+  name                     String?                @unique(map: "annotation_accentuation_name_index") @db.VarChar(250)
+  handshiftAnnotation      HandshiftAnnotation[]
+  typographyAnnotation     TypographyAnnotation[]
+
+  @@map("annotation_accentuation")
+}
+
+model AnnotationAccronym {
+  annotationAccronymId Int                    @id(map: "annotation_accronym_pk") @default(autoincrement()) @map("annotation_accronym_id")
+  name                 String?                @unique(map: "annotation_accronym_name_index") @db.VarChar(250)
+  typographyAnnotation TypographyAnnotation[]
+
+  @@map("annotation_accronym")
+}
+
+model AnnotationAspectContent {
+  annotationAspectContentId   Int                           @id(map: "annotation_aspect_content_pk") @default(autoincrement()) @map("annotation_aspect_content_id")
+  name                        String?                       @unique(map: "annotation_aspect_content_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_aspect_content")
+}
+
+model AnnotationAspectContext {
+  annotationAspectContextId   Int                           @id(map: "annotation_aspect_context_pk") @default(autoincrement()) @map("annotation_aspect_context_id")
+  name                        String?                       @unique(map: "annotation_aspect_context_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_aspect_context")
+}
+
+model AnnotationAspectForm {
+  annotationAspectFormId      Int                           @id(map: "annotation_aspect_form_pk") @default(autoincrement()) @map("annotation_aspect_form_id")
+  name                        String?                       @unique(map: "annotation_aspect_form_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_aspect_form")
+}
+
+model AnnotationBigraphismComments {
+  annotationBigraphismCommentsId Int                  @id(map: "annotation_bigraphism_comments_pk") @default(autoincrement()) @map("annotation_bigraphism_comments_id")
+  name                           String?              @unique(map: "annotation_bigraphism_comments_name_index") @db.VarChar(250)
+  languageAnnotation             LanguageAnnotation[]
+
+  @@map("annotation_bigraphism_comments")
+}
+
+model AnnotationBigraphismDomain {
+  annotationBigraphismDomainId Int                  @id(map: "annotation_bigraphism_domain_pk") @default(autoincrement()) @map("annotation_bigraphism_domain_id")
+  name                         String?              @unique(map: "annotation_bigraphism_domain_name_index") @db.VarChar(250)
+  languageAnnotation           LanguageAnnotation[]
+
+  @@map("annotation_bigraphism_domain")
+}
+
+model AnnotationBigraphismFormulaicity {
+  annotationBigraphismFormulaicityId Int                  @id(map: "annotation_bigraphism_formulaicity_pk") @default(autoincrement()) @map("annotation_bigraphism_formulaicity_id")
+  name                               String?              @unique(map: "annotation_bigraphism_formulaicity_name_index") @db.VarChar(250)
+  languageAnnotation                 LanguageAnnotation[]
+
+  @@map("annotation_bigraphism_formulaicity")
+}
+
+model AnnotationBigraphismRank {
+  annotationBigraphismRankId Int                  @id(map: "annotation_bigraphism_rank_pk") @default(autoincrement()) @map("annotation_bigraphism_rank_id")
+  name                       String?              @unique(map: "annotation_bigraphism_rank_name_index") @db.VarChar(250)
+  languageAnnotation         LanguageAnnotation[]
+
+  @@map("annotation_bigraphism_rank")
+}
+
+model AnnotationBigraphismType {
+  annotationBigraphismTypeId Int                  @id(map: "annotation_bigraphism_type_pk") @default(autoincrement()) @map("annotation_bigraphism_type_id")
+  name                       String?              @unique(map: "annotation_bigraphism_type_name_index") @db.VarChar(250)
+  languageAnnotation         LanguageAnnotation[]
+
+  @@map("annotation_bigraphism_type")
+}
+
+model AnnotationCaseContent {
+  annotationCaseContentId     Int                           @id(map: "annotation_case_content_pk") @default(autoincrement()) @map("annotation_case_content_id")
+  name                        String?                       @unique(map: "annotation_case_content_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_case_content")
+}
+
+model AnnotationCaseContext {
+  annotationCaseContextId     Int                           @id(map: "annotation_case_context_pk") @default(autoincrement()) @map("annotation_case_context_id")
+  name                        String?                       @unique(map: "annotation_case_context_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_case_context")
+}
+
+model AnnotationCaseForm {
+  annotationCaseFormId        Int                           @id(map: "annotation_case_form_pk") @default(autoincrement()) @map("annotation_case_form_id")
+  name                        String?                       @unique(map: "annotation_case_form_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_case_form")
+}
+
+model AnnotationCliticContent {
+  annotationCliticContentId   Int                           @id(map: "annotation_clitic_content_pk") @default(autoincrement()) @map("annotation_clitic_content_id")
+  name                        String?                       @unique(map: "annotation_clitic_content_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_clitic_content")
+}
+
+model AnnotationCliticContext {
+  annotationCliticContextId   Int                           @id(map: "annotation_clitic_context_pk") @default(autoincrement()) @map("annotation_clitic_context_id")
+  name                        String?                       @unique(map: "annotation_clitic_context_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_clitic_context")
+}
+
+model AnnotationCliticForm {
+  annotationCliticFormId      Int                           @id(map: "annotation_clitic_form_pk") @default(autoincrement()) @map("annotation_clitic_form_id")
+  name                        String?                       @unique(map: "annotation_clitic_form_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_clitic_form")
+}
+
+model AnnotationCodeswitchingComments {
+  annotationCodeswitchingCommentsId Int                  @id(map: "annotation_codeswitching_comments_pk") @default(autoincrement()) @map("annotation_codeswitching_comments_id")
+  name                              String?              @unique(map: "annotation_codeswitching_comments_name_index") @db.VarChar(250)
+  languageAnnotation                LanguageAnnotation[]
+
+  @@map("annotation_codeswitching_comments")
+}
+
+model AnnotationCodeswitchingDomain {
+  annotationCodeswitchingDomainId Int                  @id(map: "annotation_codeswitching_domain_pk") @default(autoincrement()) @map("annotation_codeswitching_domain_id")
+  name                            String?              @unique(map: "annotation_codeswitching_domain_name_index") @db.VarChar(250)
+  languageAnnotation              LanguageAnnotation[]
+
+  @@map("annotation_codeswitching_domain")
+}
+
+model AnnotationCodeswitchingFormulaicity {
+  annotationCodeswitchingFormulaicityId Int                  @id(map: "annotation_codeswitching_formulaicity_pk") @default(autoincrement()) @map("annotation_codeswitching_formulaicity_id")
+  name                                  String?              @unique(map: "annotation_codeswitching_formulaicity_name_index") @db.VarChar(250)
+  languageAnnotation                    LanguageAnnotation[]
+
+  @@map("annotation_codeswitching_formulaicity")
+}
+
+model AnnotationCodeswitchingRank {
+  annotationCodeswitchingRankId Int                  @id(map: "annotation_codeswitching_rank_pk") @default(autoincrement()) @map("annotation_codeswitching_rank_id")
+  name                          String?              @unique(map: "annotation_codeswitching_rank_name_index") @db.VarChar(250)
+  languageAnnotation            LanguageAnnotation[]
+
+  @@map("annotation_codeswitching_rank")
+}
+
+model AnnotationCodeswitchingType {
+  annotationCodeswitchingTypeId Int                  @id(map: "annotation_codeswitching_type_pk") @default(autoincrement()) @map("annotation_codeswitching_type_id")
+  name                          String?              @unique(map: "annotation_codeswitching_type_name_index") @db.VarChar(250)
+  languageAnnotation            LanguageAnnotation[]
+
+  @@map("annotation_codeswitching_type")
+}
+
+model AnnotationCoherenceContent {
+  annotationCoherenceContentId Int                           @id(map: "annotation_coherence_content_pk") @default(autoincrement()) @map("annotation_coherence_content_id")
+  name                         String?                       @unique(map: "annotation_coherence_content_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation  MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_coherence_content")
+}
+
+model AnnotationCoherenceContext {
+  annotationCoherenceContextId Int                           @id(map: "annotation_coherence_context_pk") @default(autoincrement()) @map("annotation_coherence_context_id")
+  name                         String?                       @unique(map: "annotation_coherence_context_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation  MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_coherence_context")
+}
+
+model AnnotationCoherenceForm {
+  annotationCoherenceFormId   Int                           @id(map: "annotation_coherence_form_pk") @default(autoincrement()) @map("annotation_coherence_form_id")
+  name                        String?                       @unique(map: "annotation_coherence_form_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_coherence_form")
+}
+
+model AnnotationComplementationContent {
+  annotationComplementationContentId Int                           @id(map: "annotation_complementation_content_pk") @default(autoincrement()) @map("annotation_complementation_content_id")
+  name                               String?                       @unique(map: "annotation_complementation_content_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation        MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_complementation_content")
+}
+
+model AnnotationComplementationContext {
+  annotationComplementationContextId Int                           @id(map: "annotation_complementation_context_pk") @default(autoincrement()) @map("annotation_complementation_context_id")
+  name                               String?                       @unique(map: "annotation_complementation_context_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation        MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_complementation_context")
+}
+
+model AnnotationComplementationForm {
+  annotationComplementationFormId Int                           @id(map: "annotation_complementation_form_pk") @default(autoincrement()) @map("annotation_complementation_form_id")
+  name                            String?                       @unique(map: "annotation_complementation_form_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation     MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_complementation_form")
+}
+
+model AnnotationConnectivity {
+  annotationConnectivityId Int                    @id(map: "annotation_connectivity_pk") @default(autoincrement()) @map("annotation_connectivity_id")
+  name                     String?                @unique(map: "annotation_connectivity_name_index") @db.VarChar(250)
+  handshiftAnnotation      HandshiftAnnotation[]
+  typographyAnnotation     TypographyAnnotation[]
+
+  @@map("annotation_connectivity")
+}
+
+model AnnotationCorrection {
+  annotationCorrectionId Int                    @id(map: "annotation_correction_pk") @default(autoincrement()) @map("annotation_correction_id")
+  name                   String?                @unique(map: "annotation_correction_name_index") @db.VarChar(250)
+  handshiftAnnotation    HandshiftAnnotation[]
+  typographyAnnotation   TypographyAnnotation[]
+
+  @@map("annotation_correction")
+}
+
+model AnnotationCurvature {
+  annotationCurvatureId Int                    @id(map: "annotation_curvature_pk") @default(autoincrement()) @map("annotation_curvature_id")
+  name                  String?                @unique(map: "annotation_curvature_name_index") @db.VarChar(250)
+  handshiftAnnotation   HandshiftAnnotation[]
+  typographyAnnotation  TypographyAnnotation[]
+
+  @@map("annotation_curvature")
+}
+
+model AnnotationDegreeOfFormality {
+  annotationDegreeOfFormalityId Int                   @id(map: "annotation_degree_of_formality_pk") @default(autoincrement()) @map("annotation_degree_of_formality_id")
+  name                          String?               @unique(map: "annotation_degree_of_formality_name_index") @db.VarChar(250)
+  handshiftAnnotation           HandshiftAnnotation[]
+
+  @@map("annotation_degree_of_formality")
+}
+
+model AnnotationDeletion {
+  annotationDeletionId Int                    @id(map: "annotation_deletion_pk") @default(autoincrement()) @map("annotation_deletion_id")
+  name                 String?                @unique(map: "annotation_deletion_name_index") @db.VarChar(250)
+  typographyAnnotation TypographyAnnotation[]
+
+  @@map("annotation_deletion")
+}
+
+model AnnotationExpansion {
+  annotationExpansionId Int                    @id(map: "annotation_expansion_pk") @default(autoincrement()) @map("annotation_expansion_id")
+  name                  String?                @unique(map: "annotation_expansion_name_index") @db.VarChar(250)
+  handshiftAnnotation   HandshiftAnnotation[]
+  typographyAnnotation  TypographyAnnotation[]
+
+  @@map("annotation_expansion")
+}
+
+model AnnotationFormulaicityLexis {
+  annotationFormulaicityLexisId Int               @id(map: "annotation_formulaicity_lexis_pk") @default(autoincrement()) @map("annotation_formulaicity_lexis_id")
+  name                          String?           @unique(map: "annotation_formulaicity_lexis_name_index") @db.VarChar(250)
+  lexisAnnotation               LexisAnnotation[]
+
+  @@map("annotation_formulaicity_lexis")
+}
+
+model AnnotationFormulaicityMorphology {
+  annotationFormulaicityMorphologyId Int                    @id(map: "annotation_formulaicity_morphology_pk") @default(autoincrement()) @map("annotation_formulaicity_morphology_id")
+  name                               String?                @unique(map: "annotation_formulaicity_morphology_name_index") @db.VarChar(250)
+  morphologyAnnotation               MorphologyAnnotation[]
+
+  @@map("annotation_formulaicity_morphology")
+}
+
+model AnnotationFormulaicityOrthography {
+  annotationFormulaicityOrthographyId Int                     @id(map: "annotation_formulaicity_orthography_pk") @default(autoincrement()) @map("annotation_formulaicity_orthography_id")
+  name                                String?                 @unique(map: "annotation_formulaicity_orthography_name_index") @db.VarChar(250)
+  orthographyAnnotation               OrthographyAnnotation[]
+
+  @@map("annotation_formulaicity_orthography")
+}
+
+model AnnotationIdentifierLexis {
+  annotationIdentifierLexisId Int               @id(map: "annotation_identifier_lexis_pk") @default(autoincrement()) @map("annotation_identifier_lexis_id")
+  name                        String?           @unique(map: "annotation_identifier_lexis_name_index") @db.VarChar(250)
+  lexisAnnotation             LexisAnnotation[]
+
+  @@map("annotation_identifier_lexis")
+}
+
+model AnnotationIdentifierMorphology {
+  annotationIdentifierMorphologyId Int                    @id(map: "annotation_identifier_morphology_pk") @default(autoincrement()) @map("annotation_identifier_morphology_id")
+  name                             String?                @unique(map: "annotation_identifier_morphology_name_index") @db.VarChar(250)
+  morphologyAnnotation             MorphologyAnnotation[]
+
+  @@map("annotation_identifier_morphology")
+}
+
+model AnnotationIdentifierOrthography {
+  annotationIdentifierOrthographyId Int                     @id(map: "annotation_identifier_orthography_pk") @default(autoincrement()) @map("annotation_identifier_orthography_id")
+  name                              String?                 @unique(map: "annotation_identifier_orthography_name_index") @db.VarChar(250)
+  orthographyAnnotation             OrthographyAnnotation[]
+
+  @@map("annotation_identifier_orthography")
+}
+
+model AnnotationInsertion {
+  annotationInsertionId Int                    @id(map: "annotation_insertion_pk") @default(autoincrement()) @map("annotation_insertion_id")
+  name                  String?                @unique(map: "annotation_insertion_name_index") @db.VarChar(250)
+  typographyAnnotation  TypographyAnnotation[]
+
+  @@map("annotation_insertion")
+}
+
+model AnnotationLineation {
+  annotationLineationId Int                   @id(map: "annotation_lineation_pk") @default(autoincrement()) @map("annotation_lineation_id")
+  name                  String?               @unique(map: "annotation_lineation_name_index") @db.VarChar(250)
+  handshiftAnnotation   HandshiftAnnotation[]
+
+  @@map("annotation_lineation")
+}
+
+model AnnotationModalityContent {
+  annotationModalityContentId Int                           @id(map: "annotation_modality_content_pk") @default(autoincrement()) @map("annotation_modality_content_id")
+  name                        String?                       @unique(map: "annotation_modality_content_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_modality_content")
+}
+
+model AnnotationModalityContext {
+  annotationModalityContextId Int                           @id(map: "annotation_modality_context_pk") @default(autoincrement()) @map("annotation_modality_context_id")
+  name                        String?                       @unique(map: "annotation_modality_context_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_modality_context")
+}
+
+model AnnotationModalityForm {
+  annotationModalityFormId    Int                           @id(map: "annotation_modality_form_pk") @default(autoincrement()) @map("annotation_modality_form_id")
+  name                        String?                       @unique(map: "annotation_modality_form_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_modality_form")
+}
+
+model AnnotationOrientation {
+  annotationOrientationId Int                    @id(map: "annotation_orientation_pk") @default(autoincrement()) @map("annotation_orientation_id")
+  name                    String?                @unique(map: "annotation_orientation_name_index") @db.VarChar(250)
+  handshiftAnnotation     HandshiftAnnotation[]
+  typographyAnnotation    TypographyAnnotation[]
+
+  @@map("annotation_orientation")
+}
+
+model AnnotationOtherComments {
+  annotationOtherCommentsId Int                  @id(map: "annotation_other_comments_pk") @default(autoincrement()) @map("annotation_other_comments_id")
+  name                      String?              @unique(map: "annotation_other_comments_name_index") @db.VarChar(250)
+  languageAnnotation        LanguageAnnotation[]
+
+  @@map("annotation_other_comments")
+}
+
+model AnnotationOtherDomain {
+  annotationOtherDomainId Int                  @id(map: "annotation_other_domain_pk") @default(autoincrement()) @map("annotation_other_domain_id")
+  name                    String?              @unique(map: "annotation_other_domain_name_index") @db.VarChar(250)
+  languageAnnotation      LanguageAnnotation[]
+
+  @@map("annotation_other_domain")
+}
+
+model AnnotationOtherFormulaicity {
+  annotationOtherFormulaicityId Int                  @id(map: "annotation_other_formulaicity_pk") @default(autoincrement()) @map("annotation_other_formulaicity_id")
+  name                          String?              @unique(map: "annotation_other_formulaicity_name_index") @db.VarChar(250)
+  languageAnnotation            LanguageAnnotation[]
+
+  @@map("annotation_other_formulaicity")
+}
+
+model AnnotationOtherRank {
+  annotationOtherRankId Int                  @id(map: "annotation_other_rank_pk") @default(autoincrement()) @map("annotation_other_rank_id")
+  name                  String?              @unique(map: "annotation_other_rank_name_index") @db.VarChar(250)
+  languageAnnotation    LanguageAnnotation[]
+
+  @@map("annotation_other_rank")
+}
+
+model AnnotationOtherType {
+  annotationOtherTypeId Int                  @id(map: "annotation_other_type_pk") @default(autoincrement()) @map("annotation_other_type_id")
+  name                  String?              @unique(map: "annotation_other_type_name_index") @db.VarChar(250)
+  languageAnnotation    LanguageAnnotation[]
+
+  @@map("annotation_other_type")
+}
+
+model AnnotationOverride {
+  annotationOverrideId Int       @id(map: "annotation_override_pk") @default(autoincrement()) @map("annotation_override_id")
+  annotationId         Int       @map("annotation_id")
+  annotationType       String    @map("annotation_type") @db.VarChar(50)
+  selectionStart       Int       @map("selection_start")
+  selectionLength      Int       @map("selection_length")
+  selectionEnd         Int       @map("selection_end")
+  isDeleted            Boolean   @map("is_deleted")
+  created              DateTime? @db.Timestamp(6)
+  modified             DateTime? @db.Timestamp(6)
+
+  @@unique([annotationId, annotationType], map: "annotation_override_unique")
+  @@index([annotationId, annotationType], map: "annotation_override_annotation_id_idx")
+  @@map("annotation_override")
+}
+
+model AnnotationPositionInText {
+  annotationPositionInTextId Int                    @id(map: "annotation_position_in_text_pk") @default(autoincrement()) @map("annotation_position_in_text_id")
+  name                       String?                @unique(map: "annotation_position_in_text_name_index") @db.VarChar(250)
+  typographyAnnotation       TypographyAnnotation[]
+
+  @@map("annotation_position_in_text")
+}
+
+model AnnotationPositionInWordLexis {
+  annotationPositionInWordLexisId Int               @id(map: "annotation_position_in_word_lexis_pk") @default(autoincrement()) @map("annotation_position_in_word_lexis_id")
+  name                            String?           @unique(map: "annotation_position_in_word_lexis_name_index") @db.VarChar(250)
+  lexisAnnotation                 LexisAnnotation[]
+
+  @@map("annotation_position_in_word_lexis")
+}
+
+model AnnotationPositionInWordMorphology {
+  annotationPositionInWordMorphologyId Int                    @id(map: "annotation_position_in_word_morphology_pk") @default(autoincrement()) @map("annotation_position_in_word_morphology_id")
+  name                                 String?                @unique(map: "annotation_position_in_word_morphology_name_index") @db.VarChar(250)
+  morphologyAnnotation                 MorphologyAnnotation[]
+
+  @@map("annotation_position_in_word_morphology")
+}
+
+model AnnotationPositionInWordOrthography {
+  annotationPositionInWordOrthographyId Int                     @id(map: "annotation_position_in_word_orthography_pk") @default(autoincrement()) @map("annotation_position_in_word_orthography_id")
+  name                                  String?                 @unique(map: "annotation_position_in_word_orthography_name_index") @db.VarChar(250)
+  orthographyAnnotation                 OrthographyAnnotation[]
+
+  @@map("annotation_position_in_word_orthography")
+}
+
+model AnnotationPrescriptionLexis {
+  annotationPrescriptionLexisId Int               @id(map: "annotation_prescription_lexis_pk") @default(autoincrement()) @map("annotation_prescription_lexis_id")
+  name                          String?           @unique(map: "annotation_prescription_lexis_name_index") @db.VarChar(250)
+  lexisAnnotation               LexisAnnotation[]
+
+  @@map("annotation_prescription_lexis")
+}
+
+model AnnotationPrescriptionMorphology {
+  annotationPrescriptionMorphologyId Int                    @id(map: "annotation_prescription_morphology_pk") @default(autoincrement()) @map("annotation_prescription_morphology_id")
+  name                               String?                @unique(map: "annotation_prescription_morphology_name_index") @db.VarChar(250)
+  morphologyAnnotation               MorphologyAnnotation[]
+
+  @@map("annotation_prescription_morphology")
+}
+
+model AnnotationPrescriptionOrthography {
+  annotationPrescriptionOrthographyId Int                     @id(map: "annotation_prescription_orthography_pk") @default(autoincrement()) @map("annotation_prescription_orthography_id")
+  name                                String?                 @unique(map: "annotation_prescription_orthography_name_index") @db.VarChar(250)
+  orthographyAnnotation               OrthographyAnnotation[]
+
+  @@map("annotation_prescription_orthography")
+}
+
+model AnnotationProscriptionLexis {
+  annotationProscriptionLexisId Int               @id(map: "annotation_proscription_lexis_pk") @default(autoincrement()) @map("annotation_proscription_lexis_id")
+  name                          String?           @unique(map: "annotation_proscription_lexis_name_index") @db.VarChar(250)
+  lexisAnnotation               LexisAnnotation[]
+
+  @@map("annotation_proscription_lexis")
+}
+
+model AnnotationProscriptionMorphology {
+  annotationProscriptionMorphologyId Int                    @id(map: "annotation_proscription_morphology_pk") @default(autoincrement()) @map("annotation_proscription_morphology_id")
+  name                               String?                @unique(map: "annotation_proscription_morphology_name_index") @db.VarChar(250)
+  morphologyAnnotation               MorphologyAnnotation[]
+
+  @@map("annotation_proscription_morphology")
+}
+
+model AnnotationProscriptionOrthography {
+  annotationProscriptionOrthographyId Int                     @id(map: "annotation_proscription_orthography_pk") @default(autoincrement()) @map("annotation_proscription_orthography_id")
+  name                                String?                 @unique(map: "annotation_proscription_orthography_name_index") @db.VarChar(250)
+  orthographyAnnotation               OrthographyAnnotation[]
+
+  @@map("annotation_proscription_orthography")
+}
+
+model AnnotationPunctuation {
+  annotationPunctuationId Int                    @id(map: "annotation_punctuation_pk") @default(autoincrement()) @map("annotation_punctuation_id")
+  name                    String?                @unique(map: "annotation_punctuation_name_index") @db.VarChar(250)
+  handshiftAnnotation     HandshiftAnnotation[]
+  typographyAnnotation    TypographyAnnotation[]
+
+  @@map("annotation_punctuation")
+}
+
+model AnnotationRegularity {
+  annotationRegularityId Int                    @id(map: "annotation_regularity_pk") @default(autoincrement()) @map("annotation_regularity_id")
+  name                   String?                @unique(map: "annotation_regularity_name_index") @db.VarChar(250)
+  handshiftAnnotation    HandshiftAnnotation[]
+  typographyAnnotation   TypographyAnnotation[]
+
+  @@map("annotation_regularity")
+}
+
+model AnnotationRelativisationContent {
+  annotationRelativisationContentId Int                           @id(map: "annotation_relativisation_content_pk") @default(autoincrement()) @map("annotation_relativisation_content_id")
+  name                              String?                       @unique(map: "annotation_relativisation_content_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation       MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_relativisation_content")
+}
+
+model AnnotationRelativisationContext {
+  annotationRelativisationContextId Int                           @id(map: "annotation_relativisation_context_pk") @default(autoincrement()) @map("annotation_relativisation_context_id")
+  name                              String?                       @unique(map: "annotation_relativisation_context_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation       MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_relativisation_context")
+}
+
+model AnnotationRelativisationForm {
+  annotationRelativisationFormId Int                           @id(map: "annotation_relativisation_form_pk") @default(autoincrement()) @map("annotation_relativisation_form_id")
+  name                           String?                       @unique(map: "annotation_relativisation_form_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation    MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_relativisation_form")
+}
+
+model AnnotationScriptType {
+  annotationScriptTypeId Int                    @id(map: "annotation_script_type_pk") @default(autoincrement()) @map("annotation_script_type_id")
+  name                   String?                @unique(map: "annotation_script_type_name_index") @db.VarChar(250)
+  handshiftAnnotation    HandshiftAnnotation[]
+  typographyAnnotation   TypographyAnnotation[]
+
+  @@map("annotation_script_type")
+}
+
+model AnnotationSlope {
+  annotationSlopeId    Int                    @id(map: "annotation_slope_pk") @default(autoincrement()) @map("annotation_slope_id")
+  name                 String?                @unique(map: "annotation_slope_name_index") @db.VarChar(250)
+  handshiftAnnotation  HandshiftAnnotation[]
+  typographyAnnotation TypographyAnnotation[]
+
+  @@map("annotation_slope")
+}
+
+model AnnotationStandardFormLexis {
+  annotationStandardFormLexisId Int               @id(map: "annotation_standard_form_lexis_pk") @default(autoincrement()) @map("annotation_standard_form_lexis_id")
+  name                          String?           @unique(map: "annotation_standard_form_lexis_name_index") @db.VarChar(250)
+  lexisAnnotation               LexisAnnotation[]
+
+  @@map("annotation_standard_form_lexis")
+}
+
+model AnnotationStandardFormMorphology {
+  annotationStandardFormMorphologyId Int                    @id(map: "annotation_standard_form_morphology_pk") @default(autoincrement()) @map("annotation_standard_form_morphology_id")
+  name                               String?                @unique(map: "annotation_standard_form_morphology_name_index") @db.VarChar(250)
+  morphologyAnnotation               MorphologyAnnotation[]
+
+  @@map("annotation_standard_form_morphology")
+}
+
+model AnnotationStandardFormOrthography {
+  annotationStandardFormOrthographyId Int                     @id(map: "annotation_standard_form_orthography_pk") @default(autoincrement()) @map("annotation_standard_form_orthography_id")
+  name                                String?                 @unique(map: "annotation_standard_form_orthography_name_index") @db.VarChar(250)
+  orthographyAnnotation               OrthographyAnnotation[]
+
+  @@map("annotation_standard_form_orthography")
+}
+
+model AnnotationSubordinationContent {
+  annotationSubordinationContentId Int                           @id(map: "annotation_subordination_content_pk") @default(autoincrement()) @map("annotation_subordination_content_id")
+  name                             String?                       @unique(map: "annotation_subordination_content_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation      MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_subordination_content")
+}
+
+model AnnotationSubordinationContext {
+  annotationSubordinationContextId Int                           @id(map: "annotation_subordination_context_pk") @default(autoincrement()) @map("annotation_subordination_context_id")
+  name                             String?                       @unique(map: "annotation_subordination_context_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation      MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_subordination_context")
+}
+
+model AnnotationSubordinationForm {
+  annotationSubordinationFormId Int                           @id(map: "annotation_subordination_form_pk") @default(autoincrement()) @map("annotation_subordination_form_id")
+  name                          String?                       @unique(map: "annotation_subordination_form_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation   MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_subordination_form")
+}
+
+model AnnotationSubtypeLexis {
+  annotationSubtypeLexisId Int               @id(map: "annotation_subtype_lexis_pk") @default(autoincrement()) @map("annotation_subtype_lexis_id")
+  name                     String?           @unique(map: "annotation_subtype_lexis_name_index") @db.VarChar(250)
+  lexisAnnotation          LexisAnnotation[]
+
+  @@map("annotation_subtype_lexis")
+}
+
+model AnnotationSubtypeMorphology {
+  annotationSubtypeMorphologyId Int                    @id(map: "annotation_subtype_morphology_pk") @default(autoincrement()) @map("annotation_subtype_morphology_id")
+  name                          String?                @unique(map: "annotation_subtype_morphology_name_index") @db.VarChar(250)
+  morphologyAnnotation          MorphologyAnnotation[]
+
+  @@map("annotation_subtype_morphology")
+}
+
+model AnnotationSubtypeOrthography {
+  annotationSubtypeOrthographyId Int                     @id(map: "annotation_subtype_orthography_pk") @default(autoincrement()) @map("annotation_subtype_orthography_id")
+  name                           String?                 @unique(map: "annotation_subtype_orthography_name_index") @db.VarChar(250)
+  orthographyAnnotation          OrthographyAnnotation[]
+
+  @@map("annotation_subtype_orthography")
+}
+
+model AnnotationSymbol {
+  annotationSymbolId   Int                    @id(map: "annotation_symbol_pk") @default(autoincrement()) @map("annotation_symbol_id")
+  name                 String?                @unique(map: "annotation_symbol_name_index") @db.VarChar(250)
+  typographyAnnotation TypographyAnnotation[]
+
+  @@map("annotation_symbol")
+}
+
+model AnnotationTypeFormulaicity {
+  annotationTypeFormulaicityId Int                           @id(map: "annotation_type_formulaicity_pk") @default(autoincrement()) @map("annotation_type_formulaicity_id")
+  name                         String?                       @unique(map: "annotation_type_formulaicity_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation  MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_type_formulaicity")
+}
+
+model AnnotationTypeLexis {
+  annotationTypeLexisId Int               @id(map: "annotation_type_lexis_pk") @default(autoincrement()) @map("annotation_type_lexis_id")
+  name                  String?           @unique(map: "annotation_type_lexis_name_index") @db.VarChar(250)
+  lexisAnnotation       LexisAnnotation[]
+
+  @@map("annotation_type_lexis")
+}
+
+model AnnotationTypeMorphology {
+  annotationTypeMorphologyId Int                    @id(map: "annotation_type_morphology_pk") @default(autoincrement()) @map("annotation_type_morphology_id")
+  name                       String?                @unique(map: "annotation_type_morphology_name_index") @db.VarChar(250)
+  morphologyAnnotation       MorphologyAnnotation[]
+
+  @@map("annotation_type_morphology")
+}
+
+model AnnotationTypeOrthography {
+  annotationTypeOrthographyId Int                     @id(map: "annotation_type_orthography_pk") @default(autoincrement()) @map("annotation_type_orthography_id")
+  name                        String?                 @unique(map: "annotation_type_orthography_name_index") @db.VarChar(250)
+  orthographyAnnotation       OrthographyAnnotation[]
+
+  @@map("annotation_type_orthography")
+}
+
+model AnnotationTypeReconstruction {
+  annotationTypeReconstructionId Int                           @id(map: "annotation_type_reconstruction_pk") @default(autoincrement()) @map("annotation_type_reconstruction_id")
+  name                           String?                       @unique(map: "annotation_type_reconstruction_name_index") @db.VarChar(250)
+  morphoSyntacticalAnnotation    MorphoSyntacticalAnnotation[]
+
+  @@map("annotation_type_reconstruction")
+}
+
+model AnnotationVacat {
+  annotationVacatId    Int                    @id(map: "annotation_vacat_pk") @default(autoincrement()) @map("annotation_vacat_id")
+  name                 String?                @unique(map: "annotation_vacat_name_index") @db.VarChar(250)
+  typographyAnnotation TypographyAnnotation[]
+
+  @@map("annotation_vacat")
+}
+
+model AnnotationWeight {
+  annotationWeightId   Int                    @id(map: "annotation_weight_pk") @default(autoincrement()) @map("annotation_weight_id")
+  name                 String?                @unique(map: "annotation_weight_name_index") @db.VarChar(250)
+  typographyAnnotation TypographyAnnotation[]
+
+  @@map("annotation_weight")
+}
+
+model AnnotationWordClass {
+  annotationWordClassId Int                    @id(map: "annotation_word_class_pk") @default(autoincrement()) @map("annotation_word_class_id")
+  name                  String?                @unique(map: "annotation_word_class_name_index") @db.VarChar(250)
+  typographyAnnotation  TypographyAnnotation[]
+
+  @@map("annotation_word_class")
+}
+
+model AnnotationWordSplitting {
+  annotationWordSplittingId Int                    @id(map: "annotation_word_splitting_pk") @default(autoincrement()) @map("annotation_word_splitting_id")
+  name                      String?                @unique(map: "annotation_word_splitting_name_index") @db.VarChar(250)
+  handshiftAnnotation       HandshiftAnnotation[]
+  typographyAnnotation      TypographyAnnotation[]
+
+  @@map("annotation_word_splitting")
+}
+
+model AnnotationWordclassLexis {
+  annotationWordclassLexisId Int               @id(map: "annotation_wordclass_lexis_pk") @default(autoincrement()) @map("annotation_wordclass_lexis_id")
+  name                       String?           @unique(map: "annotation_wordclass_lexis_name_index") @db.VarChar(250)
+  lexisAnnotation            LexisAnnotation[]
+
+  @@map("annotation_wordclass_lexis")
+}
+
+model AnnotationWordclassMorphology {
+  annotationWordclassMorphologyId Int                    @id(map: "annotation_wordclass_morphology_pk") @default(autoincrement()) @map("annotation_wordclass_morphology_id")
+  name                            String?                @unique(map: "annotation_wordclass_morphology_name_index") @db.VarChar(250)
+  morphologyAnnotation            MorphologyAnnotation[]
+
+  @@map("annotation_wordclass_morphology")
+}
+
+model AnnotationWordclassOrthography {
+  annotationWordclassOrthographyId Int                     @id(map: "annotation_wordclass_orthography_pk") @default(autoincrement()) @map("annotation_wordclass_orthography_id")
+  name                             String?                 @unique(map: "annotation_wordclass_orthography_name_index") @db.VarChar(250)
+  orthographyAnnotation            OrthographyAnnotation[]
+
+  @@map("annotation_wordclass_orthography")
+}
+
+model Archive {
+  archiveId Int     @id(map: "archive_pk") @map("archive_id")
+  name      String? @db.VarChar
+
+  @@map("archive")
+}
+
+model Attestation {
+  attestationId               Int                           @id(map: "attestation_pk") @map("attestation_id")
+  levelId                     Int                           @map("level_id")
+  ancientPersonId             Int                           @map("ancient_person_id")
+  attestationHypertypeId      Int?                          @map("attestation_hypertype_id")
+  educationId                 Int?                          @map("education_id")
+  domicileId                  Int?                          @map("domicile_id")
+  locationTypeId              Int?                          @map("location_type_id")
+  graphTypeId                 Int?                          @map("graph_type_id")
+  ageId                       Int?                          @map("age_id")
+  remarkSocialBackground      String?                       @map("remark_social_background")
+  comment                     String?
+  occupationIsOvert           Boolean?                      @map("occupation_is_overt")
+  occupationIsFormer          Boolean?                      @map("occupation_is_former")
+  occupationIsCollective      Boolean?                      @map("occupation_is_collective")
+  age                         Age?                          @relation(fields: [ageId], references: [ageId], onDelete: NoAction, onUpdate: NoAction, map: "age_id_fk")
+  ancientPerson               AncientPerson                 @relation(fields: [ancientPersonId], references: [ancientPersonId], onDelete: NoAction, onUpdate: NoAction, map: "ancient_person_id_fk")
+  attestationHypertype        AttestationHypertype?         @relation(fields: [attestationHypertypeId], references: [attestationHypertypeId], onDelete: NoAction, onUpdate: NoAction, map: "attestation_hypertype_id_fk")
+  domicile                    Domicile?                     @relation(fields: [domicileId], references: [domicileId], onDelete: NoAction, onUpdate: NoAction, map: "domicile_id_fk")
+  education                   Education?                    @relation(fields: [educationId], references: [educationId], onDelete: NoAction, onUpdate: NoAction, map: "education_id_fk")
+  graphType                   GraphType?                    @relation(fields: [graphTypeId], references: [graphTypeId], onDelete: NoAction, onUpdate: NoAction, map: "graph_type_id_fk")
+  level                       Level                         @relation(fields: [levelId], references: [levelId], onDelete: NoAction, onUpdate: NoAction, map: "level_id_fk")
+  locationType                LocationType?                 @relation(fields: [locationTypeId], references: [locationTypeId], onDelete: NoAction, onUpdate: NoAction, map: "location_type_id_fk")
+  attestationHonorificEpithet AttestationHonorificEpithet[]
+  attestationOccupation       AttestationOccupation[]
+  attestationRole             AttestationRole[]
+  attestationSocialRank       AttestationSocialRank[]
+  handshiftAnnotation         HandshiftAnnotation[]
+
+  @@map("attestation")
+}
+
+model AttestationHonorificEpithet {
+  attestationHonorificEpithetId Int              @id(map: "attestation__honorific_epithet_pk") @default(autoincrement()) @map("attestation__honorific_epithet_id")
+  attestationId                 Int              @map("attestation_id")
+  honorificEpithetId            Int              @map("honorific_epithet_id")
+  attestation                   Attestation      @relation(fields: [attestationId], references: [attestationId], onDelete: NoAction, onUpdate: NoAction, map: "attestation_id_fk")
+  honorificEpithet              HonorificEpithet @relation(fields: [honorificEpithetId], references: [honorificEpithetId], onDelete: NoAction, onUpdate: NoAction, map: "honorific_epithet_id_fk")
+
+  @@unique([attestationId, honorificEpithetId], map: "attestation__honorific_epithet_foreign_keys_index")
+  @@map("attestation__honorific_epithet")
+}
+
+model AttestationOccupation {
+  attestationOccupationId Int         @id(map: "attestation__occupation_pk") @default(autoincrement()) @map("attestation__occupation_id")
+  attestationId           Int         @map("attestation_id")
+  occupationId            Int         @map("occupation_id")
+  attestation             Attestation @relation(fields: [attestationId], references: [attestationId], onDelete: NoAction, onUpdate: NoAction, map: "attestation_id_fk")
+  occupation              Occupation  @relation(fields: [occupationId], references: [occupationId], onDelete: NoAction, onUpdate: NoAction, map: "occupation_id_fk")
+
+  @@unique([attestationId, occupationId], map: "attestation__occupation_foreign_keys_index")
+  @@map("attestation__occupation")
+}
+
+model AttestationRole {
+  attestationRoleId Int         @id(map: "attestation__role_pk") @default(autoincrement()) @map("attestation__role_id")
+  attestationId     Int         @map("attestation_id")
+  roleId            Int         @map("role_id")
+  attestation       Attestation @relation(fields: [attestationId], references: [attestationId], onDelete: NoAction, onUpdate: NoAction, map: "attestation_id_fk")
+  role              Role        @relation(fields: [roleId], references: [roleId], onDelete: NoAction, onUpdate: NoAction, map: "role_id_fk")
+
+  @@unique([attestationId, roleId], map: "attestation__role_foreign_keys_index")
+  @@map("attestation__role")
+}
+
+model AttestationSocialRank {
+  attestationSocialRankId Int         @id(map: "attestation__social_rank_pk") @default(autoincrement()) @map("attestation__social_rank_id")
+  attestationId           Int         @map("attestation_id")
+  socialRankId            Int         @map("social_rank_id")
+  attestation             Attestation @relation(fields: [attestationId], references: [attestationId], onDelete: NoAction, onUpdate: NoAction, map: "attestation_id_fk")
+  socialRank              SocialRank  @relation(fields: [socialRankId], references: [socialRankId], onDelete: NoAction, onUpdate: NoAction, map: "social_rank_id_fk")
+
+  @@unique([attestationId, socialRankId], map: "attestation__social_rank_foreign_keys_index")
+  @@map("attestation__social_rank")
+}
+
+model AttestationHypertype {
+  attestationHypertypeId Int           @id(map: "attestation_hypertype_pk") @default(autoincrement()) @map("attestation_hypertype_id")
+  name                   String?       @unique(map: "attestation_hypertype_name_index") @db.VarChar(250)
+  attestation            Attestation[]
+
+  @@map("attestation_hypertype")
+}
+
+model Collaborator {
+  collaboratorId   Int                @id(map: "collaborator_pk") @default(autoincrement()) @map("collaborator_id")
+  name             String?            @unique(map: "collaborator_name_index") @db.VarChar(250)
+  textCollaborator TextCollaborator[]
+
+  @@map("collaborator")
+}
+
+model CommunicativeGoal {
+  communicativeGoalId        Int                       @id(map: "communicative_goal_pk") @map("communicative_goal_id")
+  type                       String                    @db.VarChar
+  communicativeGoalTypeId    Int                       @map("communicative_goal_type_id")
+  subtype                    String?                   @db.VarChar
+  communicativeGoalSubtypeId Int?                      @map("communicative_goal_subtype_id")
+  communicativeGoalSubtype   CommunicativeGoalSubtype? @relation(fields: [communicativeGoalSubtypeId], references: [communicativeGoalSubtypeId], onDelete: NoAction, onUpdate: NoAction, map: "communicative_goal_subtype_id_fk")
+  communicativeGoalType      CommunicativeGoalType     @relation(fields: [communicativeGoalTypeId], references: [communicativeGoalTypeId], onDelete: NoAction, onUpdate: NoAction, map: "communicative_goal_type_id_fk")
+  levelCommunicativeGoal     LevelCommunicativeGoal[]
+
+  @@map("communicative_goal")
+}
+
+model CommunicativeGoalSubtype {
+  communicativeGoalSubtypeId Int                 @id(map: "communicative_goal_subtype_pk") @default(autoincrement()) @map("communicative_goal_subtype_id")
+  name                       String?             @unique(map: "communicative_goal_subtype_name_index") @db.VarChar(250)
+  communicativeGoal          CommunicativeGoal[]
+
+  @@map("communicative_goal_subtype")
+}
+
+model CommunicativeGoalType {
+  communicativeGoalTypeId Int                 @id(map: "communicative_goal_type_pk") @default(autoincrement()) @map("communicative_goal_type_id")
+  name                    String?             @unique(map: "communicative_goal_type_name_index") @db.VarChar(250)
+  communicativeGoal       CommunicativeGoal[]
+
+  @@map("communicative_goal_type")
+}
+
+model Domicile {
+  domicileId  Int           @id(map: "domicile_pk") @default(autoincrement()) @map("domicile_id")
+  name        String?       @unique(map: "domicile_name_index") @db.VarChar(250)
+  attestation Attestation[]
+
+  @@map("domicile")
+}
+
+model Drawing {
+  drawingId Int     @id(map: "drawing_pk") @default(autoincrement()) @map("drawing_id")
+  name      String? @unique(map: "drawing_name_index") @db.VarChar(250)
+  text      Text[]
+
+  @@map("drawing")
+}
+
+model Education {
+  educationId Int           @id(map: "education_pk") @default(autoincrement()) @map("education_id")
+  name        String?       @unique(map: "education_name_index") @db.VarChar(250)
+  attestation Attestation[]
+
+  @@map("education")
+}
+
+model Era {
+  eraId Int     @id(map: "era_pk") @default(autoincrement()) @map("era_id")
+  name  String? @unique(map: "era_name_index") @db.VarChar(250)
+  text  Text[]
+
+  @@map("era")
+}
+
+model Form {
+  formId   Int        @id(map: "form_pk") @default(autoincrement()) @map("form_id")
+  name     String?    @unique(map: "form_name_index") @db.VarChar(250)
+  textForm TextForm[]
+
+  @@map("form")
+}
+
+model Gender {
+  genderId      Int             @id(map: "gender_pk") @default(autoincrement()) @map("gender_id")
+  name          String?         @unique(map: "gender_name_index") @db.VarChar(250)
+  ancientPerson AncientPerson[]
+
+  @@map("gender")
+}
+
+model GenericAgentiveRole {
+  genericAgentiveRoleId Int            @id(map: "generic_agentive_role_pk") @default(autoincrement()) @map("generic_agentive_role_id")
+  name                  String?        @unique(map: "generic_agentive_role_name_index") @db.VarChar(250)
+  agentiveRole          AgentiveRole[]
+
+  @@map("generic_agentive_role")
+}
+
+model GenericTextStructure {
+  genericTextStructureId         Int                              @id(map: "generic_text_structure_pk") @map("generic_text_structure_id")
+  textSelectionId                Int                              @map("text_selection_id")
+  genericTextStructurePartId     Int?                             @map("generic_text_structure_part_id")
+  genericTextStructurePartNumber String?                          @map("generic_text_structure_part_number") @db.VarChar(10)
+  levelId                        Int?                             @map("level_id")
+  components                     String?                          @db.VarChar(250)
+  preservationStatus             String?                          @map("preservation_status") @db.VarChar(250)
+  comment                        String?
+  genericTextStructurePart       GenericTextStructurePart?        @relation(fields: [genericTextStructurePartId], references: [genericTextStructurePartId], onDelete: NoAction, onUpdate: NoAction, map: "generic_text_structure_part_id_fk")
+  level                          Level?                           @relation(fields: [levelId], references: [levelId], onDelete: NoAction, onUpdate: NoAction, map: "level_id_fk")
+  textSelection                  TextSelection                    @relation(fields: [textSelectionId], references: [textSelectionId], onDelete: NoAction, onUpdate: NoAction, map: "text_selection_id_fk")
+  genericTextStructureAnnotation GenericTextStructureAnnotation[]
+
+  @@map("generic_text_structure")
+}
+
+model GenericTextStructureAnnotation {
+  genericTextStructureAnnotationId Int                             @id(map: "generic_text_structure_annotation_pk") @map("generic_text_structure_annotation_id")
+  genericTextStructureId           Int                             @map("generic_text_structure_id")
+  textSelectionId                  Int                             @map("text_selection_id")
+  textStructureAnnotationTypeId    Int?                            @map("text_structure_annotation_type_id")
+  textStructureAnnotationSubtypeId Int?                            @map("text_structure_annotation_subtype_id")
+  textStructureStandardFormId      Int?                            @map("text_structure_standard_form_id")
+  textStructureAttachedToId        Int?                            @map("text_structure_attached_to_id")
+  textStructureAttachmentTypeId    Int?                            @map("text_structure_attachment_type_id")
+  textStructureSpeechActId         Int?                            @map("text_structure_speech_act_id")
+  textStructureInformationStatusId Int?                            @map("text_structure_information_status_id")
+  genericTextStructure             GenericTextStructure            @relation(fields: [genericTextStructureId], references: [genericTextStructureId], onDelete: NoAction, onUpdate: NoAction, map: "generic_text_structure_id_fk")
+  textSelection                    TextSelection                   @relation(fields: [textSelectionId], references: [textSelectionId], onDelete: NoAction, onUpdate: NoAction, map: "text_selection_id_fk")
+  textStructureAnnotationSubtype   TextStructureAnnotationSubtype? @relation(fields: [textStructureAnnotationSubtypeId], references: [textStructureAnnotationSubtypeId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_annotation_subtype_id_fk")
+  textStructureAnnotationType      TextStructureAnnotationType?    @relation(fields: [textStructureAnnotationTypeId], references: [textStructureAnnotationTypeId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_annotation_type_id_fk")
+  textStructureAttachedTo          TextStructureAttachedTo?        @relation(fields: [textStructureAttachedToId], references: [textStructureAttachedToId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_attached_to_id_fk")
+  textStructureAttachmentType      TextStructureAttachmentType?    @relation(fields: [textStructureAttachmentTypeId], references: [textStructureAttachmentTypeId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_attachment_type_id_fk")
+  textStructureInformationStatus   TextStructureInformationStatus? @relation(fields: [textStructureInformationStatusId], references: [textStructureInformationStatusId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_information_status_id_fk")
+  textStructureSpeechAct           TextStructureSpeechAct?         @relation(fields: [textStructureSpeechActId], references: [textStructureSpeechActId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_speech_act_id_fk")
+  textStructureStandardForm        TextStructureStandardForm?      @relation(fields: [textStructureStandardFormId], references: [textStructureStandardFormId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_standard_form_id_fk")
+
+  @@map("generic_text_structure_annotation")
+}
+
+model GenericTextStructurePart {
+  genericTextStructurePartId Int                    @id(map: "generic_text_structure_part_pk") @default(autoincrement()) @map("generic_text_structure_part_id")
+  name                       String?                @unique(map: "generic_text_structure_part_name_index") @db.VarChar(250)
+  genericTextStructure       GenericTextStructure[]
+
+  @@map("generic_text_structure_part")
+}
+
+model GraphType {
+  graphTypeId Int           @id(map: "graph_type_pk") @default(autoincrement()) @map("graph_type_id")
+  name        String?       @unique(map: "graph_type_name_index") @db.VarChar(250)
+  attestation Attestation[]
+
+  @@map("graph_type")
+}
+
+model GreekLatin {
+  greekLatinId    Int               @id(map: "greek_latin_pk") @map("greek_latin_id")
+  label           String            @db.VarChar
+  sublabel        String?           @db.VarChar
+  english         String            @db.VarChar
+  levelGreekLatin LevelGreekLatin[]
+
+  @@map("greek_latin")
+}
+
+model HandshiftAnnotation {
+  handshiftAnnotationId         Int                          @id(map: "handshift_annotation_pk") @default(autoincrement()) @map("handshift_annotation_id")
+  textSelectionId               Int                          @map("text_selection_id")
+  annotationAbbreviationId      Int?                         @map("annotation_abbreviation_id")
+  annotationAccentuationId      Int?                         @map("annotation_accentuation_id")
+  annotationConnectivityId      Int?                         @map("annotation_connectivity_id")
+  annotationCorrectionId        Int?                         @map("annotation_correction_id")
+  annotationCurvatureId         Int?                         @map("annotation_curvature_id")
+  annotationDegreeOfFormalityId Int?                         @map("annotation_degree_of_formality_id")
+  annotationExpansionId         Int?                         @map("annotation_expansion_id")
+  annotationLineationId         Int?                         @map("annotation_lineation_id")
+  annotationOrientationId       Int?                         @map("annotation_orientation_id")
+  annotationPunctuationId       Int?                         @map("annotation_punctuation_id")
+  annotationRegularityId        Int?                         @map("annotation_regularity_id")
+  annotationScriptTypeId        Int?                         @map("annotation_script_type_id")
+  annotationSlopeId             Int?                         @map("annotation_slope_id")
+  annotationWordSplittingId     Int?                         @map("annotation_word_splitting_id")
+  internalHandNum               String?                      @map("internal_hand_num") @db.VarChar
+  attestationId                 Int?                         @map("attestation_id")
+  comment                       String?
+  status                        String?
+  created                       DateTime?                    @db.Timestamp(6)
+  createdBy                     String?                      @map("created_by") @db.VarChar
+  modified                      DateTime?                    @db.Timestamp(6)
+  modifiedBy                    String?                      @map("modified_by") @db.VarChar
+  revisionStatus                String?                      @map("revision_status") @db.VarChar
+  annotationAbbreviation        AnnotationAbbreviation?      @relation(fields: [annotationAbbreviationId], references: [annotationAbbreviationId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_abbreviation_id_fk")
+  annotationAccentuation        AnnotationAccentuation?      @relation(fields: [annotationAccentuationId], references: [annotationAccentuationId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_accentuation_id_fk")
+  annotationConnectivity        AnnotationConnectivity?      @relation(fields: [annotationConnectivityId], references: [annotationConnectivityId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_connectivity_id_fk")
+  annotationCorrection          AnnotationCorrection?        @relation(fields: [annotationCorrectionId], references: [annotationCorrectionId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_correction_id_fk")
+  annotationCurvature           AnnotationCurvature?         @relation(fields: [annotationCurvatureId], references: [annotationCurvatureId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_curvature_id_fk")
+  annotationDegreeOfFormality   AnnotationDegreeOfFormality? @relation(fields: [annotationDegreeOfFormalityId], references: [annotationDegreeOfFormalityId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_degree_of_formality_id_fk")
+  annotationExpansion           AnnotationExpansion?         @relation(fields: [annotationExpansionId], references: [annotationExpansionId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_expansion_id_fk")
+  annotationLineation           AnnotationLineation?         @relation(fields: [annotationLineationId], references: [annotationLineationId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_lineation_id_fk")
+  annotationOrientation         AnnotationOrientation?       @relation(fields: [annotationOrientationId], references: [annotationOrientationId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_orientation_id_fk")
+  annotationPunctuation         AnnotationPunctuation?       @relation(fields: [annotationPunctuationId], references: [annotationPunctuationId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_punctuation_id_fk")
+  annotationRegularity          AnnotationRegularity?        @relation(fields: [annotationRegularityId], references: [annotationRegularityId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_regularity_id_fk")
+  annotationScriptType          AnnotationScriptType?        @relation(fields: [annotationScriptTypeId], references: [annotationScriptTypeId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_script_type_id_fk")
+  annotationSlope               AnnotationSlope?             @relation(fields: [annotationSlopeId], references: [annotationSlopeId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_slope_id_fk")
+  annotationWordSplitting       AnnotationWordSplitting?     @relation(fields: [annotationWordSplittingId], references: [annotationWordSplittingId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_word_splitting_id_fk")
+  attestation                   Attestation?                 @relation(fields: [attestationId], references: [attestationId], onDelete: NoAction, onUpdate: NoAction, map: "attestation_id_fk")
+  textSelection                 TextSelection                @relation(fields: [textSelectionId], references: [textSelectionId], onDelete: NoAction, onUpdate: NoAction, map: "text_selection_id_fk")
+
+  @@map("handshift_annotation")
+}
+
+model HonorificEpithet {
+  honorificEpithetId          Int                           @id(map: "honorific_epithet_pk") @default(autoincrement()) @map("honorific_epithet_id")
+  name                        String?                       @unique(map: "honorific_epithet_name_index") @db.VarChar(250)
+  attestationHonorificEpithet AttestationHonorificEpithet[]
+
+  @@map("honorific_epithet")
+}
+
+model Image {
+  imageId          Int         @id(map: "image_pk") @default(autoincrement()) @map("image_id")
+  filename         String      @db.VarChar
+  width            Float?      @db.Real
+  height           Float?      @db.Real
+  marginTop        Float?      @map("margin_top") @db.Real
+  marginBottom     Float?      @map("margin_bottom") @db.Real
+  marginLeft       Float?      @map("margin_left") @db.Real
+  marginRight      Float?      @map("margin_right") @db.Real
+  lineHeight       Float?      @map("line_height") @db.Real
+  interlinearSpace Float?      @map("interlinear_space") @db.Real
+  kollemata        String?     @db.VarChar
+  kollemataCm      String?     @map("kollemata_cm") @db.VarChar
+  pxPerCm          Float?      @map("px_per_cm") @db.Real
+  orientation      String?     @db.VarChar
+  isIncomplete     Boolean     @map("is_incomplete")
+  isMeasurable     Boolean?    @map("is_measurable")
+  publish          Boolean
+  source           String?     @db.VarChar
+  copyright        String?     @db.VarChar
+  comment          String?
+  status           String?
+  textImage        TextImage[]
+
+  @@map("image")
+}
+
+model Keyword {
+  keywordId   Int           @id(map: "keyword_pk") @default(autoincrement()) @map("keyword_id")
+  name        String?       @unique(map: "keyword_name_index") @db.VarChar(250)
+  textKeyword TextKeyword[]
+
+  @@map("keyword")
+}
+
+model Language {
+  languageId   Int            @id(map: "language_pk") @default(autoincrement()) @map("language_id")
+  name         String?        @unique(map: "language_name_index") @db.VarChar(250)
+  textLanguage TextLanguage[]
+
+  @@map("language")
+}
+
+model LanguageAnnotation {
+  languageAnnotationId                  Int                                  @id(map: "language_annotation_pk") @default(autoincrement()) @map("language_annotation_id")
+  textSelectionId                       Int                                  @map("text_selection_id")
+  annotationBigraphismCommentsId        Int?                                 @map("annotation_bigraphism_comments_id")
+  annotationBigraphismDomainId          Int?                                 @map("annotation_bigraphism_domain_id")
+  annotationBigraphismFormulaicityId    Int?                                 @map("annotation_bigraphism_formulaicity_id")
+  annotationBigraphismRankId            Int?                                 @map("annotation_bigraphism_rank_id")
+  annotationBigraphismTypeId            Int?                                 @map("annotation_bigraphism_type_id")
+  annotationCodeswitchingCommentsId     Int?                                 @map("annotation_codeswitching_comments_id")
+  annotationCodeswitchingDomainId       Int?                                 @map("annotation_codeswitching_domain_id")
+  annotationCodeswitchingFormulaicityId Int?                                 @map("annotation_codeswitching_formulaicity_id")
+  annotationCodeswitchingRankId         Int?                                 @map("annotation_codeswitching_rank_id")
+  annotationCodeswitchingTypeId         Int?                                 @map("annotation_codeswitching_type_id")
+  annotationOtherCommentsId             Int?                                 @map("annotation_other_comments_id")
+  annotationOtherDomainId               Int?                                 @map("annotation_other_domain_id")
+  annotationOtherFormulaicityId         Int?                                 @map("annotation_other_formulaicity_id")
+  annotationOtherRankId                 Int?                                 @map("annotation_other_rank_id")
+  annotationOtherTypeId                 Int?                                 @map("annotation_other_type_id")
+  created                               DateTime?                            @db.Timestamp(6)
+  createdBy                             String?                              @map("created_by") @db.VarChar
+  modified                              DateTime?                            @db.Timestamp(6)
+  modifiedBy                            String?                              @map("modified_by") @db.VarChar
+  revisionStatus                        String?                              @map("revision_status") @db.VarChar
+  annotationBigraphismComments          AnnotationBigraphismComments?        @relation(fields: [annotationBigraphismCommentsId], references: [annotationBigraphismCommentsId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_bigraphism_comments_id_fk")
+  annotationBigraphismDomain            AnnotationBigraphismDomain?          @relation(fields: [annotationBigraphismDomainId], references: [annotationBigraphismDomainId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_bigraphism_domain_id_fk")
+  annotationBigraphismFormulaicity      AnnotationBigraphismFormulaicity?    @relation(fields: [annotationBigraphismFormulaicityId], references: [annotationBigraphismFormulaicityId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_bigraphism_formulaicity_id_fk")
+  annotationBigraphismRank              AnnotationBigraphismRank?            @relation(fields: [annotationBigraphismRankId], references: [annotationBigraphismRankId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_bigraphism_rank_id_fk")
+  annotationBigraphismType              AnnotationBigraphismType?            @relation(fields: [annotationBigraphismTypeId], references: [annotationBigraphismTypeId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_bigraphism_type_id_fk")
+  annotationCodeswitchingComments       AnnotationCodeswitchingComments?     @relation(fields: [annotationCodeswitchingCommentsId], references: [annotationCodeswitchingCommentsId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_codeswitching_comments_id_fk")
+  annotationCodeswitchingDomain         AnnotationCodeswitchingDomain?       @relation(fields: [annotationCodeswitchingDomainId], references: [annotationCodeswitchingDomainId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_codeswitching_domain_id_fk")
+  annotationCodeswitchingFormulaicity   AnnotationCodeswitchingFormulaicity? @relation(fields: [annotationCodeswitchingFormulaicityId], references: [annotationCodeswitchingFormulaicityId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_codeswitching_formulaicity_id_fk")
+  annotationCodeswitchingRank           AnnotationCodeswitchingRank?         @relation(fields: [annotationCodeswitchingRankId], references: [annotationCodeswitchingRankId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_codeswitching_rank_id_fk")
+  annotationCodeswitchingType           AnnotationCodeswitchingType?         @relation(fields: [annotationCodeswitchingTypeId], references: [annotationCodeswitchingTypeId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_codeswitching_type_id_fk")
+  annotationOtherComments               AnnotationOtherComments?             @relation(fields: [annotationOtherCommentsId], references: [annotationOtherCommentsId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_other_comments_id_fk")
+  annotationOtherDomain                 AnnotationOtherDomain?               @relation(fields: [annotationOtherDomainId], references: [annotationOtherDomainId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_other_domain_id_fk")
+  annotationOtherFormulaicity           AnnotationOtherFormulaicity?         @relation(fields: [annotationOtherFormulaicityId], references: [annotationOtherFormulaicityId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_other_formulaicity_id_fk")
+  annotationOtherRank                   AnnotationOtherRank?                 @relation(fields: [annotationOtherRankId], references: [annotationOtherRankId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_other_rank_id_fk")
+  annotationOtherType                   AnnotationOtherType?                 @relation(fields: [annotationOtherTypeId], references: [annotationOtherTypeId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_other_type_id_fk")
+  textSelection                         TextSelection                        @relation(fields: [textSelectionId], references: [textSelectionId], onDelete: NoAction, onUpdate: NoAction, map: "text_selection_id_fk")
+
+  @@map("language_annotation")
+}
+
+model LayoutTextStructure {
+  layoutTextStructureId         Int                             @id(map: "layout_text_structure_pk") @map("layout_text_structure_id")
+  textSelectionId               Int                             @map("text_selection_id")
+  layoutTextStructurePartId     Int?                            @map("layout_text_structure_part_id")
+  layoutTextStructurePartNumber String?                         @map("layout_text_structure_part_number") @db.VarChar(10)
+  textStructureSpacingId        Int?                            @map("text_structure_spacing_id")
+  textStructureSeparationId     Int?                            @map("text_structure_separation_id")
+  textStructureOrientationId    Int?                            @map("text_structure_orientation_id")
+  textStructureAlignmentId      Int?                            @map("text_structure_alignment_id")
+  textStructureIndentationId    Int?                            @map("text_structure_indentation_id")
+  textStructureLectionalSignsId Int?                            @map("text_structure_lectional_signs_id")
+  textStructureLineationId      Int?                            @map("text_structure_lineation_id")
+  textStructurePaginationId     Int?                            @map("text_structure_pagination_id")
+  comment                       String?
+  preservationStatus            String?                         @map("preservation_status") @db.VarChar(250)
+  layoutTextStructurePart       LayoutTextStructurePart?        @relation(fields: [layoutTextStructurePartId], references: [layoutTextStructurePartId], onDelete: NoAction, onUpdate: NoAction, map: "layout_text_structure_part_id_fk")
+  textSelection                 TextSelection                   @relation(fields: [textSelectionId], references: [textSelectionId], onDelete: NoAction, onUpdate: NoAction, map: "text_selection_id_fk")
+  textStructureAlignment        TextStructureAlignment?         @relation(fields: [textStructureAlignmentId], references: [textStructureAlignmentId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_alignment_id_fk")
+  textStructureIndentation      TextStructureIndentation?       @relation(fields: [textStructureIndentationId], references: [textStructureIndentationId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_indentation_id_fk")
+  textStructureLectionalSigns   TextStructureLectionalSigns?    @relation(fields: [textStructureLectionalSignsId], references: [textStructureLectionalSignsId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_lectional_signs_id_fk")
+  textStructureLineation        TextStructureLineation?         @relation(fields: [textStructureLineationId], references: [textStructureLineationId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_lineation_id_fk")
+  textStructureOrientation      TextStructureOrientation?       @relation(fields: [textStructureOrientationId], references: [textStructureOrientationId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_orientation_id_fk")
+  textStructurePagination       TextStructurePagination?        @relation(fields: [textStructurePaginationId], references: [textStructurePaginationId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_pagination_id_fk")
+  textStructureSeparation       TextStructureSeparation?        @relation(fields: [textStructureSeparationId], references: [textStructureSeparationId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_separation_id_fk")
+  textStructureSpacing          TextStructureSpacing?           @relation(fields: [textStructureSpacingId], references: [textStructureSpacingId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_spacing_id_fk")
+  layoutTextStructureAnnotation LayoutTextStructureAnnotation[]
+
+  @@map("layout_text_structure")
+}
+
+model LayoutTextStructureAnnotation {
+  layoutTextStructureAnnotationId  Int                             @id(map: "layout_text_structure_annotation_pk") @map("layout_text_structure_annotation_id")
+  layoutTextStructureId            Int                             @map("layout_text_structure_id")
+  textSelectionId                  Int                             @map("text_selection_id")
+  textStructureAnnotationTypeId    Int?                            @map("text_structure_annotation_type_id")
+  textStructureAnnotationSubtypeId Int?                            @map("text_structure_annotation_subtype_id")
+  textStructureSpacingId           Int?                            @map("text_structure_spacing_id")
+  textStructureSeparationId        Int?                            @map("text_structure_separation_id")
+  textStructureOrientationId       Int?                            @map("text_structure_orientation_id")
+  textStructureAlignmentId         Int?                            @map("text_structure_alignment_id")
+  textStructureIndentationId       Int?                            @map("text_structure_indentation_id")
+  textStructureLectionalSignsId    Int?                            @map("text_structure_lectional_signs_id")
+  textStructureLineationId         Int?                            @map("text_structure_lineation_id")
+  textStructurePaginationId        Int?                            @map("text_structure_pagination_id")
+  layoutTextStructure              LayoutTextStructure             @relation(fields: [layoutTextStructureId], references: [layoutTextStructureId], onDelete: NoAction, onUpdate: NoAction, map: "layout_text_structure_id_fk")
+  textSelection                    TextSelection                   @relation(fields: [textSelectionId], references: [textSelectionId], onDelete: NoAction, onUpdate: NoAction, map: "text_selection_id_fk")
+  textStructureAlignment           TextStructureAlignment?         @relation(fields: [textStructureAlignmentId], references: [textStructureAlignmentId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_alignment_id_fk")
+  textStructureAnnotationSubtype   TextStructureAnnotationSubtype? @relation(fields: [textStructureAnnotationSubtypeId], references: [textStructureAnnotationSubtypeId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_annotation_subtype_id_fk")
+  textStructureAnnotationType      TextStructureAnnotationType?    @relation(fields: [textStructureAnnotationTypeId], references: [textStructureAnnotationTypeId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_annotation_type_id_fk")
+  textStructureIndentation         TextStructureIndentation?       @relation(fields: [textStructureIndentationId], references: [textStructureIndentationId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_indentation_id_fk")
+  textStructureLectionalSigns      TextStructureLectionalSigns?    @relation(fields: [textStructureLectionalSignsId], references: [textStructureLectionalSignsId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_lectional_signs_id_fk")
+  textStructureLineation           TextStructureLineation?         @relation(fields: [textStructureLineationId], references: [textStructureLineationId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_lineation_id_fk")
+  textStructureOrientation         TextStructureOrientation?       @relation(fields: [textStructureOrientationId], references: [textStructureOrientationId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_orientation_id_fk")
+  textStructurePagination          TextStructurePagination?        @relation(fields: [textStructurePaginationId], references: [textStructurePaginationId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_pagination_id_fk")
+  textStructureSeparation          TextStructureSeparation?        @relation(fields: [textStructureSeparationId], references: [textStructureSeparationId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_separation_id_fk")
+  textStructureSpacing             TextStructureSpacing?           @relation(fields: [textStructureSpacingId], references: [textStructureSpacingId], onDelete: NoAction, onUpdate: NoAction, map: "text_structure_spacing_id_fk")
+
+  @@map("layout_text_structure_annotation")
+}
+
+model LayoutTextStructurePart {
+  layoutTextStructurePartId Int                   @id(map: "layout_text_structure_part_pk") @default(autoincrement()) @map("layout_text_structure_part_id")
+  name                      String?               @unique(map: "layout_text_structure_part_name_index") @db.VarChar(250)
+  layoutTextStructure       LayoutTextStructure[]
+
+  @@map("layout_text_structure_part")
+}
+
+model Level {
+  levelId                Int                      @id(map: "level_pk") @map("level_id")
+  textId                 Int                      @map("text_id")
+  number                 Int
+  attestedInText         String?                  @map("attested_in_text") @db.VarChar
+  attestation            Attestation[]
+  genericTextStructure   GenericTextStructure[]
+  text                   Text                     @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_id_fk")
+  levelAgentiveRole      LevelAgentiveRole[]
+  levelCommunicativeGoal LevelCommunicativeGoal[]
+  levelGreekLatin        LevelGreekLatin[]
+  levelLevelCategory     LevelLevelCategory[]
+  levelObject            LevelObject[]
+  levelProductionStage   LevelProductionStage[]
+
+  @@map("level")
+}
+
+model LevelAgentiveRole {
+  levelAgentiveRoleId Int          @id(map: "level__agentive_role_pk") @default(autoincrement()) @map("level__agentive_role_id")
+  agentiveRoleId      Int          @map("agentive_role_id")
+  levelId             Int          @map("level_id")
+  agentiveRole        AgentiveRole @relation(fields: [agentiveRoleId], references: [agentiveRoleId], onDelete: NoAction, onUpdate: NoAction, map: "agentive_role_id_fk")
+  level               Level        @relation(fields: [levelId], references: [levelId], onDelete: NoAction, onUpdate: NoAction, map: "level_id_fk")
+
+  @@map("level__agentive_role")
+}
+
+model LevelCommunicativeGoal {
+  levelCommunicativeGoalId Int               @id(map: "level__communicative_goal_pk") @default(autoincrement()) @map("level__communicative_goal_id")
+  communicativeGoalId      Int               @map("communicative_goal_id")
+  levelId                  Int               @map("level_id")
+  communicativeGoal        CommunicativeGoal @relation(fields: [communicativeGoalId], references: [communicativeGoalId], onDelete: NoAction, onUpdate: NoAction, map: "communicative_goal_id_fk")
+  level                    Level             @relation(fields: [levelId], references: [levelId], onDelete: NoAction, onUpdate: NoAction, map: "level_id_fk")
+
+  @@map("level__communicative_goal")
+}
+
+model LevelGreekLatin {
+  levelGreekLatinId Int        @id(map: "level__greek_latin_pk") @default(autoincrement()) @map("level__greek_latin_id")
+  greekLatinId      Int        @map("greek_latin_id")
+  levelId           Int        @map("level_id")
+  greekLatin        GreekLatin @relation(fields: [greekLatinId], references: [greekLatinId], onDelete: NoAction, onUpdate: NoAction, map: "greek_latin_id_fk")
+  level             Level      @relation(fields: [levelId], references: [levelId], onDelete: NoAction, onUpdate: NoAction, map: "level_id_fk")
+
+  @@map("level__greek_latin")
+}
+
+model LevelLevelCategory {
+  levelLevelCategoryId Int           @id(map: "level__level_category_pk") @default(autoincrement()) @map("level__level_category_id")
+  levelCategoryId      Int           @map("level_category_id")
+  levelId              Int           @map("level_id")
+  levelCategory        LevelCategory @relation(fields: [levelCategoryId], references: [levelCategoryId], onDelete: NoAction, onUpdate: NoAction, map: "level_category_id_fk")
+  level                Level         @relation(fields: [levelId], references: [levelId], onDelete: NoAction, onUpdate: NoAction, map: "level_id_fk")
+
+  @@map("level__level_category")
+}
+
+model LevelObject {
+  levelObjectId Int     @id(map: "level__object_pk") @default(autoincrement()) @map("level__object_id")
+  objectId      Int     @map("object_id")
+  levelId       Int     @map("level_id")
+  amount        String? @db.VarChar
+  action        String? @db.VarChar
+  level         Level   @relation(fields: [levelId], references: [levelId], onDelete: NoAction, onUpdate: NoAction, map: "level_id_fk")
+  object        Object  @relation(fields: [objectId], references: [objectId], onDelete: NoAction, onUpdate: NoAction, map: "object_id_fk")
+
+  @@map("level__object")
+}
+
+model LevelProductionStage {
+  levelProductionStageId Int             @id(map: "level__production_stage_pk") @default(autoincrement()) @map("level__production_stage_id")
+  productionStageId      Int             @map("production_stage_id")
+  levelId                Int             @map("level_id")
+  isUncertain            Boolean         @map("is_uncertain")
+  level                  Level           @relation(fields: [levelId], references: [levelId], onDelete: NoAction, onUpdate: NoAction, map: "level_id_fk")
+  productionStage        ProductionStage @relation(fields: [productionStageId], references: [productionStageId], onDelete: NoAction, onUpdate: NoAction, map: "production_stage_id_fk")
+
+  @@map("level__production_stage")
+}
+
+model LevelCategory {
+  levelCategoryId              Int                         @id(map: "level_category_pk") @map("level_category_id")
+  category                     String                      @db.VarChar
+  levelCategoryCategoryId      Int?                        @map("level_category_category_id")
+  subcategory                  String?                     @db.VarChar
+  levelCategorySubcategoryId   Int?                        @map("level_category_subcategory_id")
+  hypercategory                String?                     @db.VarChar
+  levelCategoryHypercategoryId Int?                        @map("level_category_hypercategory_id")
+  levelLevelCategory           LevelLevelCategory[]
+  levelCategoryCategory        LevelCategoryCategory?      @relation(fields: [levelCategoryCategoryId], references: [levelCategoryCategoryId], onDelete: NoAction, onUpdate: NoAction, map: "level_category_category_id_fk")
+  levelCategoryHypercategory   LevelCategoryHypercategory? @relation(fields: [levelCategoryHypercategoryId], references: [levelCategoryHypercategoryId], onDelete: NoAction, onUpdate: NoAction, map: "level_category_hypercategory_id_fk")
+  levelCategorySubcategory     LevelCategorySubcategory?   @relation(fields: [levelCategorySubcategoryId], references: [levelCategorySubcategoryId], onDelete: NoAction, onUpdate: NoAction, map: "level_category_subcategory_id_fk")
+
+  @@map("level_category")
+}
+
+model LevelCategoryCategory {
+  levelCategoryCategoryId Int             @id(map: "level_category_category_pk") @default(autoincrement()) @map("level_category_category_id")
+  name                    String?         @unique(map: "level_category_category_name_index") @db.VarChar(250)
+  levelCategory           LevelCategory[]
+
+  @@map("level_category_category")
+}
+
+model LevelCategoryHypercategory {
+  levelCategoryHypercategoryId Int             @id(map: "level_category_hypercategory_pk") @default(autoincrement()) @map("level_category_hypercategory_id")
+  name                         String?         @unique(map: "level_category_hypercategory_name_index") @db.VarChar(250)
+  levelCategory                LevelCategory[]
+
+  @@map("level_category_hypercategory")
+}
+
+model LevelCategorySubcategory {
+  levelCategorySubcategoryId Int             @id(map: "level_category_subcategory_pk") @default(autoincrement()) @map("level_category_subcategory_id")
+  name                       String?         @unique(map: "level_category_subcategory_name_index") @db.VarChar(250)
+  levelCategory              LevelCategory[]
+
+  @@map("level_category_subcategory")
+}
+
+model LexisAnnotation {
+  lexisAnnotationId               Int                            @id(map: "lexis_annotation_pk") @default(autoincrement()) @map("lexis_annotation_id")
+  textSelectionId                 Int                            @map("text_selection_id")
+  annotationStandardFormLexisId   Int?                           @map("annotation_standard_form_lexis_id")
+  annotationTypeLexisId           Int?                           @map("annotation_type_lexis_id")
+  annotationSubtypeLexisId        Int?                           @map("annotation_subtype_lexis_id")
+  annotationWordclassLexisId      Int?                           @map("annotation_wordclass_lexis_id")
+  annotationFormulaicityLexisId   Int?                           @map("annotation_formulaicity_lexis_id")
+  annotationPrescriptionLexisId   Int?                           @map("annotation_prescription_lexis_id")
+  annotationProscriptionLexisId   Int?                           @map("annotation_proscription_lexis_id")
+  annotationPositionInWordLexisId Int?                           @map("annotation_position_in_word_lexis_id")
+  annotationIdentifierLexisId     Int?                           @map("annotation_identifier_lexis_id")
+  created                         DateTime?                      @db.Timestamp(6)
+  createdBy                       String?                        @map("created_by") @db.VarChar
+  modified                        DateTime?                      @db.Timestamp(6)
+  modifiedBy                      String?                        @map("modified_by") @db.VarChar
+  revisionStatus                  String?                        @map("revision_status") @db.VarChar
+  annotationFormulaicityLexis     AnnotationFormulaicityLexis?   @relation(fields: [annotationFormulaicityLexisId], references: [annotationFormulaicityLexisId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_formulaicity_lexis_id_fk")
+  annotationIdentifierLexis       AnnotationIdentifierLexis?     @relation(fields: [annotationIdentifierLexisId], references: [annotationIdentifierLexisId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_identifier_lexis_id_fk")
+  annotationPositionInWordLexis   AnnotationPositionInWordLexis? @relation(fields: [annotationPositionInWordLexisId], references: [annotationPositionInWordLexisId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_position_in_word_lexis_id_fk")
+  annotationPrescriptionLexis     AnnotationPrescriptionLexis?   @relation(fields: [annotationPrescriptionLexisId], references: [annotationPrescriptionLexisId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_prescription_lexis_id_fk")
+  annotationProscriptionLexis     AnnotationProscriptionLexis?   @relation(fields: [annotationProscriptionLexisId], references: [annotationProscriptionLexisId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_proscription_lexis_id_fk")
+  annotationStandardFormLexis     AnnotationStandardFormLexis?   @relation(fields: [annotationStandardFormLexisId], references: [annotationStandardFormLexisId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_standard_form_lexis_id_fk")
+  annotationSubtypeLexis          AnnotationSubtypeLexis?        @relation(fields: [annotationSubtypeLexisId], references: [annotationSubtypeLexisId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_subtype_lexis_id_fk")
+  annotationTypeLexis             AnnotationTypeLexis?           @relation(fields: [annotationTypeLexisId], references: [annotationTypeLexisId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_type_lexis_id_fk")
+  annotationWordclassLexis        AnnotationWordclassLexis?      @relation(fields: [annotationWordclassLexisId], references: [annotationWordclassLexisId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_wordclass_lexis_id_fk")
+  textSelection                   TextSelection                  @relation(fields: [textSelectionId], references: [textSelectionId], onDelete: NoAction, onUpdate: NoAction, map: "text_selection_id_fk")
+
+  @@map("lexis_annotation")
+}
+
+model Location {
+  locationId            Int              @id(map: "location_pk") @map("location_id")
+  name                  String?          @db.VarChar
+  tmId                  Int?             @map("tm_id")
+  defaultLocationTypeId Int?             @map("default_location_type_id")
+  locationType          LocationType?    @relation(fields: [defaultLocationTypeId], references: [locationTypeId], onDelete: NoAction, onUpdate: NoAction, map: "default_location_type_id_fk")
+  locationRegion        LocationRegion[]
+  textLocation          TextLocation[]
+
+  @@map("location")
+}
+
+model LocationRegion {
+  locationRegionId Int      @id(map: "location__region_pk") @default(autoincrement()) @map("location__region_id")
+  locationId       Int      @map("location_id")
+  regionId         Int      @map("region_id")
+  location         Location @relation(fields: [locationId], references: [locationId], onDelete: NoAction, onUpdate: NoAction, map: "location_id_fk")
+  region           Region   @relation(fields: [regionId], references: [regionId], onDelete: NoAction, onUpdate: NoAction, map: "region_id_fk")
+
+  @@unique([locationId, regionId], map: "location__region_foreign_keys_index")
+  @@map("location__region")
+}
+
+model LocationType {
+  locationTypeId Int           @id(map: "location_type_pk") @default(autoincrement()) @map("location_type_id")
+  name           String?       @unique(map: "location_type_name_index") @db.VarChar(250)
+  attestation    Attestation[]
+  location       Location[]
+
+  @@map("location_type")
+}
+
+model MarginFiller {
+  marginFillerId Int     @id(map: "margin_filler_pk") @default(autoincrement()) @map("margin_filler_id")
+  name           String? @unique(map: "margin_filler_name_index") @db.VarChar(250)
+  text           Text[]
+
+  @@map("margin_filler")
+}
+
+model MarginWriting {
+  marginWritingId Int     @id(map: "margin_writing_pk") @default(autoincrement()) @map("margin_writing_id")
+  name            String? @unique(map: "margin_writing_name_index") @db.VarChar(250)
+  text            Text[]
+
+  @@map("margin_writing")
+}
+
+model Material {
+  materialId   Int            @id(map: "material_pk") @default(autoincrement()) @map("material_id")
+  name         String?        @unique(map: "material_name_index") @db.VarChar(250)
+  textMaterial TextMaterial[]
+
+  @@map("material")
+}
+
+model MorphoSyntacticalAnnotation {
+  morphoSyntacticalAnnotationId      Int                               @id(map: "morpho_syntactical_annotation_pk") @default(autoincrement()) @map("morpho_syntactical_annotation_id")
+  textSelectionId                    Int                               @map("text_selection_id")
+  annotationAspectContentId          Int?                              @map("annotation_aspect_content_id")
+  annotationAspectContextId          Int?                              @map("annotation_aspect_context_id")
+  annotationAspectFormId             Int?                              @map("annotation_aspect_form_id")
+  annotationComplementationContentId Int?                              @map("annotation_complementation_content_id")
+  annotationComplementationContextId Int?                              @map("annotation_complementation_context_id")
+  annotationComplementationFormId    Int?                              @map("annotation_complementation_form_id")
+  annotationModalityContentId        Int?                              @map("annotation_modality_content_id")
+  annotationModalityContextId        Int?                              @map("annotation_modality_context_id")
+  annotationModalityForId            Int?                              @map("annotation_modality_for_id")
+  annotationCoherenceContentId       Int?                              @map("annotation_coherence_content_id")
+  annotationCoherenceContextId       Int?                              @map("annotation_coherence_context_id")
+  annotationCoherenceFormId          Int?                              @map("annotation_coherence_form_id")
+  annotationCliticContentId          Int?                              @map("annotation_clitic_content_id")
+  annotationCliticContextId          Int?                              @map("annotation_clitic_context_id")
+  annotationCliticFormId             Int?                              @map("annotation_clitic_form_id")
+  annotationCaseContentId            Int?                              @map("annotation_case_content_id")
+  annotationCaseContextId            Int?                              @map("annotation_case_context_id")
+  annotationCaseFormId               Int?                              @map("annotation_case_form_id")
+  annotationSubordinationContentId   Int?                              @map("annotation_subordination_content_id")
+  annotationSubordinationFormId      Int?                              @map("annotation_subordination_form_id")
+  annotationSubordinationContextId   Int?                              @map("annotation_subordination_context_id")
+  annotationRelativisationContentId  Int?                              @map("annotation_relativisation_content_id")
+  annotationRelativisationContextId  Int?                              @map("annotation_relativisation_context_id")
+  annotationRelativisationFormId     Int?                              @map("annotation_relativisation_form_id")
+  annotationTypeFormulaicityId       Int?                              @map("annotation_type_formulaicity_id")
+  annotationTypeReconstructionId     Int?                              @map("annotation_type_reconstruction_id")
+  created                            DateTime?                         @db.Timestamp(6)
+  createdBy                          String?                           @map("created_by") @db.VarChar
+  modified                           DateTime?                         @db.Timestamp(6)
+  modifiedBy                         String?                           @map("modified_by") @db.VarChar
+  revisionStatus                     String?                           @map("revision_status") @db.VarChar
+  annotationAspectContent            AnnotationAspectContent?          @relation(fields: [annotationAspectContentId], references: [annotationAspectContentId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_aspect_content_id_fk")
+  annotationAspectContext            AnnotationAspectContext?          @relation(fields: [annotationAspectContextId], references: [annotationAspectContextId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_aspect_context_id_fk")
+  annotationAspectForm               AnnotationAspectForm?             @relation(fields: [annotationAspectFormId], references: [annotationAspectFormId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_aspect_form_id_fk")
+  annotationCaseContent              AnnotationCaseContent?            @relation(fields: [annotationCaseContentId], references: [annotationCaseContentId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_case_content_id_fk")
+  annotationCaseContext              AnnotationCaseContext?            @relation(fields: [annotationCaseContextId], references: [annotationCaseContextId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_case_context_id_fk")
+  annotationCaseForm                 AnnotationCaseForm?               @relation(fields: [annotationCaseFormId], references: [annotationCaseFormId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_case_form_id_fk")
+  annotationCliticContent            AnnotationCliticContent?          @relation(fields: [annotationCliticContentId], references: [annotationCliticContentId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_clitic_content_id_fk")
+  annotationCliticContext            AnnotationCliticContext?          @relation(fields: [annotationCliticContextId], references: [annotationCliticContextId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_clitic_context_id_fk")
+  annotationCliticForm               AnnotationCliticForm?             @relation(fields: [annotationCliticFormId], references: [annotationCliticFormId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_clitic_form_id_fk")
+  annotationCoherenceContent         AnnotationCoherenceContent?       @relation(fields: [annotationCoherenceContentId], references: [annotationCoherenceContentId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_coherence_content_id_fk")
+  annotationCoherenceContext         AnnotationCoherenceContext?       @relation(fields: [annotationCoherenceContextId], references: [annotationCoherenceContextId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_coherence_context_id_fk")
+  annotationCoherenceForm            AnnotationCoherenceForm?          @relation(fields: [annotationCoherenceFormId], references: [annotationCoherenceFormId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_coherence_form_id_fk")
+  annotationComplementationContent   AnnotationComplementationContent? @relation(fields: [annotationComplementationContentId], references: [annotationComplementationContentId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_complementation_content_id_fk")
+  annotationComplementationContext   AnnotationComplementationContext? @relation(fields: [annotationComplementationContextId], references: [annotationComplementationContextId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_complementation_context_id_fk")
+  annotationComplementationForm      AnnotationComplementationForm?    @relation(fields: [annotationComplementationFormId], references: [annotationComplementationFormId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_complementation_form_id_fk")
+  annotationModalityContent          AnnotationModalityContent?        @relation(fields: [annotationModalityContentId], references: [annotationModalityContentId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_modality_content_id_fk")
+  annotationModalityContext          AnnotationModalityContext?        @relation(fields: [annotationModalityContextId], references: [annotationModalityContextId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_modality_context_id_fk")
+  annotationModalityForm             AnnotationModalityForm?           @relation(fields: [annotationModalityForId], references: [annotationModalityFormId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_modality_for_id_fk")
+  annotationRelativisationContent    AnnotationRelativisationContent?  @relation(fields: [annotationRelativisationContentId], references: [annotationRelativisationContentId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_relativisation_content_id_fk")
+  annotationRelativisationContext    AnnotationRelativisationContext?  @relation(fields: [annotationRelativisationContextId], references: [annotationRelativisationContextId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_relativisation_context_id_fk")
+  annotationRelativisationForm       AnnotationRelativisationForm?     @relation(fields: [annotationRelativisationFormId], references: [annotationRelativisationFormId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_relativisation_form_id_fk")
+  annotationSubordinationContent     AnnotationSubordinationContent?   @relation(fields: [annotationSubordinationContentId], references: [annotationSubordinationContentId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_subordination_content_id_fk")
+  annotationSubordinationContext     AnnotationSubordinationContext?   @relation(fields: [annotationSubordinationContextId], references: [annotationSubordinationContextId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_subordination_context_id_fk")
+  annotationSubordinationForm        AnnotationSubordinationForm?      @relation(fields: [annotationSubordinationFormId], references: [annotationSubordinationFormId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_subordination_form_id_fk")
+  annotationTypeFormulaicity         AnnotationTypeFormulaicity?       @relation(fields: [annotationTypeFormulaicityId], references: [annotationTypeFormulaicityId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_type_formulaicity_id_fk")
+  annotationTypeReconstruction       AnnotationTypeReconstruction?     @relation(fields: [annotationTypeReconstructionId], references: [annotationTypeReconstructionId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_type_reconstruction_id_fk")
+  textSelection                      TextSelection                     @relation(fields: [textSelectionId], references: [textSelectionId], onDelete: NoAction, onUpdate: NoAction, map: "text_selection_id_fk")
+
+  @@map("morpho_syntactical_annotation")
+}
+
+model MorphologyAnnotation {
+  morphologyAnnotationId               Int                                 @id(map: "morphology_annotation_pk") @default(autoincrement()) @map("morphology_annotation_id")
+  textSelectionId                      Int                                 @map("text_selection_id")
+  annotationStandardFormMorphologyId   Int?                                @map("annotation_standard_form_morphology_id")
+  annotationTypeMorphologyId           Int?                                @map("annotation_type_morphology_id")
+  annotationSubtypeMorphologyId        Int?                                @map("annotation_subtype_morphology_id")
+  annotationWordclassMorphologyId      Int?                                @map("annotation_wordclass_morphology_id")
+  annotationFormulaicityMorphologyId   Int?                                @map("annotation_formulaicity_morphology_id")
+  annotationPrescriptionMorphologyId   Int?                                @map("annotation_prescription_morphology_id")
+  annotationProscriptionMorphologyId   Int?                                @map("annotation_proscription_morphology_id")
+  annotationPositionInWordMorphologyId Int?                                @map("annotation_position_in_word_morphology_id")
+  annotationIdentifierMorphologyId     Int?                                @map("annotation_identifier_morphology_id")
+  created                              DateTime?                           @db.Timestamp(6)
+  createdBy                            String?                             @map("created_by") @db.VarChar
+  modified                             DateTime?                           @db.Timestamp(6)
+  modifiedBy                           String?                             @map("modified_by") @db.VarChar
+  revisionStatus                       String?                             @map("revision_status") @db.VarChar
+  annotationFormulaicityMorphology     AnnotationFormulaicityMorphology?   @relation(fields: [annotationFormulaicityMorphologyId], references: [annotationFormulaicityMorphologyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_formulaicity_morphology_id_fk")
+  annotationIdentifierMorphology       AnnotationIdentifierMorphology?     @relation(fields: [annotationIdentifierMorphologyId], references: [annotationIdentifierMorphologyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_identifier_morphology_id_fk")
+  annotationPositionInWordMorphology   AnnotationPositionInWordMorphology? @relation(fields: [annotationPositionInWordMorphologyId], references: [annotationPositionInWordMorphologyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_position_in_word_morphology_id_fk")
+  annotationPrescriptionMorphology     AnnotationPrescriptionMorphology?   @relation(fields: [annotationPrescriptionMorphologyId], references: [annotationPrescriptionMorphologyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_prescription_morphology_id_fk")
+  annotationProscriptionMorphology     AnnotationProscriptionMorphology?   @relation(fields: [annotationProscriptionMorphologyId], references: [annotationProscriptionMorphologyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_proscription_morphology_id_fk")
+  annotationStandardFormMorphology     AnnotationStandardFormMorphology?   @relation(fields: [annotationStandardFormMorphologyId], references: [annotationStandardFormMorphologyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_standard_form_morphology_id_fk")
+  annotationSubtypeMorphology          AnnotationSubtypeMorphology?        @relation(fields: [annotationSubtypeMorphologyId], references: [annotationSubtypeMorphologyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_subtype_morphology_id_fk")
+  annotationTypeMorphology             AnnotationTypeMorphology?           @relation(fields: [annotationTypeMorphologyId], references: [annotationTypeMorphologyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_type_morphology_id_fk")
+  annotationWordclassMorphology        AnnotationWordclassMorphology?      @relation(fields: [annotationWordclassMorphologyId], references: [annotationWordclassMorphologyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_wordclass_morphology_id_fk")
+  textSelection                        TextSelection                       @relation(fields: [textSelectionId], references: [textSelectionId], onDelete: NoAction, onUpdate: NoAction, map: "text_selection_id_fk")
+
+  @@map("morphology_annotation")
+}
+
+model Object {
+  objectId    Int           @id(map: "object_pk") @map("object_id")
+  name        String        @db.VarChar
+  levelObject LevelObject[]
+
+  @@map("object")
+}
+
+model Occupation {
+  occupationId          Int                     @id(map: "occupation_pk") @default(autoincrement()) @map("occupation_id")
+  nameGr                String                  @unique(map: "occupation_label_index") @map("name_gr") @db.VarChar
+  nameEn                String                  @map("name_en") @db.VarChar
+  attestationOccupation AttestationOccupation[]
+
+  @@map("occupation")
+}
+
+model OrthographyAnnotation {
+  orthographyAnnotationId               Int                                  @id(map: "orthography_annotation_pk") @default(autoincrement()) @map("orthography_annotation_id")
+  textSelectionId                       Int                                  @map("text_selection_id")
+  annotationStandardFormOrthographyId   Int?                                 @map("annotation_standard_form_orthography_id")
+  annotationTypeOrthographyId           Int?                                 @map("annotation_type_orthography_id")
+  annotationSubtypeOrthographyId        Int?                                 @map("annotation_subtype_orthography_id")
+  annotationWordclassOrthographyId      Int?                                 @map("annotation_wordclass_orthography_id")
+  annotationFormulaicityOrthographyId   Int?                                 @map("annotation_formulaicity_orthography_id")
+  annotationPrescriptionOrthographyId   Int?                                 @map("annotation_prescription_orthography_id")
+  annotationProscriptionOrthographyId   Int?                                 @map("annotation_proscription_orthography_id")
+  annotationPositionInWordOrthographyId Int?                                 @map("annotation_position_in_word_orthography_id")
+  annotationIdentifierOrthographyId     Int?                                 @map("annotation_identifier_orthography_id")
+  created                               DateTime?                            @db.Timestamp(6)
+  createdBy                             String?                              @map("created_by") @db.VarChar
+  modified                              DateTime?                            @db.Timestamp(6)
+  modifiedBy                            String?                              @map("modified_by") @db.VarChar
+  revisionStatus                        String?                              @map("revision_status") @db.VarChar
+  annotationFormulaicityOrthography     AnnotationFormulaicityOrthography?   @relation(fields: [annotationFormulaicityOrthographyId], references: [annotationFormulaicityOrthographyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_formulaicity_orthography_id_fk")
+  annotationIdentifierOrthography       AnnotationIdentifierOrthography?     @relation(fields: [annotationIdentifierOrthographyId], references: [annotationIdentifierOrthographyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_identifier_orthography_id_fk")
+  annotationPositionInWordOrthography   AnnotationPositionInWordOrthography? @relation(fields: [annotationPositionInWordOrthographyId], references: [annotationPositionInWordOrthographyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_position_in_word_orthography_id_fk")
+  annotationPrescriptionOrthography     AnnotationPrescriptionOrthography?   @relation(fields: [annotationPrescriptionOrthographyId], references: [annotationPrescriptionOrthographyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_prescription_orthography_id_fk")
+  annotationProscriptionOrthography     AnnotationProscriptionOrthography?   @relation(fields: [annotationProscriptionOrthographyId], references: [annotationProscriptionOrthographyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_proscription_orthography_id_fk")
+  annotationStandardFormOrthography     AnnotationStandardFormOrthography?   @relation(fields: [annotationStandardFormOrthographyId], references: [annotationStandardFormOrthographyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_standard_form_orthography_id_fk")
+  annotationSubtypeOrthography          AnnotationSubtypeOrthography?        @relation(fields: [annotationSubtypeOrthographyId], references: [annotationSubtypeOrthographyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_subtype_orthography_id_fk")
+  annotationTypeOrthography             AnnotationTypeOrthography?           @relation(fields: [annotationTypeOrthographyId], references: [annotationTypeOrthographyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_type_orthography_id_fk")
+  annotationWordclassOrthography        AnnotationWordclassOrthography?      @relation(fields: [annotationWordclassOrthographyId], references: [annotationWordclassOrthographyId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_wordclass_orthography_id_fk")
+  textSelection                         TextSelection                        @relation(fields: [textSelectionId], references: [textSelectionId], onDelete: NoAction, onUpdate: NoAction, map: "text_selection_id_fk")
+
+  @@map("orthography_annotation")
+}
+
+model PreservationState {
+  preservationStateId   Int                     @id(map: "preservation_state_pk") @default(autoincrement()) @map("preservation_state_id")
+  name                  String?                 @unique(map: "preservation_state_name_index") @db.VarChar(250)
+  textPreservationState TextPreservationState[]
+
+  @@map("preservation_state")
+}
+
+model PreservationStatusH {
+  preservationStatusHId Int     @id(map: "preservation_status_h_pk") @default(autoincrement()) @map("preservation_status_h_id")
+  name                  String? @unique(map: "preservation_status_h_name_index") @db.VarChar(250)
+  text                  Text[]
+
+  @@map("preservation_status_h")
+}
+
+model PreservationStatusW {
+  preservationStatusWId Int     @id(map: "preservation_status_w_pk") @default(autoincrement()) @map("preservation_status_w_id")
+  name                  String? @unique(map: "preservation_status_w_name_index") @db.VarChar(250)
+  text                  Text[]
+
+  @@map("preservation_status_w")
+}
+
+model ProductionStage {
+  productionStageId    Int                    @id(map: "production_stage_pk") @map("production_stage_id")
+  name                 String                 @db.VarChar
+  levelProductionStage LevelProductionStage[]
+
+  @@map("production_stage")
+}
+
+model Project {
+  projectId   Int           @id(map: "project_pk") @default(autoincrement()) @map("project_id")
+  name        String?       @unique(map: "project_name_index") @db.VarChar(250)
+  textProject TextProject[]
+
+  @@map("project")
+}
+
+model Region {
+  regionId       Int              @id(map: "region_pk") @default(autoincrement()) @map("region_id")
+  name           String?          @unique(map: "region_name_index") @db.VarChar(250)
+  locationRegion LocationRegion[]
+
+  @@map("region")
+}
+
+model RevisionStatus {
+  revisionStatusId Int     @id(map: "revision_status_pk") @default(autoincrement()) @map("revision_status_id")
+  name             String? @unique(map: "revision_status_name_index") @db.VarChar(250)
+  text             Text[]
+
+  @@map("revision_status")
+}
+
+model Role {
+  roleId          Int               @id(map: "role_pk") @default(autoincrement()) @map("role_id")
+  name            String?           @unique(map: "role_name_index") @db.VarChar(250)
+  attestationRole AttestationRole[]
+
+  @@map("role")
+}
+
+model Script {
+  scriptId   Int          @id(map: "script_pk") @default(autoincrement()) @map("script_id")
+  name       String?      @unique(map: "script_name_index") @db.VarChar(250)
+  textScript TextScript[]
+
+  @@map("script")
+}
+
+model SocialDistance {
+  socialDistanceId   Int                  @id(map: "social_distance_pk") @default(autoincrement()) @map("social_distance_id")
+  name               String?              @unique(map: "social_distance_name_index") @db.VarChar(250)
+  textSocialDistance TextSocialDistance[]
+
+  @@map("social_distance")
+}
+
+model SocialRank {
+  socialRankId          Int                     @id(map: "social_rank_pk") @default(autoincrement()) @map("social_rank_id")
+  name                  String?                 @unique(map: "social_rank_name_index") @db.VarChar(250)
+  attestationSocialRank AttestationSocialRank[]
+
+  @@map("social_rank")
+}
+
+model Text {
+  textId                      Int                     @id(map: "text_pk") @map("text_id")
+  tmId                        Int?                    @map("tm_id")
+  archiveId                   Int?                    @map("archive_id")
+  title                       String                  @db.VarChar(5000)
+  text                        String
+  textLemmas                  String                  @map("text_lemmas")
+  textScrubbed                String                  @map("text_scrubbed")
+  textEdited                  String                  @map("text_edited")
+  comment                     String?
+  note                        String?
+  remark                      String?
+  noKnownTranslation          Boolean                 @map("no_known_translation")
+  archeologicalContext        String?                 @map("archeological_context")
+  summary                     String?
+  content                     String?
+  inventory                   String?
+  apparatus                   String
+  yearBegin                   Int?                    @map("year_begin")
+  yearEnd                     Int?                    @map("year_end")
+  dateUncertain               Boolean                 @map("date_uncertain")
+  eraId                       Int?                    @map("era_id")
+  marginTop                   Float?                  @map("margin_top") @db.Real
+  marginBottom                Float?                  @map("margin_bottom") @db.Real
+  marginLeft                  Float?                  @map("margin_left") @db.Real
+  marginRight                 Float?                  @map("margin_right") @db.Real
+  countLinesAuto              Int?                    @map("count_lines_auto")
+  countWords                  Int?                    @map("count_words")
+  linesMin                    Int?                    @map("lines_min")
+  linesMax                    Int?                    @map("lines_max")
+  columnsMin                  Int?                    @map("columns_min")
+  columnsMax                  Int?                    @map("columns_max")
+  width                       Float?                  @db.Real
+  preservationStatusWId       Int?                    @map("preservation_status_w_id")
+  height                      Float?                  @db.Real
+  preservationStatusHId       Int?                    @map("preservation_status_h_id")
+  lettersPerLineAuto          Float?                  @map("letters_per_line_auto") @db.Real
+  lettersPerLineMin           Int?                    @map("letters_per_line_min")
+  lettersPerLineMax           Int?                    @map("letters_per_line_max")
+  isRecto                     Boolean?                @map("is_recto")
+  isVerso                     Boolean?                @map("is_verso")
+  isTransversaCharta          Boolean?                @map("is_transversa_charta")
+  interlinearSpace            Float?                  @map("interlinear_space") @db.Real
+  revisionStatusId            Int?                    @map("revision_status_id")
+  textFormatId                Int?                    @map("text_format_id")
+  textFormatUncertain         Boolean                 @map("text_format_uncertain")
+  kollesis                    Int?
+  kollesisDir                 String?                 @map("kollesis_dir") @db.VarChar
+  kollesisUncertain           Boolean                 @map("kollesis_uncertain")
+  tomosSynkollesimos          Boolean?                @map("tomos_synkollesimos")
+  tomosSynkollesimosUncertain Boolean                 @map("tomos_synkollesimos_uncertain")
+  dimension                   String?                 @db.VarChar
+  isMeasurable                Boolean?                @map("is_measurable")
+  imageStatus                 String?                 @map("image_status") @db.VarChar
+  materialityStatus           String?                 @map("materiality_status") @db.VarChar
+  writingDirectionUncertain   Boolean                 @map("writing_direction_uncertain")
+  rectoVersoUncertain         Boolean                 @map("recto_verso_uncertain")
+  created                     DateTime?               @db.Timestamp(6)
+  createdBy                   String?                 @map("created_by") @db.VarChar
+  modified                    DateTime?               @db.Timestamp(6)
+  modifiedBy                  String?                 @map("modified_by") @db.VarChar
+  revisionStatus                 String?                 @map("revision_status") @db.VarChar
+  arabicRelative              Float?                  @map("arabic_relative") @db.Real
+  greekRelative               Float?                  @map("greek_relative") @db.Real
+  latinRelative               Float?                  @map("latin_relative") @db.Real
+  copticRelative              Float?                  @map("coptic_relative") @db.Real
+  arabicAbsolute              Int?                    @map("arabic_absolute")
+  greekAbsolute               Int?                    @map("greek_absolute")
+  latinAbsolute               Int?                    @map("latin_absolute")
+  copticAbsolute              Int?                    @map("coptic_absolute")
+  drawingId                   Int?                    @map("drawing_id")
+  marginFillerId              Int?                    @map("margin_filler_id")
+  marginWritingId             Int?                    @map("margin_writing_id")
+  level                       Level[]
+  drawing                     Drawing?                @relation(fields: [drawingId], references: [drawingId], onDelete: NoAction, onUpdate: NoAction, map: "drawing_id_fk")
+  era                         Era?                    @relation(fields: [eraId], references: [eraId], onDelete: NoAction, onUpdate: NoAction, map: "era_id_fk")
+  marginFiller                MarginFiller?           @relation(fields: [marginFillerId], references: [marginFillerId], onDelete: NoAction, onUpdate: NoAction, map: "margin_filler_id_fk")
+  marginWriting               MarginWriting?          @relation(fields: [marginWritingId], references: [marginWritingId], onDelete: NoAction, onUpdate: NoAction, map: "margin_writing_id_fk")
+  preservationStatusH         PreservationStatusH?    @relation(fields: [preservationStatusHId], references: [preservationStatusHId], onDelete: NoAction, onUpdate: NoAction, map: "preservation_status_h_id_fk")
+  preservationStatusW         PreservationStatusW?    @relation(fields: [preservationStatusWId], references: [preservationStatusWId], onDelete: NoAction, onUpdate: NoAction, map: "preservation_status_w_id_fk")
+  revisionStatusRef              RevisionStatus?         @relation(fields: [revisionStatusId], references: [revisionStatusId], onDelete: NoAction, onUpdate: NoAction, map: "revision_status_id_fk")
+  textFormat                  TextFormat?             @relation(fields: [textFormatId], references: [textFormatId], onDelete: NoAction, onUpdate: NoAction, map: "text_format_id_fk")
+  textCollaborator            TextCollaborator[]
+  textForm                    TextForm[]
+  textImage                   TextImage[]
+  textKeyword                 TextKeyword[]
+  textLanguage                TextLanguage[]
+  textLocation                TextLocation[]
+  textMaterial                TextMaterial[]
+  textPreservationState       TextPreservationState[]
+  textScript                  TextScript[]
+  textSocialDistance          TextSocialDistance[]
+  textUrl                     TextUrl[]
+  textWritingDirection        TextWritingDirection[]
+  textFlags                   TextFlags?
+  textSelection               TextSelection[]
+
+  @@map("text")
+}
+
+model TextCollaborator {
+  textCollaboratorId Int          @id(map: "text__collaborator_pk") @default(autoincrement()) @map("text__collaborator_id")
+  textId             Int          @map("text_id")
+  collaboratorId     Int          @map("collaborator_id")
+  collaborator       Collaborator @relation(fields: [collaboratorId], references: [collaboratorId], onDelete: NoAction, onUpdate: NoAction, map: "collaborator_id_fk")
+  text               Text         @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_id_fk")
+
+  @@unique([textId, collaboratorId], map: "text__collaborator_foreign_keys_index")
+  @@map("text__collaborator")
+}
+
+model TextForm {
+  textFormId Int  @id(map: "text__form_pk") @default(autoincrement()) @map("text__form_id")
+  textId     Int  @map("text_id")
+  formId     Int  @map("form_id")
+  form       Form @relation(fields: [formId], references: [formId], onDelete: NoAction, onUpdate: NoAction, map: "form_id_fk")
+  text       Text @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_id_fk")
+
+  @@unique([textId, formId], map: "text__form_foreign_keys_index")
+  @@map("text__form")
+}
+
+model TextImage {
+  textImageId Int   @id(map: "text__image_pk") @default(autoincrement()) @map("text__image_id")
+  textId      Int   @map("text_id")
+  imageId     Int   @map("image_id")
+  image       Image @relation(fields: [imageId], references: [imageId], onDelete: NoAction, onUpdate: NoAction, map: "image_id_fk")
+  text        Text  @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_id_fk")
+
+  @@unique([textId, imageId], map: "text__image_foreign_keys_index")
+  @@map("text__image")
+}
+
+model TextKeyword {
+  textKeywordId Int     @id(map: "text__keyword_pk") @default(autoincrement()) @map("text__keyword_id")
+  textId        Int     @map("text_id")
+  keywordId     Int     @map("keyword_id")
+  keyword       Keyword @relation(fields: [keywordId], references: [keywordId], onDelete: NoAction, onUpdate: NoAction, map: "keyword_id_fk")
+  text          Text    @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_id_fk")
+
+  @@unique([textId, keywordId], map: "text__keyword_foreign_keys_index")
+  @@map("text__keyword")
+}
+
+model TextLanguage {
+  textLanguageId Int      @id(map: "text__language_pk") @default(autoincrement()) @map("text__language_id")
+  textId         Int      @map("text_id")
+  languageId     Int      @map("language_id")
+  language       Language @relation(fields: [languageId], references: [languageId], onDelete: NoAction, onUpdate: NoAction, map: "language_id_fk")
+  text           Text     @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_id_fk")
+
+  @@unique([textId, languageId], map: "text__language_foreign_keys_index")
+  @@map("text__language")
+}
+
+model TextLocation {
+  textLocationId Int      @id(map: "text__location_pk") @default(autoincrement()) @map("text__location_id")
+  textId         Int      @map("text_id")
+  locationId     Int      @map("location_id")
+  isWritten      Boolean  @map("is_written")
+  isFound        Boolean  @map("is_found")
+  isUncertain    Boolean  @map("is_uncertain")
+  location       Location @relation(fields: [locationId], references: [locationId], onDelete: NoAction, onUpdate: NoAction, map: "location_id_fk")
+  text           Text     @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_id_fk")
+
+  @@unique([textId, locationId], map: "text__location_foreign_keys_index")
+  @@map("text__location")
+}
+
+model TextMaterial {
+  textMaterialId Int      @id(map: "text__material_pk") @default(autoincrement()) @map("text__material_id")
+  textId         Int      @map("text_id")
+  materialId     Int      @map("material_id")
+  material       Material @relation(fields: [materialId], references: [materialId], onDelete: NoAction, onUpdate: NoAction, map: "material_id_fk")
+  text           Text     @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_id_fk")
+
+  @@unique([textId, materialId], map: "text__material_foreign_keys_index")
+  @@map("text__material")
+}
+
+model TextPreservationState {
+  textPreservationStateId Int               @id(map: "text__preservation_state_pk") @default(autoincrement()) @map("text__preservation_state_id")
+  textId                  Int               @map("text_id")
+  preservationStateId     Int               @map("preservation_state_id")
+  preservationState       PreservationState @relation(fields: [preservationStateId], references: [preservationStateId], onDelete: NoAction, onUpdate: NoAction, map: "preservation_state_id_fk")
+  text                    Text              @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_id_fk")
+
+  @@unique([textId, preservationStateId], map: "text__preservation_state_foreign_keys_index")
+  @@map("text__preservation_state")
+}
+
+model TextProject {
+  textProjectId Int     @id(map: "text__project_pk") @default(autoincrement()) @map("text__project_id")
+  textId        Int     @map("text_id")
+  projectId     Int     @map("project_id")
+  project       Project @relation(fields: [projectId], references: [projectId], onDelete: NoAction, onUpdate: NoAction, map: "project_id_fk")
+
+  @@unique([textId, projectId], map: "text__project_foreign_keys_index")
+  @@map("text__project")
+}
+
+model TextScript {
+  textScriptId Int    @id(map: "text__script_pk") @default(autoincrement()) @map("text__script_id")
+  textId       Int    @map("text_id")
+  scriptId     Int    @map("script_id")
+  script       Script @relation(fields: [scriptId], references: [scriptId], onDelete: NoAction, onUpdate: NoAction, map: "script_id_fk")
+  text         Text   @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_id_fk")
+
+  @@unique([textId, scriptId], map: "text__script_foreign_keys_index")
+  @@map("text__script")
+}
+
+model TextSocialDistance {
+  textSocialDistanceId Int            @id(map: "text__social_distance_pk") @default(autoincrement()) @map("text__social_distance_id")
+  textId               Int            @map("text_id")
+  socialDistanceId     Int            @map("social_distance_id")
+  socialDistance       SocialDistance @relation(fields: [socialDistanceId], references: [socialDistanceId], onDelete: NoAction, onUpdate: NoAction, map: "social_distance_id_fk")
+  text                 Text           @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_id_fk")
+
+  @@unique([textId, socialDistanceId], map: "text__social_distance_foreign_keys_index")
+  @@map("text__social_distance")
+}
+
+model TextUrl {
+  textUrlId Int  @id(map: "text__url_pk") @default(autoincrement()) @map("text__url_id")
+  textId    Int  @map("text_id")
+  urlId     Int  @map("url_id")
+  text      Text @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_id_fk")
+  url       Url  @relation(fields: [urlId], references: [urlId], onDelete: NoAction, onUpdate: NoAction, map: "url_id_fk")
+
+  @@unique([textId, urlId], map: "text__url_foreign_keys_index")
+  @@map("text__url")
+}
+
+model TextWritingDirection {
+  textWritingDirectionId Int              @id(map: "text__writing_direction_pk") @default(autoincrement()) @map("text__writing_direction_id")
+  textId                 Int              @map("text_id")
+  writingDirectionId     Int              @map("writing_direction_id")
+  text                   Text             @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_id_fk")
+  writingDirection       WritingDirection @relation(fields: [writingDirectionId], references: [writingDirectionId], onDelete: NoAction, onUpdate: NoAction, map: "writing_direction_id_fk")
+
+  @@unique([textId, writingDirectionId], map: "text__writing_direction_foreign_keys_index")
+  @@map("text__writing_direction")
+}
+
+model TextFlags {
+  textFlagsId    Int     @id(map: "text_flags_pk") @default(autoincrement()) @map("text_flags_id")
+  textId         Int     @unique(map: "text_flags_unique") @map("text_id")
+  needsAttention Boolean @default(false) @map("needs_attention")
+  reviewDone     Boolean @default(false) @map("review_done")
+  text           Text    @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_flags_text_id_fk")
+
+  @@map("text_flags")
+}
+
+model TextFormat {
+  textFormatId Int     @id(map: "text_format_pk") @default(autoincrement()) @map("text_format_id")
+  name         String? @unique(map: "text_format_name_index") @db.VarChar(250)
+  text         Text[]
+
+  @@map("text_format")
+}
+
+model TextSelection {
+  textSelectionId                Int                              @id(map: "text_selection_pk") @default(autoincrement()) @map("text_selection_id")
+  textId                         Int                              @map("text_id")
+  text                              String
+  textEdited                     String                           @map("text_edited")
+  lineNumberStart                Int?                             @map("line_number_start")
+  lineNumberEnd                  Int?                             @map("line_number_end")
+  selectionStart                 Int                              @map("selection_start")
+  selectionLength                Int                              @map("selection_length")
+  selectionEnd                   Int                              @map("selection_end")
+  genericTextStructure           GenericTextStructure[]
+  genericTextStructureAnnotation GenericTextStructureAnnotation[]
+  handshiftAnnotation            HandshiftAnnotation[]
+  languageAnnotation             LanguageAnnotation[]
+  layoutTextStructure            LayoutTextStructure[]
+  layoutTextStructureAnnotation  LayoutTextStructureAnnotation[]
+  lexisAnnotation                LexisAnnotation[]
+  morphoSyntacticalAnnotation    MorphoSyntacticalAnnotation[]
+  morphologyAnnotation           MorphologyAnnotation[]
+  orthographyAnnotation          OrthographyAnnotation[]
+  textRef                           Text                             @relation(fields: [textId], references: [textId], onDelete: NoAction, onUpdate: NoAction, map: "text_id_fk")
+  typographyAnnotation           TypographyAnnotation[]
+
+  @@map("text_selection")
+}
+
+model TextStructureAlignment {
+  textStructureAlignmentId      Int                             @id(map: "text_structure_alignment_pk") @default(autoincrement()) @map("text_structure_alignment_id")
+  name                          String?                         @unique(map: "text_structure_alignment_name_index") @db.VarChar(250)
+  layoutTextStructure           LayoutTextStructure[]
+  layoutTextStructureAnnotation LayoutTextStructureAnnotation[]
+
+  @@map("text_structure_alignment")
+}
+
+model TextStructureAnnotationSubtype {
+  textStructureAnnotationSubtypeId Int                              @id(map: "text_structure_annotation_subtype_pk") @default(autoincrement()) @map("text_structure_annotation_subtype_id")
+  name                             String?                          @unique(map: "text_structure_annotation_subtype_name_index") @db.VarChar(250)
+  genericTextStructureAnnotation   GenericTextStructureAnnotation[]
+  layoutTextStructureAnnotation    LayoutTextStructureAnnotation[]
+
+  @@map("text_structure_annotation_subtype")
+}
+
+model TextStructureAnnotationType {
+  textStructureAnnotationTypeId  Int                              @id(map: "text_structure_annotation_type_pk") @default(autoincrement()) @map("text_structure_annotation_type_id")
+  name                           String?                          @unique(map: "text_structure_annotation_type_name_index") @db.VarChar(250)
+  genericTextStructureAnnotation GenericTextStructureAnnotation[]
+  layoutTextStructureAnnotation  LayoutTextStructureAnnotation[]
+
+  @@map("text_structure_annotation_type")
+}
+
+model TextStructureAttachedTo {
+  textStructureAttachedToId      Int                              @id(map: "text_structure_attached_to_pk") @default(autoincrement()) @map("text_structure_attached_to_id")
+  name                           String?                          @unique(map: "text_structure_attached_to_name_index") @db.VarChar(250)
+  genericTextStructureAnnotation GenericTextStructureAnnotation[]
+
+  @@map("text_structure_attached_to")
+}
+
+model TextStructureAttachmentType {
+  textStructureAttachmentTypeId  Int                              @id(map: "text_structure_attachment_type_pk") @default(autoincrement()) @map("text_structure_attachment_type_id")
+  name                           String?                          @unique(map: "text_structure_attachment_type_name_index") @db.VarChar(250)
+  genericTextStructureAnnotation GenericTextStructureAnnotation[]
+
+  @@map("text_structure_attachment_type")
+}
+
+model TextStructureIndentation {
+  textStructureIndentationId    Int                             @id(map: "text_structure_indentation_pk") @default(autoincrement()) @map("text_structure_indentation_id")
+  name                          String?                         @unique(map: "text_structure_indentation_name_index") @db.VarChar(250)
+  layoutTextStructure           LayoutTextStructure[]
+  layoutTextStructureAnnotation LayoutTextStructureAnnotation[]
+
+  @@map("text_structure_indentation")
+}
+
+model TextStructureInformationStatus {
+  textStructureInformationStatusId Int                              @id(map: "text_structure_information_status_pk") @default(autoincrement()) @map("text_structure_information_status_id")
+  name                             String?                          @unique(map: "text_structure_information_status_name_index") @db.VarChar(250)
+  genericTextStructureAnnotation   GenericTextStructureAnnotation[]
+
+  @@map("text_structure_information_status")
+}
+
+model TextStructureLectionalSigns {
+  textStructureLectionalSignsId Int                             @id(map: "text_structure_lectional_signs_pk") @default(autoincrement()) @map("text_structure_lectional_signs_id")
+  name                          String?                         @unique(map: "text_structure_lectional_signs_name_index") @db.VarChar(250)
+  layoutTextStructure           LayoutTextStructure[]
+  layoutTextStructureAnnotation LayoutTextStructureAnnotation[]
+
+  @@map("text_structure_lectional_signs")
+}
+
+model TextStructureLineation {
+  textStructureLineationId      Int                             @id(map: "text_structure_lineation_pk") @default(autoincrement()) @map("text_structure_lineation_id")
+  name                          String?                         @unique(map: "text_structure_lineation_name_index") @db.VarChar(250)
+  layoutTextStructure           LayoutTextStructure[]
+  layoutTextStructureAnnotation LayoutTextStructureAnnotation[]
+
+  @@map("text_structure_lineation")
+}
+
+model TextStructureOrientation {
+  textStructureOrientationId    Int                             @id(map: "text_structure_orientation_pk") @default(autoincrement()) @map("text_structure_orientation_id")
+  name                          String?                         @unique(map: "text_structure_orientation_name_index") @db.VarChar(250)
+  layoutTextStructure           LayoutTextStructure[]
+  layoutTextStructureAnnotation LayoutTextStructureAnnotation[]
+
+  @@map("text_structure_orientation")
+}
+
+model TextStructurePagination {
+  textStructurePaginationId     Int                             @id(map: "text_structure_pagination_pk") @default(autoincrement()) @map("text_structure_pagination_id")
+  name                          String?                         @unique(map: "text_structure_pagination_name_index") @db.VarChar(250)
+  layoutTextStructure           LayoutTextStructure[]
+  layoutTextStructureAnnotation LayoutTextStructureAnnotation[]
+
+  @@map("text_structure_pagination")
+}
+
+model TextStructureSeparation {
+  textStructureSeparationId     Int                             @id(map: "text_structure_separation_pk") @default(autoincrement()) @map("text_structure_separation_id")
+  name                          String?                         @unique(map: "text_structure_separation_name_index") @db.VarChar(250)
+  layoutTextStructure           LayoutTextStructure[]
+  layoutTextStructureAnnotation LayoutTextStructureAnnotation[]
+
+  @@map("text_structure_separation")
+}
+
+model TextStructureSpacing {
+  textStructureSpacingId        Int                             @id(map: "text_structure_spacing_pk") @default(autoincrement()) @map("text_structure_spacing_id")
+  name                          String?                         @unique(map: "text_structure_spacing_name_index") @db.VarChar(250)
+  layoutTextStructure           LayoutTextStructure[]
+  layoutTextStructureAnnotation LayoutTextStructureAnnotation[]
+
+  @@map("text_structure_spacing")
+}
+
+model TextStructureSpeechAct {
+  textStructureSpeechActId       Int                              @id(map: "text_structure_speech_act_pk") @default(autoincrement()) @map("text_structure_speech_act_id")
+  name                           String?                          @unique(map: "text_structure_speech_act_name_index") @db.VarChar(250)
+  genericTextStructureAnnotation GenericTextStructureAnnotation[]
+
+  @@map("text_structure_speech_act")
+}
+
+model TextStructureStandardForm {
+  textStructureStandardFormId    Int                              @id(map: "text_structure_standard_form_pk") @default(autoincrement()) @map("text_structure_standard_form_id")
+  name                           String?                          @unique(map: "text_structure_standard_form_name_index") @db.VarChar(250)
+  genericTextStructureAnnotation GenericTextStructureAnnotation[]
+
+  @@map("text_structure_standard_form")
+}
+
+model TextTranslation {
+  textTranslationId Int    @id(map: "text_translation_pk") @default(autoincrement()) @map("text_translation_id")
+  textId            Int    @unique(map: "text_translation_textid_index") @map("text_id")
+  text              String @db.VarChar
+  isoLanguageId     String @map("iso_language_id") @db.VarChar
+
+  @@map("text_translation")
+}
+
+model TypographyAnnotation {
+  typographyAnnotationId     Int                       @id(map: "typography_annotation_pk") @default(autoincrement()) @map("typography_annotation_id")
+  textSelectionId            Int                       @map("text_selection_id")
+  annotationAbbreviationId   Int?                      @map("annotation_abbreviation_id")
+  annotationAccentuationId   Int?                      @map("annotation_accentuation_id")
+  annotationAccronymId       Int?                      @map("annotation_accronym_id")
+  annotationInsertionId      Int?                      @map("annotation_insertion_id")
+  annotationExpansionId      Int?                      @map("annotation_expansion_id")
+  annotationConnectivityId   Int?                      @map("annotation_connectivity_id")
+  annotationCorrectionId     Int?                      @map("annotation_correction_id")
+  annotationCurvatureId      Int?                      @map("annotation_curvature_id")
+  annotationDeletionId       Int?                      @map("annotation_deletion_id")
+  annotationOrientationId    Int?                      @map("annotation_orientation_id")
+  annotationVacatId          Int?                      @map("annotation_vacat_id")
+  annotationWeightId         Int?                      @map("annotation_weight_id")
+  annotationSymbolId         Int?                      @map("annotation_symbol_id")
+  annotationWordSplittingId  Int?                      @map("annotation_word_splitting_id")
+  annotationWordClassId      Int?                      @map("annotation_word_class_id")
+  annotationPunctuationId    Int?                      @map("annotation_punctuation_id")
+  annotationPositionInTextId Int?                      @map("annotation_position_in_text_id")
+  annotationRegularityId     Int?                      @map("annotation_regularity_id")
+  annotationSlopeId          Int?                      @map("annotation_slope_id")
+  annotationScriptTypeId     Int?                      @map("annotation_script_type_id")
+  comment                    String?
+  created                    DateTime?                 @db.Timestamp(6)
+  createdBy                  String?                   @map("created_by") @db.VarChar
+  modified                   DateTime?                 @db.Timestamp(6)
+  modifiedBy                 String?                   @map("modified_by") @db.VarChar
+  revisionStatus             String?                   @map("revision_status") @db.VarChar
+  annotationAbbreviation     AnnotationAbbreviation?   @relation(fields: [annotationAbbreviationId], references: [annotationAbbreviationId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_abbreviation_id_fk")
+  annotationAccentuation     AnnotationAccentuation?   @relation(fields: [annotationAccentuationId], references: [annotationAccentuationId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_accentuation_id_fk")
+  annotationAccronym         AnnotationAccronym?       @relation(fields: [annotationAccronymId], references: [annotationAccronymId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_accronym_id_fk")
+  annotationConnectivity     AnnotationConnectivity?   @relation(fields: [annotationConnectivityId], references: [annotationConnectivityId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_connectivity_id_fk")
+  annotationCorrection       AnnotationCorrection?     @relation(fields: [annotationCorrectionId], references: [annotationCorrectionId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_correction_id_fk")
+  annotationCurvature        AnnotationCurvature?      @relation(fields: [annotationCurvatureId], references: [annotationCurvatureId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_curvature_id_fk")
+  annotationDeletion         AnnotationDeletion?       @relation(fields: [annotationDeletionId], references: [annotationDeletionId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_deletion_id_fk")
+  annotationExpansion        AnnotationExpansion?      @relation(fields: [annotationExpansionId], references: [annotationExpansionId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_expansion_id_fk")
+  annotationInsertion        AnnotationInsertion?      @relation(fields: [annotationInsertionId], references: [annotationInsertionId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_insertion_id_fk")
+  annotationOrientation      AnnotationOrientation?    @relation(fields: [annotationOrientationId], references: [annotationOrientationId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_orientation_id_fk")
+  annotationPositionInText   AnnotationPositionInText? @relation(fields: [annotationPositionInTextId], references: [annotationPositionInTextId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_position_in_text_id_fk")
+  annotationPunctuation      AnnotationPunctuation?    @relation(fields: [annotationPunctuationId], references: [annotationPunctuationId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_punctuation_id_fk")
+  annotationRegularity       AnnotationRegularity?     @relation(fields: [annotationRegularityId], references: [annotationRegularityId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_regularity_id_fk")
+  annotationScriptType       AnnotationScriptType?     @relation(fields: [annotationScriptTypeId], references: [annotationScriptTypeId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_script_type_id_fk")
+  annotationSlope            AnnotationSlope?          @relation(fields: [annotationSlopeId], references: [annotationSlopeId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_slope_id_fk")
+  annotationSymbol           AnnotationSymbol?         @relation(fields: [annotationSymbolId], references: [annotationSymbolId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_symbol_id_fk")
+  annotationVacat            AnnotationVacat?          @relation(fields: [annotationVacatId], references: [annotationVacatId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_vacat_id_fk")
+  annotationWeight           AnnotationWeight?         @relation(fields: [annotationWeightId], references: [annotationWeightId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_weight_id_fk")
+  annotationWordClass        AnnotationWordClass?      @relation(fields: [annotationWordClassId], references: [annotationWordClassId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_word_class_id_fk")
+  annotationWordSplitting    AnnotationWordSplitting?  @relation(fields: [annotationWordSplittingId], references: [annotationWordSplittingId], onDelete: NoAction, onUpdate: NoAction, map: "annotation_word_splitting_id_fk")
+  textSelection              TextSelection             @relation(fields: [textSelectionId], references: [textSelectionId], onDelete: NoAction, onUpdate: NoAction, map: "text_selection_id_fk")
+
+  @@map("typography_annotation")
+}
+
+model Url {
+  urlId   Int       @id(map: "url_pk") @default(autoincrement()) @map("url_id")
+  title   String?   @db.VarChar
+  url     String    @db.VarChar
+  textUrl TextUrl[]
+
+  @@map("url")
+}
+
+model WritingDirection {
+  writingDirectionId   Int                    @id(map: "writing_direction_pk") @default(autoincrement()) @map("writing_direction_id")
+  name                 String?                @unique(map: "writing_direction_name_index") @db.VarChar(250)
+  textWritingDirection TextWritingDirection[]
+
+  @@map("writing_direction")
+}

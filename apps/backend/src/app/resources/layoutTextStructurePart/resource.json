@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "layoutTextStructurePart",
+  "route": "layoutTextStructurePart",
+  "source": {
+    "model": "layoutTextStructurePart",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "LayoutTextStructurePart"
+  },
+  "title": "Layout text structure part",
+  "sidebar": {
+    "hide": false,
+    "group": "textStructure",
+    "position": 5
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "layoutTextStructurePartId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "layoutTextStructure": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

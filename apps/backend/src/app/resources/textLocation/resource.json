@@ -1,0 +1,75 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "textLocation",
+  "route": "textLocation",
+  "source": {
+    "model": "textLocation",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "TextLocation"
+  },
+  "title": "Text location",
+  "sidebar": {
+    "hide": false,
+    "group": "links",
+    "position": 17,
+    "label": "Text ↔ Location"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "textLocationId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "locationId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "isWritten": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "isFound": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "isUncertain": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "location": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "text": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "annotationFormulaicityMorphology",
+  "route": "annotationFormulaicityMorphology",
+  "source": {
+    "model": "annotationFormulaicityMorphology",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "AnnotationFormulaicityMorphology"
+  },
+  "title": "Annotation formulaicity morphology",
+  "sidebar": {
+    "hide": false,
+    "group": "vocabMorphology",
+    "position": 1,
+    "label": "Formulaicity"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "annotationFormulaicityMorphologyId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "morphologyAnnotation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

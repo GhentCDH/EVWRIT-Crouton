@@ -1,0 +1,61 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "textFlags",
+  "route": "textFlags",
+  "source": {
+    "model": "textFlags",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "TextFlags"
+  },
+  "title": "Text flags",
+  "sidebar": {
+    "hide": false,
+    "group": "texts",
+    "position": 3,
+    "label": "Text flags"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "textFlagsId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "needsAttention": {
+      "fieldInput": {
+        "type": "boolean",
+        "defaultValue": false
+      }
+    },
+    "reviewDone": {
+      "fieldInput": {
+        "type": "boolean",
+        "defaultValue": false
+      }
+    },
+    "text": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

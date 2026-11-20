@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "honorificEpithet",
+  "route": "honorificEpithet",
+  "source": {
+    "model": "honorificEpithet",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "HonorificEpithet"
+  },
+  "title": "Honorific epithet",
+  "sidebar": {
+    "hide": false,
+    "group": "people",
+    "position": 7
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "honorificEpithetId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "attestationHonorificEpithet": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "levelCategory",
+  "route": "levelCategory",
+  "source": {
+    "model": "levelCategory",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "LevelCategory"
+  },
+  "title": "Level category",
+  "sidebar": {
+    "hide": false,
+    "group": "levels",
+    "position": 2
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "levelCategoryId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "category": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "levelCategoryCategoryId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "subcategory": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "levelCategorySubcategoryId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "hypercategory": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "levelCategoryHypercategoryId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "levelLevelCategory": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "levelCategoryCategory": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "levelCategoryHypercategory": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "levelCategorySubcategory": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

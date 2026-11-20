@@ -1,0 +1,45 @@
+# Dev runner: a bare Node container that runs pnpm / crouton CLI / dev servers
+# against the EVWRIT Postgres started from ../evwrit-db (container evwrit-pg).
+#
+#   docker compose -f compose.dev.yml run --rm node pnpm install
+#   docker compose -f compose.dev.yml run --rm node pnpm exec crouton update resources
+#   docker compose -f compose.dev.yml up -d dev
+#
+# node_modules (and the pnpm store) live in a Docker volume, not on the host.
+name: evwrit-crouton
+
+x-node: &node
+  image: node:24-slim
+  working_dir: /app
+  environment:
+    COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+    npm_config_update_notifier: "false"
+    pnpm_config_store_dir: /app/node_modules/.pnpm-store
+    IS_DOCKER: "1"
+  volumes:
+    - ./:/app
+    - node_modules:/app/node_modules
+  entrypoint: ["sh", "-c", "corepack enable && exec \"$$@\"", "--"]
+  networks: [evwrit-db]
+
+services:
+  node:
+    <<: *node
+    profiles: [cli]
+    stdin_open: true
+    tty: true
+
+  dev:
+    <<: *node
+    command: ["pnpm", "dev"]
+    ports:
+      - "3000:3000"
+      - "4200:4200"
+
+volumes:
+  node_modules:
+
+networks:
+  evwrit-db:
+    name: evwrit-db_default
+    external: true

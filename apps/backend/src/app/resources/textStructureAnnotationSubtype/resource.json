@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "textStructureAnnotationSubtype",
+  "route": "textStructureAnnotationSubtype",
+  "source": {
+    "model": "textStructureAnnotationSubtype",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "TextStructureAnnotationSubtype"
+  },
+  "title": "Text structure annotation subtype",
+  "sidebar": {
+    "hide": false,
+    "group": "vocabTextStructure",
+    "position": 2,
+    "label": "Annotation subtype"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "textStructureAnnotationSubtypeId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "genericTextStructureAnnotation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "layoutTextStructureAnnotation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

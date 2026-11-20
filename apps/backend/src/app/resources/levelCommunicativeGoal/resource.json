@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "levelCommunicativeGoal",
+  "route": "levelCommunicativeGoal",
+  "source": {
+    "model": "levelCommunicativeGoal",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "LevelCommunicativeGoal"
+  },
+  "title": "Level communicative goal",
+  "sidebar": {
+    "hide": false,
+    "group": "links",
+    "position": 6,
+    "label": "Level ↔ Communicative goal"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "levelCommunicativeGoalId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "communicativeGoalId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "levelId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "communicativeGoal": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "level": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

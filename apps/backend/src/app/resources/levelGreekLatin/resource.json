@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "levelGreekLatin",
+  "route": "levelGreekLatin",
+  "source": {
+    "model": "levelGreekLatin",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "LevelGreekLatin"
+  },
+  "title": "Level greek latin",
+  "sidebar": {
+    "hide": false,
+    "group": "links",
+    "position": 7,
+    "label": "Level ↔ Greek latin"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "levelGreekLatinId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "greekLatinId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "levelId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "greekLatin": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "level": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

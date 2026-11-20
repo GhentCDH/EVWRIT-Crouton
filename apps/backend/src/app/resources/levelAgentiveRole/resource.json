@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "levelAgentiveRole",
+  "route": "levelAgentiveRole",
+  "source": {
+    "model": "levelAgentiveRole",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "LevelAgentiveRole"
+  },
+  "title": "Level agentive role",
+  "sidebar": {
+    "hide": false,
+    "group": "links",
+    "position": 5,
+    "label": "Level ↔ Agentive role"
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "levelAgentiveRoleId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "agentiveRoleId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "levelId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "agentiveRole": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "level": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

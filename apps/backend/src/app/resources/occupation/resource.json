@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "occupation",
+  "route": "occupation",
+  "source": {
+    "model": "occupation",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "Occupation"
+  },
+  "title": "Occupation",
+  "sidebar": {
+    "hide": false,
+    "group": "people",
+    "position": 5
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "occupationId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "nameGr": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "nameEn": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "attestationOccupation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

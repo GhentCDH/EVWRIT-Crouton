@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "collaborator",
+  "route": "collaborator",
+  "source": {
+    "model": "collaborator",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "Collaborator"
+  },
+  "title": "Collaborator",
+  "sidebar": {
+    "hide": false,
+    "group": "texts",
+    "position": 8
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "collaboratorId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "textCollaborator": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

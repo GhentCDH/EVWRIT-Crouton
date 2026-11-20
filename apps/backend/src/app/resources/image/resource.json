@@ -1,0 +1,142 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "image",
+  "route": "image",
+  "source": {
+    "model": "image",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "Image"
+  },
+  "title": "Image",
+  "sidebar": {
+    "hide": false,
+    "group": "texts",
+    "position": 4
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "imageId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "filename": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "width": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "height": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "marginTop": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "marginBottom": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "marginLeft": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "marginRight": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "lineHeight": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "interlinearSpace": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "kollemata": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "kollemataCm": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "pxPerCm": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "orientation": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "isIncomplete": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "isMeasurable": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "publish": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "source": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "copyright": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "comment": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "textImage": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

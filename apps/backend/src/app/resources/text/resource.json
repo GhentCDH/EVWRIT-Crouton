@@ -1,0 +1,516 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "text",
+  "route": "text",
+  "source": {
+    "model": "text",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "Text"
+  },
+  "title": "Text",
+  "sidebar": {
+    "hide": false,
+    "group": "texts",
+    "position": 1
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "textId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "tmId": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "archiveId": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "title": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "text": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "textLemmas": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "textScrubbed": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "textEdited": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "comment": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "note": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "remark": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "noKnownTranslation": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "archeologicalContext": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "content": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "inventory": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "apparatus": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "yearBegin": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "yearEnd": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "dateUncertain": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "eraId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "marginTop": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "marginBottom": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "marginLeft": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "marginRight": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "countLinesAuto": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "countWords": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "linesMin": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "linesMax": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "columnsMin": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "columnsMax": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "width": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "preservationStatusWId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "height": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "preservationStatusHId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "lettersPerLineAuto": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "lettersPerLineMin": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "lettersPerLineMax": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "isRecto": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "isVerso": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "isTransversaCharta": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "interlinearSpace": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "revisionStatusId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "textFormatId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "textFormatUncertain": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "kollesis": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "kollesisDir": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "kollesisUncertain": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "tomosSynkollesimos": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "tomosSynkollesimosUncertain": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "dimension": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "isMeasurable": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "imageStatus": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "materialityStatus": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "writingDirectionUncertain": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "rectoVersoUncertain": {
+      "fieldInput": {
+        "type": "boolean"
+      }
+    },
+    "created": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "createdBy": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "modified": {
+      "fieldInput": {
+        "type": "date"
+      }
+    },
+    "modifiedBy": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "revisionStatus": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "arabicRelative": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "greekRelative": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "latinRelative": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "copticRelative": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "arabicAbsolute": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "greekAbsolute": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "latinAbsolute": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "copticAbsolute": {
+      "fieldInput": {
+        "type": "number"
+      }
+    },
+    "drawingId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "marginFillerId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "marginWritingId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "level": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "drawing": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "era": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "marginFiller": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "marginWriting": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "preservationStatusH": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "preservationStatusW": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "revisionStatusRef": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textFormat": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textCollaborator": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textForm": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textImage": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textKeyword": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textLanguage": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textLocation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textMaterial": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textPreservationState": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textScript": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textSocialDistance": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textUrl": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textWritingDirection": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textFlags": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textSelection": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

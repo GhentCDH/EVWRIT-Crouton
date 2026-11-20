@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "productionStage",
+  "route": "productionStage",
+  "source": {
+    "model": "productionStage",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "ProductionStage"
+  },
+  "title": "Production stage",
+  "sidebar": {
+    "hide": false,
+    "group": "levels",
+    "position": 11
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "productionStageId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "levelProductionStage": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

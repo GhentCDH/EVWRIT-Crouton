@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "preservationState",
+  "route": "preservationState",
+  "source": {
+    "model": "preservationState",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "PreservationState"
+  },
+  "title": "Preservation state",
+  "sidebar": {
+    "hide": false,
+    "group": "description",
+    "position": 5
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "preservationStateId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "textPreservationState": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

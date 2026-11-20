@@ -1,0 +1,72 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/crouton.schema.json",
+  "title": "EVWRIT",
+  "resourcesDir": "apps/backend/src/app/resources",
+  "dataSourcesDir": "apps/backend/src/app/data-sources",
+  "sidebarGroups": {
+    "customized": {
+      "label": "Customized",
+      "position": 0
+    },
+    "texts": {
+      "label": "Texts",
+      "position": 1
+    },
+    "annotations": {
+      "label": "Annotations",
+      "position": 2
+    },
+    "people": {
+      "label": "People & attestations",
+      "position": 3
+    },
+    "places": {
+      "label": "Places",
+      "position": 4
+    },
+    "description": {
+      "label": "Physical description",
+      "position": 5
+    },
+    "levels": {
+      "label": "Levels & communication",
+      "position": 6
+    },
+    "textStructure": {
+      "label": "Text structure",
+      "position": 7
+    },
+    "vocabMorphoSyntax": {
+      "label": "Vocabulary · Morpho-syntax",
+      "position": 20
+    },
+    "vocabMorphology": {
+      "label": "Vocabulary · Morphology",
+      "position": 21
+    },
+    "vocabOrthography": {
+      "label": "Vocabulary · Orthography",
+      "position": 22
+    },
+    "vocabLexis": {
+      "label": "Vocabulary · Lexis",
+      "position": 23
+    },
+    "vocabTypography": {
+      "label": "Vocabulary · Typography & handshift",
+      "position": 24
+    },
+    "vocabLanguage": {
+      "label": "Vocabulary · Language",
+      "position": 25
+    },
+    "vocabTextStructure": {
+      "label": "Vocabulary · Text structure",
+      "position": 26
+    },
+    "links": {
+      "label": "Link tables",
+      "position": 90
+    }
+  }
+}

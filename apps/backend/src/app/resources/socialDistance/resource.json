@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "socialDistance",
+  "route": "socialDistance",
+  "source": {
+    "model": "socialDistance",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "SocialDistance"
+  },
+  "title": "Social distance",
+  "sidebar": {
+    "hide": false,
+    "group": "description",
+    "position": 13
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "socialDistanceId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "textSocialDistance": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

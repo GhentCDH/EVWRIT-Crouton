@@ -1,0 +1,254 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "languageAnnotation",
+  "route": "languageAnnotation",
+  "source": {
+    "model": "languageAnnotation",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "LanguageAnnotation"
+  },
+  "title": "Language annotation",
+  "sidebar": {
+    "hide": false,
+    "group": "annotations",
+    "position": 8
+  },
+  "operations": {
+    "findAll": {
+      "include": [
+        "textSelection"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "textSelection"
+      ]
+    },
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "textSelection": {
+      "label": "Selected text",
+      "hiddenInForm": true,
+      "displayKey": "text",
+      "relation": {
+        "resource": "../textSelection/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textSelectionId",
+        "displayKey": "text"
+      },
+      "hiddenInView": false
+    },
+    "languageAnnotationId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textSelectionId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationBigraphismCommentsId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationBigraphismDomainId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationBigraphismFormulaicityId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationBigraphismRankId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationBigraphismTypeId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationCodeswitchingCommentsId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationCodeswitchingDomainId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationCodeswitchingFormulaicityId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationCodeswitchingRankId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationCodeswitchingTypeId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationOtherCommentsId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationOtherDomainId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationOtherFormulaicityId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationOtherRankId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "annotationOtherTypeId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "created": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "createdBy": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "modified": {
+      "fieldInput": {
+        "type": "date"
+      }
+    },
+    "modifiedBy": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "revisionStatus": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "annotationBigraphismComments": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationBigraphismDomain": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationBigraphismFormulaicity": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationBigraphismRank": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationBigraphismType": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationCodeswitchingComments": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationCodeswitchingDomain": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationCodeswitchingFormulaicity": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationCodeswitchingRank": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationCodeswitchingType": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationOtherComments": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationOtherDomain": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationOtherFormulaicity": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationOtherRank": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "annotationOtherType": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

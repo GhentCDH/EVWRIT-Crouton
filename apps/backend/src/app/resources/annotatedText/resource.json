@@ -1,0 +1,112 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "kind": "custom",
+  "name": "annotatedText",
+  "route": "annotatedText",
+  "tag": "Annotated text",
+  "title": "Annotated text",
+  "source": {
+    "idType": "number"
+  },
+  "sidebar": {
+    "hide": false,
+    "group": "customized",
+    "position": 1,
+    "label": "Annotated text viewer"
+  },
+  "operations": {
+    "findAll": {
+      "search": [
+        "title"
+      ]
+    },
+    "findOne": true,
+    "create": false,
+    "update": false,
+    "patch": false,
+    "delete": false
+  },
+  "lookup": {
+    "labels": [
+      "title"
+    ]
+  },
+  "columns": {
+    "id": {
+      "type": "integer",
+      "idField": true,
+      "label": "Text id"
+    },
+    "title": {
+      "type": "string"
+    },
+    "tmId": {
+      "type": "integer",
+      "label": "TM id"
+    },
+    "annotationCount": {
+      "type": "integer",
+      "label": "Annotations"
+    },
+    "annotatedText": {
+      "type": "object",
+      "label": "Annotated text",
+      "hiddenInTable": true,
+      "fieldInput": {
+        "type": "custom",
+        "options": {
+          "customComponent": "AnnotatedTextViewer"
+        }
+      }
+    }
+  },
+  "layout": {
+    "view": {
+      "container": {
+        "mode": "page"
+      },
+      "type": "grid",
+      "columns": 12,
+      "items": [
+        {
+          "id": "title",
+          "colspan": 8
+        },
+        {
+          "id": "tmId",
+          "colspan": 2
+        },
+        {
+          "id": "annotationCount",
+          "colspan": 2
+        },
+        {
+          "id": "annotatedText",
+          "colspan": 12,
+          "hideLabel": true
+        }
+      ]
+    },
+    "table": {
+      "type": "table",
+      "rowClick": "view",
+      "items": [
+        {
+          "id": "id",
+          "sortable": true
+        },
+        {
+          "id": "title",
+          "sortable": true,
+          "defaultSort": true
+        },
+        {
+          "id": "tmId",
+          "sortable": true
+        },
+        "annotationCount"
+      ]
+    }
+  }
+}

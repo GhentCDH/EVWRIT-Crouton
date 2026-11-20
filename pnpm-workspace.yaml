@@ -1,0 +1,23 @@
+packages:
+  - apps/*
+  - generated/**
+  - libs/*
+
+allowBuilds:
+  es5-ext: false
+  '@swc/core': true
+  '@prisma/engines': true
+  '@scarf/scarf': true
+  esbuild: true
+  nx: true
+  prisma: true
+
+minimumReleaseAge: 0
+
+onlyBuiltDependencies:
+  - '@swc/core'
+  - '@prisma/engines'
+  - '@scarf/scarf'
+  - esbuild
+  - nx
+  - prisma

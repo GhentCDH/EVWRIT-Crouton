@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "writingDirection",
+  "route": "writingDirection",
+  "source": {
+    "model": "writingDirection",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "WritingDirection"
+  },
+  "title": "Writing direction",
+  "sidebar": {
+    "hide": false,
+    "group": "description",
+    "position": 4
+  },
+  "operations": {
+    "findAll": true,
+    "findOne": true,
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "writingDirectionId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "name": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "textWritingDirection": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

@@ -1,0 +1,223 @@
+# Tasks: EVWRIT crouton — concept-centred interface with usable forms
+
+**Goal:** Reorganise the EVWRIT admin from about 197 per-table resources into concept-centred screens (Text, Level, Person, Place, Archive/Project, Annotations, Text structure, Hands). Lookups become dropdowns or autocompletes, join tables become sub-tables with pickers, and annotations can be viewed and edited in their text context (±1 line).
+
+**Done means:**
+- The main sidebar shows only concept groups. Every other resource is still reachable under "Admin · …" groups.
+- Every FK to a lookup is editable as a select (≤200 rows) or an autocomplete (more), and is shown by label. `tools/check-fk-wiring.mjs` reports 0 unwired FKs.
+- Text, Level, Ancient person, Attestation, Location, Archive, Project and each annotation kind have a `layout.form` and a `layout.view` with named sections.
+- The Text view shows keywords, languages, scripts, materials, places (written/found), images, URLs, collaborators, projects, translation, levels and people as editable sub-tables or pickers.
+- The annotation-in-context list shows, for every annotation of a text, its lines plus one line before and after, the span highlighted, and attribute chips. Edit opens the per-kind form, and after saving the list shows the new values.
+- The anchor locator classifies every selection as exact, relocated, line-range or unanchored. It has unit tests on synthetic fixtures and a read-only report over all selections.
+- New Text, Level, Attestation, Ancient person, Location, Archive and GTS/LTS rows can be created from the UI (max+1 hook).
+- `crouton validate`, `pnpm typecheck` and `pnpm lint` pass. The regeneration drill (`crouton update resources --skip-pull` + codemod) leaves `git diff` empty.
+- `.claude/skills/crouton/project.md` documents the conventions.
+
+**Stop and ask only when:**
+- Any DB schema change is needed (FKs, sequences, defaults). Prepare the SQL file, don't run it.
+- A spike shows a phase can't be done by config and needs a much larger custom component.
+- `crouton update` rewrites `schema.prisma` renames or layouts in a way the codemod can't restore.
+- Anything destructive is involved, or a failure can't be explained (e.g. the dev container keeps crashing after `down dev && rm -rf .nx/workspace-data && up -d dev`).
+
+**Out of scope / constraints:**
+- Published crouton 0.1.0 only, never the local crouton source.
+- No DB writes outside the app's forms. Verify with read-only `docker exec evwrit-pg psql -U postgres -d evwrit -c "select …"`. Delete test rows through the app.
+- No hardcoded text or lookup ids, and nothing that depends on the 17 test texts. Pick ids with SQL. A full QAS dump comes later.
+- Vocabulary clean-up: report only.
+- No QAS-style faceted search.
+- No offset rewriting, no create-from-selection (deferred).
+- Custom code only where config can't do it: the in-context editor, the anchor locator, the id hook, and possibly Text–Project/Translation/Archive.
+- Custom resource route = name (#548). Relation display on the relation column (#549).
+
+**Conventions:**
+- `X` = `docker compose -f compose.dev.yml run --rm node`.
+- `R/` = `apps/backend/src/app/resources/`.
+- `F/` = `apps/frontend/src/`.
+- After each resource change: `X pnpm exec crouton validate`. After each code change: `X pnpm typecheck`.
+- Commit at the end of each phase.
+
+**Parallelism:**
+- Phases 0 and 1 are sequential.
+- Then 2, 3 and 4 can run in parallel.
+- 7a/7b can run alongside 5 and 6.
+- Dependencies: 5 needs 2+3; 6 needs 4; 8 needs 6+7; 9 needs 4+7.
+- Each phase owns its listed resource files. `text/resource.json` belongs to Phase 5 only.
+
+---
+
+## Phase 0 — Foundations and spikes (sequential; results go in ## Log and project.md)
+- [ ] 0.1 `git init`, a `.gitignore` (node_modules, generated, .env, .nx), and a baseline commit. — verify: `git status` is clean
+- [ ] 0.2 Read the installed crouton docs inside the container (`node_modules/@ghentcdh/crouton-core/agent-docs`). Record:
+  - which syntax 0.1.0 accepts: `relation`+`fieldInput.type`+`layout` vs the old `relationType`
+  - the `hooks.ts` signature
+  - whether `sidebarGroups` can be collapsed
+  - what `parent` does
+  - the frontend URL patterns
+
+  — verify: findings in ## Log with doc paths
+- [ ] 0.3 Spike: does regeneration overwrite edits? On `R/era` and `R/text`, add a label, a relation, `lookup`, `layout.form` and `sidebar`. Run `crouton update resources --skip-pull`, then `git diff`. Also check `schema.prisma` renames and migrations. Write the regeneration rule into project.md. — verify: the surviving keys are recorded
+- [ ] 0.4 Spike: lookup select (text → era): `lookup.labels` on era, plus a manyToOne `relation` and `fieldInput.type:"select"`, plus `include`. — verify: the Era dropdown on the edit form of `min(text_id)`; save; `text.era_id` changes in psql; the table shows the name; revert
+- [ ] 0.5 Spike: large-lookup autocomplete (location, 3,288 rows) with server-side search. — verify: typing "Oxy" lists Oxyrhynchus in about 1 s, and the request is filtered
+- [ ] 0.6 Spike: many-to-many through an explicit join table (`text__keyword`): a oneToMany sub-table on text with a keyword select inside, and textId filled from the parent. Also try `type:manyToMany`. — verify: add/remove a keyword, the `text__keyword` row appears/disappears; a duplicate shows an error, not a 500
+- [ ] 0.7 Spike: relations with no DB FK (`text.archive_id`, `text__project.text_id`, `text_translation.text_id`) via a Prisma-only relation field. Confirm it creates no migration and survives regeneration. Fallbacks: user-approved FK SQL after an orphan check, or a custom component. — verify: decision recorded; `\d text__project` is unchanged
+- [ ] 0.8 Id hook: `apps/backend/src/app/shared/next-id.ts` (`pg_advisory_xact_lock(hashtext(table))` + `max(id)+1`), wired from `hooks.ts`. First check whether the create schema requires the id and whether `beforeWrite` runs before validation. Test on archive. — verify: create an archive in the UI, `max(archive_id)` +1; delete it through the UI
+- [ ] 0.9 Spike: custom component inside `layout.view` (does it receive the record id?), opening crouton's edit modal for another resource, and click/selection events in annotated-text 1.3.1. — verify: a throwaway Probe component; result in Log; Probe removed
+- [ ] 0.10 Spike: computed columns in `lookup.labels` (level label `title · L{n}`), and an autocomplete filtered by context. — verify: result plus fallbacks in Log
+- [ ] 0.11 Sidebar regrouping via `tools/crouton-codemod.mjs --sidebar`:
+  - Concept groups: Texts (Text, Annotation workbench), People (Ancient persons, Attestations), Places, Archives & projects, Annotations (per layer), Text structure.
+  - Admin groups: Vocabularies · Text & materiality / · People & levels / · Annotation layers, and Link tables & records.
+  - verify: the sidebar at localhost:4200; `jq -r .sidebar.group R/*/resource.json | sort | uniq -c`
+- [ ] 0.12 `.claude/skills/crouton/project.md`: relation pattern, select/autocomplete threshold of 200, regeneration rule, id hook, sidebar rule. — verify: the file exists and each item links to its Log entry
+
+## Phase 1 — Vocabularies and lookup wiring (codemod)
+- [ ] 1.1 `--lookups`: on the 141 id+name lookups, set `lookup.labels:["name"]`, a title, search on name, and sort by name. — verify: `jq` count is 141
+- [ ] 1.2 Composite labels:
+  - occupation: `nameGr (nameEn)`
+  - greek_latin
+  - agentive_role
+  - communicative_goal: type / subtype
+  - level_category: hyper › cat › sub
+  - url: title
+  - location: `name (TM id)`
+  - archive
+
+  — verify: spot-check the pickers
+- [ ] 1.3 `--relations`: wire every manyToOne FK from `schema.prisma` (select vs autocomplete based on `tools/lookup-sizes.json`), add includes, and unhide FKs. The misspelled `annotation_modality_for_id` is labelled "Modality form". — verify: `node tools/check-fk-wiring.mjs` reports 0; validate passes
+- [ ] 1.4 Idempotency: codemod ×2, update `--skip-pull`, codemod again. — verify: `git diff --stat` is empty
+- [ ] 1.5 Read-only `tools/sql/vocab-quality.sql` ('null', empty, case and near-duplicates). — verify: output goes under ## Discovered
+
+## Phase 2 — Place (parallel)
+Files: `R/location`, `R/locationRegion`, `R/region`, `R/locationType`
+- [ ] 2.1 Location form: Place (name, TM ID, type) / Regions sub-table / Texts sub-table (read-only: written/found/uncertain). — verify: add a region and check `location__region` in psql
+- [ ] 2.2 Location table: search on name and tmId, page size 50; create uses the id hook. — verify: "ZZ test" gets max+1; delete it
+- [ ] 2.3 Region view with a locations sub-table. — verify: locations are listed
+
+## Phase 3 — Archive & Project (parallel)
+Files: `R/archive`, `R/project`, `R/textProject`, `R/collaborator`, `R/url`
+- [ ] 3.1 Archive form and view (texts sub-table via 0.7, otherwise a computed count). — verify: create, edit and delete with psql checks
+- [ ] 3.2 Project view: texts via textProject. — verify: the count matches `text__project`
+- [ ] 3.3 Collaborator and Url forms with a texts sub-table. — verify: an edit shows up in psql
+
+## Phase 4 — Person (ancient_person + attestation) (parallel)
+Files: `R/ancientPerson`, `R/attestation`, `R/attestation{Role,Occupation,SocialRank,HonorificEpithet}`
+- [ ] 4.1 Ancient person form: Identity (name, alias, patronymic, TM ID, gender); label `name (TM id)`; search on 80k rows within about 2 s; id hook. — verify: search "Aurelius", edit the alias, check psql
+- [ ] 4.2 Person view: Attestations sub-table (text title, level, roles). — verify: a person with attestations lists them
+- [ ] 4.3 Attestation form:
+  - Who & where: person and level autocompletes
+  - Roles: sub-table
+  - Social profile: age, education, domicile (autocomplete), graph type, hypertype, location type; occupation sub-table with is_overt/is_former/is_collective; social rank and honorific epithet sub-tables
+  - Remarks
+  - id hook
+
+  — verify: add occupation γραμματεύς, `attestation__occupation` shows it; remove it
+- [ ] 4.4 Create an attestation from the person view with the person prefilled. — verify: the parent id is correct; delete it
+
+## Phase 5 — Text form and view (needs 2+3; owns `R/text` + `R/text*` joins, `R/textTranslation`, `R/textFlags`)
+- [ ] 5.1 Metadata:
+  - EVWRIT ID (read-only), TM ID, title, archive
+  - text format + uncertain
+  - keywords, languages, scripts, projects and collaborators sub-tables
+  - revision status select (the `revisionStatus` string stays read-only)
+
+  — verify: archive + keyword in psql
+- [ ] 5.2 Date row: year begin/end, era, date uncertain. — verify: year_end in psql
+- [ ] 5.3 Places: textLocation sub-table (location autocomplete; Written/Found/Uncertain). — verify: `is_written=true` row
+- [ ] 5.4 Content:
+  - text (read-only by default, with a warning that offsets depend on it), apparatus, summary, content
+  - translation as a one-row sub-form
+  - lemmas and scrubbed text in a collapse
+
+  — verify: add a translation; a second one gives a unique-constraint error, not a crash
+- [ ] 5.5 Materiality (collapse), grouped as on QAS:
+  - production: material, form, writing direction, recto/verso/transversa, kollesis
+  - dimensions: width/height + preservation status
+  - layout: lines, columns, letters per line, interlinear space, margins, margin filler/writing, drawing
+  - preservation state
+
+  — verify: `text__material` in psql
+- [ ] 5.6 Images (autocomplete, 61k rows), URLs, social distance sub-tables. — verify: link and unlink an image
+- [ ] 5.7 Admin collapse: created/modified, textFlags one-row form, comment/note/remark, language counts read-only. — verify: needs_attention in psql
+- [ ] 5.8 Text table: EVWRIT ID, TM ID, title, era, years, revision status; search on title and tmId; row click opens the view page; create uses the id hook. — verify: "ZZ test text" gets max+1; delete it
+- [ ] 5.9 Move the join resources to Admin · Link tables. — verify: the sidebar Texts group shows only Text + Workbench
+
+## Phase 6 — Level & socio-pragmatics (needs 4)
+Files: `R/level`, `R/level{LevelCategory,CommunicativeGoal,AgentiveRole,GreekLatin,ProductionStage,Object}`
+- [ ] 6.1 Level form:
+  - Level: text, number, attested
+  - Text type: level_category sub-table
+  - Communication: goal, Greek/Latin label, agentive role, production stage + uncertain, object
+  - id hook
+
+  — verify: `level__communicative_goal` in psql
+- [ ] 6.2 People section: attestation sub-table; "add" opens the Phase 4 form with the level prefilled. — verify: add/remove; `attestation.level_id`
+- [ ] 6.3 Levels sub-table on the Text view (column JSON handed to Phase 5). — verify: Text → Level → edit → back
+- [ ] 6.4 Level label `title · L{n}`. — verify: the attestation picker shows it
+
+## Phase 7 — Annotations in context (7a/7b can run after Phase 1; 7c needs 0.9)
+- [ ] 7a.1 `apps/backend/src/app/shared/anchor.ts` `locate(text, sel)` → exact / relocated / lineRange / unanchored, plus lines before / span / after:
+  - lines are split on `\x0B`, with the "N." prefixes stripped
+  - relocation searches near line_number_start..end
+  - empty text (handshift) → lineRange
+
+  — verify: `X pnpm exec tsx --test …/anchor.spec.ts` on synthetic fixtures (exact, multi-line prefixes, off-by-one, re-edited, handshift, missing lines)
+- [ ] 7a.2 Read-only anchor report over all selections. — verify: the counts sum to `count(*) text_selection`; figures in Log
+- [ ] 7a.3 Extend `R/annotatedText/repository.ts` findOne: per annotation, return the kind, its edit resource and id, anchor, context lines, revision status, and generic attribute chips built from the Prisma DMMF relations. — verify: `curl localhost:4200/api/annotatedText/<id>` contains `context`, `anchor` and `chips`
+- [ ] 7b.1 Per-kind forms (parallel subagents allowed). Each has a read-only Selection header + Review (revision status, created/modified):
+  - typography (sections)
+  - morpho-syntax (one collapse per category, each a form/content/context grid)
+  - orthography / lexis / morphology
+  - language (codeswitching / bigraphism / other)
+
+  — verify per kind: edit one vocab on `min(id)`, the FK changes in psql (lexis/morphology have no rows, so check the form renders only)
+- [ ] 7b.2 Annotation revision status (a string) as a select from the `revision_status` names, or an enum. — verify: psql
+- [ ] 7c.1 `F/components/AnnotationContextList.vue`:
+  - previous line / span lines / next line with line numbers
+  - the span highlighted in the QAS palette (typography red, orthography orange, language blue, syntax green, lexis pink, morphology brown, hands purple)
+  - chips
+  - layer toggles shared with AnnotatedTextViewer
+  - revision filter
+  - an anchor badge with the stored vs found text
+
+  — verify: every annotation shown once; an unanchored id from 7a.2 shows the badge
+- [ ] 7c.2 Edit in place: the per-kind form opens in a modal (or a page with a return link); after saving, refetch the chips; clicking a span in the viewer scrolls to its list item. — verify: edit a morpho-syntax attribute; the chip updates and psql confirms
+- [ ] 7c.3 Workbench = annotatedText view (viewer + list), reachable in one click from the Text view. — verify: navigate there
+
+## Phase 8 — Text structure (needs 6+7)
+Files: `R/genericTextStructure(Annotation)`, `R/layoutTextStructure(Annotation)`
+- [ ] 8.1 GTS form: part, part number, level, components, preservation, comment, a Selection header, and a GTS-annotation sub-table; id hook. — verify: psql
+- [ ] 8.2 GTS-annotation form: type, subtype, standard form, attached to, attachment type, speech act, information status. — verify: psql
+- [ ] 8.3 LTS and LTS-annotation forms. — verify: psql
+- [ ] 8.4 Workbench Structure tab: part boxes per level tab, with Edit buttons. — verify: a text with GTS (chosen by SQL)
+
+## Phase 9 — Hands (needs 4+7)
+Files: `R/handshiftAnnotation`
+- [ ] 9.1 Handshift form:
+  - hand number
+  - scribe = attestation autocomplete (`person · role · level`), restricted to the same text by a filter or a `beforeWrite` check
+  - the 14 handwriting vocabs, grouped
+
+  — verify: set the scribe and check psql; another text's attestation is rejected
+- [ ] 9.2 Purple margin bar over the hand's line range in the workbench, which opens the edit form. — verify: visual check + the form opens
+
+## Phase 10 — Final verification
+- [ ] 10.1 validate + typecheck + lint pass
+- [ ] 10.2 Regeneration drill: update `--skip-pull` + `codemod --all` → `git diff --stat` is empty
+- [ ] 10.3 Walkthrough in the research order (metadata/people → levels → materiality → structure → hands → annotations) on a text chosen by SQL, with psql per step; tick Done-means with evidence in the Log
+- [ ] 10.4 Dump-readiness: no hardcoded ids (grep), and the anchor report and id hook make no 17-text assumptions
+- [ ] 10.5 Review delete on core concepts (FK NoAction); propose disable or confirm under Blocked on user
+
+## Discovered
+- `text__project.text_id`, `text_translation.text_id` and `text.archive_id` have no FK and no Prisma relation (0.7).
+- Text has both `revision_status_id` and a `revision_status` string; annotations have only the string.
+- `prisma/default/schema.prisma.bak` exists; keep it.
+- Attestation has `location_type_id`.
+- Deferred: create annotation from a selection; "fix anchor" offset rewriting; vocabulary merges.
+
+## Blocked on user
+- 0.7 FK constraints, only if the Prisma-only relation fails.
+
+## Unconfirmed
+- sidebar collapse, `parent`, layout component props, modal from a custom component, computed lookup labels, filtered autocomplete, hook order vs validation, annotated-text selection events. These are resolved by 0.2 and 0.8–0.10.
+
+## Log
+

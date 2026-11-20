@@ -1,0 +1,110 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "draft": false,
+  "name": "genericTextStructure",
+  "route": "genericTextStructure",
+  "source": {
+    "model": "genericTextStructure",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "GenericTextStructure"
+  },
+  "title": "Generic text structure",
+  "sidebar": {
+    "hide": false,
+    "group": "textStructure",
+    "position": 1
+  },
+  "operations": {
+    "findAll": {
+      "include": [
+        "textSelection"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "textSelection"
+      ]
+    },
+    "create": true,
+    "update": true,
+    "patch": true,
+    "delete": true
+  },
+  "columns": {
+    "textSelection": {
+      "label": "Selected text",
+      "hiddenInForm": true,
+      "displayKey": "text",
+      "relation": {
+        "resource": "../textSelection/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textSelectionId",
+        "displayKey": "text"
+      },
+      "hiddenInView": false
+    },
+    "genericTextStructureId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "textSelectionId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "genericTextStructurePartId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "genericTextStructurePartNumber": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "levelId": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "creatable": false,
+      "updatable": false
+    },
+    "components": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "preservationStatus": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "comment": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "genericTextStructurePart": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "level": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    },
+    "genericTextStructureAnnotation": {
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true
+    }
+  }
+}

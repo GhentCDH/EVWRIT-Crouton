@@ -1,0 +1,37 @@
+{
+  "name": "@crouton/workspace",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "dev": "nx run-many -t serve --parallel",
+    "build": "nx run-many -t build",
+    "lint": "nx run-many -t lint",
+    "typecheck": "nx run-many -t typecheck",
+    "crouton": "crouton"
+  },
+  "devDependencies": {
+    "@nx/eslint": "^23.0.0",
+    "@nx/eslint-plugin": "^23.0.0",
+    "@ghentcdh/create-crouton": "0.1.0",
+    "@ghentcdh/crouton-cli": "0.1.0",
+    "@ghentcdh/crouton-prisma": "0.1.0",
+    "@nx/js": "^23.0.0",
+    "@prisma/client": "^7.0.0",
+    "@swc/core": "^1.15.0",
+    "@swc/helpers": "^0.5.0",
+    "dotenv": "^16.0.0",
+    "esbuild-plugin-swc": "^1.0.0",
+    "eslint": "^9.0.0",
+    "typescript-eslint": "^8.0.0",
+    "nodemon": "^3.1.0",
+    "nx": "^23.0.0",
+    "prisma": "^7.0.0",
+    "prettier": "^3.0.0",
+    "tsx": "^4.0.0",
+    "tsup": "^8.5.0",
+    "typescript": "~5.9.0",
+    "zod": "^4.0.0",
+    "zod-prisma-types": "^3.0.0"
+  }
+}
