@@ -1,5 +1,6 @@
 import type { CustomRepository } from '@ghentcdh/crouton-api';
-import type { PrismaClient } from '@crouton/generated-default-client';
+import { Prisma, type PrismaClient } from '@crouton/generated-default-client';
+import { locate, type AnchorStatus, type ContextLine } from '../../shared/anchor';
 
 /**
  * Read-only view of an EVWRIT text together with all annotations anchored on it.
@@ -23,13 +24,50 @@ export type ViewerAnnotation = {
   selectedText: string;
 };
 
+export type AnnotationChip = { attr: string; value: string };
+
+/** One annotation with its text context, for the in-context list (AnnotationContextList.vue). */
+export type AnnotationItem = {
+  key: string; // same as ViewerAnnotation.id
+  kind: string; // typography, orthography, …
+  resource: string; // crouton resource used to edit it
+  recordId: number;
+  status: AnchorStatus;
+  storedText: string;
+  found: string | null;
+  lineStart: number | null;
+  lineEnd: number | null;
+  lines: ContextLine[];
+  chips: AnnotationChip[];
+  revisionStatus: string | null;
+};
+
 export type AnnotatedTextRow = {
   id: number;
   title: string;
   tmId: number | null;
   annotationCount: number;
   annotatedText?: { text: string; annotations: ViewerAnnotation[] };
+  annotationList?: { items: AnnotationItem[] };
 };
+
+// ---- attribute chips, built generically from the Prisma datamodel ----
+type DmmfField = { name: string; kind: string; type: string; isList: boolean };
+const MODELS: Array<{ name: string; fields: DmmfField[] }> = (Prisma as unknown as { dmmf: { datamodel: { models: Array<{ name: string; fields: DmmfField[] }> } } }).dmmf.datamodel.models;
+const lcFirst = (x: string) => x[0].toLowerCase() + x.slice(1);
+/** many-to-one relation fields of an annotation model (except its anchor) */
+const attrRelations = (relation: string): DmmfField[] => {
+  const m = MODELS.find((x) => lcFirst(x.name) === relation);
+  return (m?.fields ?? []).filter((f) => f.kind === 'object' && !f.isList && f.type !== 'TextSelection' && f.type !== 'Level' && f.type !== 'GenericTextStructure' && f.type !== 'LayoutTextStructure');
+};
+const LABEL_KEYS = ['name', 'title', 'nameGr', 'label', 'type', 'category'];
+const labelOf = (o: Record<string, unknown> | null): string | null => {
+  if (!o) return null;
+  for (const k of LABEL_KEYS) if (typeof o[k] === 'string' && o[k]) return o[k] as string;
+  return null;
+};
+const humanize = (rel: string) =>
+  rel.replace(/^annotation/, '').replace(/^textStructure/, '').replace(/Ref$/, '').replace(/([A-Z])/g, ' $1').trim().replace(/^./, (c) => c.toUpperCase());
 
 /** Annotation tables that reference text_selection, with how each is drawn. */
 const SOURCES = [
@@ -125,19 +163,55 @@ const repository: CustomRepository<AnnotatedTextRow, PrismaClient> = {
       include,
     });
 
-    const annotations: ViewerAnnotation[] = [];
+    // full annotation rows (with their vocabulary relations) per kind
+    const idsByRelation = new Map<string, number[]>();
     for (const sel of selections as unknown as Array<Record<string, unknown>>) {
-      const start = sel.selectionStart as number;
-      const end = Math.max(start, (sel.selectionEnd as number) - 1);
+      for (const src of SOURCES) for (const row of (sel[src.relation] as Array<Record<string, number>>) ?? []) {
+        (idsByRelation.get(src.relation) ?? idsByRelation.set(src.relation, []).get(src.relation)!).push(row[src.idField]);
+      }
+    }
+    const rowsByKey = new Map<string, Record<string, unknown>>();
+    await Promise.all(SOURCES.map(async (src) => {
+      const ids = idsByRelation.get(src.relation);
+      if (!ids?.length) return;
+      const rels = attrRelations(src.relation);
+      const delegate = (prisma as unknown as Record<string, { findMany: (a: unknown) => Promise<Array<Record<string, unknown>>> }>)[src.relation];
+      const rows = await delegate.findMany({ where: { [src.idField]: { in: ids } }, include: Object.fromEntries(rels.map((r) => [r.name, true])) });
+      for (const r of rows) rowsByKey.set(`${src.label}:${r[src.idField]}`, r);
+    }));
+
+    const annotations: ViewerAnnotation[] = [];
+    const items: AnnotationItem[] = [];
+    for (const sel of selections as unknown as Array<Record<string, unknown>>) {
+      const anchor = locate(text.text, {
+        text: sel.text as string | null,
+        selectionStart: sel.selectionStart as number | null,
+        selectionEnd: sel.selectionEnd as number | null,
+        lineNumberStart: sel.lineNumberStart as number | null,
+        lineNumberEnd: sel.lineNumberEnd as number | null,
+      });
+      // viewer offsets: 1-based, inclusive end; use the located span when we have one
+      const start = anchor.start != null ? anchor.start + 1 : (sel.selectionStart as number);
+      const end = anchor.end != null ? Math.max(start, anchor.end) : Math.max(start, (sel.selectionEnd as number) - 1);
       for (const s of SOURCES) {
         for (const row of (sel[s.relation] as Array<Record<string, number>>) ?? []) {
-          annotations.push({
-            id: `${s.label}:${row[s.idField]}`,
-            start,
-            end,
-            label: s.label,
-            target: s.target,
-            selectedText: sel.text as string,
+          const key = `${s.label}:${row[s.idField]}`;
+          annotations.push({ id: key, start, end, label: s.label, target: s.target, selectedText: sel.text as string });
+          const full = rowsByKey.get(key) ?? {};
+          const chips: AnnotationChip[] = [];
+          for (const r of attrRelations(s.relation)) {
+            const v = labelOf(full[r.name] as Record<string, unknown> | null);
+            if (v) chips.push({ attr: humanize(r.name), value: v });
+          }
+          for (const extra of ['internalHandNum', 'genericTextStructurePartNumber', 'components', 'comment']) {
+            if (full[extra] != null && full[extra] !== '') chips.push({ attr: humanize(extra), value: String(full[extra]) });
+          }
+          items.push({
+            key, kind: s.label, resource: s.relation, recordId: row[s.idField], status: anchor.status,
+            storedText: (sel.text as string) ?? '', found: anchor.found,
+            lineStart: (sel.lineNumberStart as number | null) ?? null, lineEnd: (sel.lineNumberEnd as number | null) ?? null,
+            lines: anchor.lines, chips,
+            revisionStatus: (full.revisionStatus as string | null) ?? null,
           });
         }
       }
@@ -150,6 +224,7 @@ const repository: CustomRepository<AnnotatedTextRow, PrismaClient> = {
       annotationCount: annotations.length,
       // Lines are separated by vertical tabs in the DB; "\n" keeps every offset intact.
       annotatedText: { text: text.text.replace(/\u000b/g, '\n'), annotations },
+      annotationList: { items },
     };
   },
 };

@@ -59,6 +59,17 @@
           "customComponent": "AnnotatedTextViewer"
         }
       }
+    },
+    "annotationList": {
+      "type": "object",
+      "label": "Annotations in context",
+      "hiddenInTable": true,
+      "fieldInput": {
+        "type": "custom",
+        "options": {
+          "customComponent": "AnnotationContextList"
+        }
+      }
     }
   },
   "layout": {
@@ -83,6 +94,11 @@
         },
         {
           "id": "annotatedText",
+          "colspan": 12,
+          "hideLabel": true
+        },
+        {
+          "id": "annotationList",
           "colspan": 12,
           "hideLabel": true
         }
