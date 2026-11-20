@@ -4,7 +4,9 @@ import { defineComponent, h, markRaw, type Component } from 'vue';
 import AnnotatedTextViewer from './components/AnnotatedTextViewer.vue';
 import AnnotationContextList from './components/AnnotationContextList.vue';
 import ChildList, { type ChildColumn } from './components/ChildList.vue';
+import PapyrusImage from './components/PapyrusImage.vue';
 import TextAnnotations from './components/TextAnnotations.vue';
+import TextPapyrus from './components/TextPapyrus.vue';
 
 type ChildListConfig = {
   title: string; parent: string; child: string; childId: string; foreignKey: string;
@@ -56,6 +58,8 @@ export const customComponents: CustomComponentEntry[] = [
     tester: customComponentIs('TextAnnotations', 10),
     renderer: markRaw(TextAnnotations),
   },
+  { tester: customComponentIs('PapyrusImage', 10), renderer: markRaw(PapyrusImage) },
+  { tester: customComponentIs('TextPapyrus', 10), renderer: markRaw(TextPapyrus) },
   ...Object.entries(CHILD_LISTS).map(([name, cfg]) => ({
     tester: customComponentIs(name, 10),
     renderer: markRaw(childList(name, cfg)),

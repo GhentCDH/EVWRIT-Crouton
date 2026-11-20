@@ -157,7 +157,7 @@ export const LAYOUTS = {
       group('Date', grid(c('yearBegin', 3), c('yearEnd', 3), c(fk ? 'eraId' : 'era', 4), c('dateUncertain', 2))),
       group('Content', grid({ id: 'text', colspan: 12, type: 'textarea' }, { id: 'apparatus', colspan: 6, type: 'textarea' }, { id: 'summary', colspan: 6, type: 'textarea' },
         { id: 'content', colspan: 6, type: 'textarea' }, { id: 'remark', colspan: 6, type: 'textarea' }, c('comment', 4), c('note', 4), c('inventory', 4), c('archeologicalContext', 12))),
-      col('Materiality', grid(
+      col('Materiality', { component: 'TextPapyrus' }, grid(
         c('isRecto', 2), c('isVerso', 2), c('isTransversaCharta', 2), c('rectoVersoUncertain', 3), c('writingDirectionUncertain', 3),
         c('width', 2), c(fk ? 'preservationStatusWId' : 'preservationStatusW', 4), c('height', 2), c(fk ? 'preservationStatusHId' : 'preservationStatusH', 4),
         c('isMeasurable', 2), c('dimension', 2), c('kollesis', 2), c('kollesisDir', 2), c('kollesisUncertain', 2), c('tomosSynkollesimos', 2),
@@ -197,7 +197,7 @@ export const LAYOUTS = {
   layoutTextStructure: annotationForm([], [c('layoutTextStructurePartId', 4), c('layoutTextStructurePartNumber', 2), c('preservationStatus', 6), c('comment', 12)], ['layoutTextStructureAnnotation']),
   layoutTextStructureAnnotation: annotationForm([], [c('layoutTextStructureId', 12)]),
   annotatedText: {
-    form: { container: page, items: [grid(ro('title', 8), ro('tmId', 2), ro('annotationCount', 2), { id: 'annotatedText', colspan: 12, hideLabel: true }, { id: 'annotationList', colspan: 12, hideLabel: true })] },
+    form: { container: page, items: [grid(ro('title', 8), ro('tmId', 2), ro('annotationCount', 2), { id: 'annotatedText', colspan: 7, hideLabel: true }, { id: 'papyrus', colspan: 5, hideLabel: true }, { id: 'annotationList', colspan: 12, hideLabel: true })] },
   },
   level: {
     form: { container: page, items: [

@@ -4,6 +4,7 @@ import { APP_INTERCEPTOR } from '@nestjs/core';
 import { CroutonApiModule } from '@ghentcdh/crouton-api';
 import { resolve } from 'node:path';
 
+import { EvwritController } from './evwrit/evwrit.controller';
 import { ScopeSubresourceSchemasInterceptor } from './shared/scope-subresource-schemas.interceptor';
 
 @Module({
@@ -16,6 +17,7 @@ import { ScopeSubresourceSchemasInterceptor } from './shared/scope-subresource-s
       { baseUrl: '' },
     ),
   ],
+  controllers: [EvwritController],
   providers: [
     // nested sub-resource forms: scope the child's own sub-tables to the child (CROUTON-ISSUES #29)
     { provide: APP_INTERCEPTOR, useClass: ScopeSubresourceSchemasInterceptor },

@@ -1300,6 +1300,9 @@
           "title": "Materiality",
           "items": [
             {
+              "component": "TextPapyrus"
+            },
+            {
               "type": "grid",
               "items": [
                 {
@@ -1739,6 +1742,9 @@
           "type": "collapse",
           "title": "Materiality",
           "items": [
+            {
+              "component": "TextPapyrus"
+            },
             {
               "type": "grid",
               "items": [

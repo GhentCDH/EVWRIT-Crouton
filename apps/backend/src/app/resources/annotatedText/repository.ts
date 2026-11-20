@@ -1,6 +1,7 @@
 import type { CustomRepository } from '@ghentcdh/crouton-api';
 import { Prisma, type PrismaClient } from '@crouton/generated-default-client';
 import { locate, type AnchorStatus, type ContextLine } from '../../shared/anchor';
+import { loadPapyrus, type Papyrus } from '../../shared/papyrus';
 
 /**
  * Read-only view of an EVWRIT text together with all annotations anchored on it.
@@ -49,6 +50,8 @@ export type AnnotatedTextRow = {
   annotationCount: number;
   annotatedText?: { text: string; annotations: ViewerAnnotation[] };
   annotationList?: { items: AnnotationItem[] };
+  /** text images + measurements for the papyrus view next to the viewer (task 11.1) */
+  papyrus?: Papyrus;
 };
 
 // ---- attribute chips, built generically from the Prisma datamodel ----
@@ -227,6 +230,7 @@ const repository: CustomRepository<AnnotatedTextRow, PrismaClient> = {
       // Lines are separated by vertical tabs in the DB; "\n" keeps every offset intact.
       annotatedText: { text: text.text.split('\u000b').join('\n'), annotations },
       annotationList: { items },
+      papyrus: await loadPapyrus(prisma, text.textId),
     };
   },
 };

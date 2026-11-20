@@ -60,6 +60,17 @@
         }
       }
     },
+    "papyrus": {
+      "type": "object",
+      "label": "Papyrus",
+      "hiddenInTable": true,
+      "fieldInput": {
+        "type": "custom",
+        "options": {
+          "customComponent": "PapyrusImage"
+        }
+      }
+    },
     "annotationList": {
       "type": "object",
       "label": "Annotations in context",
@@ -149,7 +160,12 @@
             },
             {
               "id": "annotatedText",
-              "colspan": 12,
+              "colspan": 7,
+              "hideLabel": true
+            },
+            {
+              "id": "papyrus",
+              "colspan": 5,
               "hideLabel": true
             },
             {
