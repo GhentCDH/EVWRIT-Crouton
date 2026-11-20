@@ -19,7 +19,15 @@
     "position": 1
   },
   "operations": {
-    "findAll": true,
+    "findAll": {
+      "search": [
+        "attestedInText"
+      ],
+      "filter": [
+        "textId",
+        "number"
+      ]
+    },
     "findOne": true,
     "create": true,
     "update": true,
@@ -94,5 +102,10 @@
       "hiddenInForm": true,
       "hiddenInView": true
     }
+  },
+  "lookup": {
+    "labels": [
+      "label"
+    ]
   }
 }
