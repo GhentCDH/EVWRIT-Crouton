@@ -95,6 +95,8 @@
 - [x] 1.3 `--relations`: wire every manyToOne FK from `schema.prisma` (select vs autocomplete based on `tools/lookup-sizes.json`), add includes, and unhide FKs. The misspelled `annotation_modality_for_id` is labelled "Modality form". — verify: `node tools/check-fk-wiring.mjs` reports 0; validate passes
 - [x] 1.4 Idempotency: codemod ×2, update `--skip-pull`, codemod again. — verify: `git diff --stat` is empty
 - [x] 1.5 Read-only `tools/sql/vocab-quality.sql` ('null', empty, case and near-duplicates). — verify: output goes under ## Discovered
+- **BUG (open, 10.3): nested sub-resource forms are unscoped.** Editing/viewing a concept inline from a parent's sub-table (Text → Levels → Edit; same for Person/Level → Attestations, Archive → Texts) renders the child's own sub-tables WITHOUT the parent filter: level 4825 under text 4769 shows all 20 text types, 291 attestations, 49 GTS (standalone level page: 1 / 7 / 3). Deleting there could hit other records. Not container-mode related (modal container same). Our `useEditModal` (top-level form def) IS scoped correctly (GTS annotations 0 vs 82). Fix candidates: open such children via useEditModal from a small list component, or hide Edit/View on those sub-tables. Crouton issue candidate.
+- Fixed (10.3): blank NOT NULL strings ('' in text_edited on 16/17 texts, text_selection 1,432) made the edit form invalid → autosave silently did nothing. `shared/blank-strings.ts` (read ''→' ', write blank→''). Column `type` overrides are ignored for prisma resources (form schema from Zod + crouton-api `enforceRequiredMinLength`).
 - 120 of 180 id sequences were behind max(id) in the test dump → every default-id insert failed (500). Fixed by `db/sql/sync-sequences.sql` (user-approved); must be re-run after the QAS dump.
 - `pnpm typecheck` fails in the scaffold itself (Nx typescript-sync: no root tsconfig.json; tsc: rootDir vs generated types, `title` not in CroutonAppConfig). Baseline problem, not ours. Interim check: `cd apps/backend && npx tsc --noEmit | grep -E 'src/app/(shared|resources/[^/]+/hooks)'` must be empty. Fixing the scaffold typecheck = new task 10.0.
 - Crouton UI does not show the 409 message from a sub-resource create (dialog just stays open). Candidate crouton issue / later custom toast.
@@ -134,21 +136,21 @@ Files: `R/ancientPerson`, `R/attestation`, `R/attestation{Role,Occupation,Social
 
   — verify: archive + keyword in psql
 - [x] 5.2 Date row: year begin/end, era, date uncertain. — verify: year_end in psql
-- [ ] 5.3 Places: textLocation sub-table (location autocomplete; Written/Found/Uncertain). — verify: `is_written=true` row
+- [x] 5.3 Places: textLocation sub-table (location autocomplete; Written/Found/Uncertain). — verify: `is_written=true` row
 - [x] 5.4 Content:
   - text (read-only by default, with a warning that offsets depend on it), apparatus, summary, content
   - translation as a one-row sub-form
   - lemmas and scrubbed text in a collapse
 
   — verify: add a translation; a second one gives a unique-constraint error, not a crash
-- [ ] 5.5 Materiality (collapse), grouped as on QAS:
+- [x] 5.5 Materiality (collapse), grouped as on QAS:
   - production: material, form, writing direction, recto/verso/transversa, kollesis
   - dimensions: width/height + preservation status
   - layout: lines, columns, letters per line, interlinear space, margins, margin filler/writing, drawing
   - preservation state
 
   — verify: `text__material` in psql
-- [ ] 5.6 Images (autocomplete, 61k rows), URLs, social distance sub-tables. — verify: link and unlink an image
+- [x] 5.6 Images (autocomplete, 61k rows), URLs, social distance sub-tables. — verify: link and unlink an image
 - [x] 5.7 Admin collapse: created/modified, textFlags one-row form, comment/note/remark, language counts read-only. — verify: needs_attention in psql
 - [x] 5.8 Text table: EVWRIT ID, TM ID, title, era, years, revision status; search on title and tmId; row click opens the view page; create uses the id hook. — verify: "ZZ test text" gets max+1; delete it
 - [x] 5.9 Move the join resources to Admin · Link tables. — verify: the sidebar Texts group shows only Text + Workbench
@@ -212,12 +214,26 @@ Files: `R/handshiftAnnotation`
   — verify: set the scribe and check psql; another text's attestation is rejected
 - [x] 9.2 Purple margin bar over the hand's line range in the workbench, which opens the edit form. — verify: visual check + the form opens
 
+## Phase 11 — Functional review against the FileMaker forms (user request 2026-11-20)
+Source: Outline "Filemaker info" (EVWRIT › Filemaker migration), 10 screenshots (Texts, Materiality, People, Base annotations, Levels, Text structure, GTSA, Handshift, Locations, Archives). Judged on function, not UX.
+Covered: every DB-backed field on the People/attestation, Levels, GTSA, Handshift, Locations, Archives and Annotation screens has an editable control; Text metadata/date/content/translation/keywords/places/projects/collaborators/revision/created-modified; materiality fields incl. recto/verso/kollesis/margins/lines/letters; image measurements editable on Image.
+Not in the migrated schema (nothing to build): person Arabic name/full name, kinship ("is the aunt of"), location IsLeuven/ShowLocation, archive TM id/type, communicative perspective, rhetorical status, TM metadata block (publ/lang/coll/prov — Trismegistos feed).
+Gaps:
+- [ ] 11.1 **Papyrus view** (explicit requirement): the text's image(s) shown next to the text — Text page Materiality section and the workbench (FileMaker Materiality + Text structure screens), with zoom and thumbnails for several images. Images = `text__image` → `image.filename`; served by media.evwrit.ugent.be/image.php?secret=…&filename=…  → backend proxy route `/api/media/:filename` with the secret from `.env` (`EVWRIT_MEDIA_SECRET`, never committed, never sent to the browser). Needs the secret from the user.
+- [ ] 11.2 Image measurements panel beside the image (height, width, MT/ML/MB/MR, line height, interlinear space from `image`) with "copy to text" (FileMaker "Copy" button) → patches text width/height/margins/interlinear space.
+- [ ] 11.3 People on the Text page: all attestations of all levels (person, role, level) like the FileMaker Persons box; add goes via level.
+- [ ] 11.4 Level summary in the Text page Levels table: text type › subtype, communicative goal, agentive role, production stage per level (FileMaker shows these on the Text screen).
+- [ ] 11.5 External links: Trismegistos (text tm_id, person/location TM ids), papyri.info, public EVWRIT text page — link buttons/chips.
+- [ ] 11.6 Annotation modal context: text title, level type/goal, era, archive (FileMaker Annotations screen right column), read-only.
+- [ ] 11.7 Fix nested sub-resource bug (see Discovered) — needed before 11.3/11.4 add more nesting.
+- [~] Deferred/out of scope (confirm): structure workspace with TM word list + "Create body/Create/Special" and create-from-selection (= 8.4 + deferred create-from-selection); annotation bulk tools (Search & Replace, Delete all found, Count).
+
 ## Phase 10 — Final verification
 - [x] 10.0 Make `pnpm typecheck` work (root tsconfig for Nx sync, rootDir/paths for generated types, CroutonAppConfig title) — verify: exit 0
 - [x] 10.1 validate + typecheck + lint pass
-- [ ] 10.2 Regeneration drill: update `--skip-pull` + `codemod --all` → `git diff --stat` is empty
+- [x] 10.2 Regeneration drill: update `--skip-pull` + `codemod --all` → `git diff --stat` is empty
 - [ ] 10.3 Walkthrough in the research order (metadata/people → levels → materiality → structure → hands → annotations) on a text chosen by SQL, with psql per step; tick Done-means with evidence in the Log
-- [ ] 10.4 Dump-readiness: no hardcoded ids (grep), and the anchor report and id hook make no 17-text assumptions
+- [x] 10.4 Dump-readiness: no hardcoded ids (grep), and the anchor report and id hook make no 17-text assumptions
 - [ ] 10.5 Review delete on core concepts (FK NoAction); propose disable or confirm under Blocked on user
 
 ## Discovered
@@ -225,6 +241,7 @@ Files: `R/handshiftAnnotation`
 - Text has both `revision_status_id` and a `revision_status` string; annotations have only the string.
 - `prisma/default/schema.prisma.bak` exists; keep it.
 - Attestation has `location_type_id`.
+- Polish (not blocking): a freshly created sub-table row shows the plain lookup label ("Oxyrhynchus") until reload, because composite/included labels are added in afterRead/afterFindAll, not on the create response; sub-tables under Text repeat a "Text" column (parent chip) — could be hidden per sub-table.
 - Deferred: create annotation from a selection; "fix anchor" offset rewriting; vocabulary merges.
 
 - Vocab quality (1.5, test DB, pure id+name vocabularies): `annotation_word_class` has a literal "null"; `archive` has "Theophanes" twice. Near-duplicate/typo detection (levenshtein) needs the `fuzzystrmatch` extension = schema change → not done; ask if wanted. Output: `tools/sql/vocab-quality.out.txt`.
@@ -232,11 +249,11 @@ Files: `R/handshiftAnnotation`
 - 8.4 (Structure tab with part boxes per level, like QAS) NOT built: generic/layout structure parts show as gutter bars in the viewer and as cards (part, number, components chips) in the in-context list, each editable. A dedicated box view is a bigger custom component → ask the user whether it is wanted.
 
 ## Blocked on user
+- 10.5 Delete review (2026-11-20, ZZ rows via the app API, all cleaned up): deleting Text / Level / Attestation / Ancient person / Location that still has children → FK NoAction → bare **500 "Internal server error"** (data safe, message useless). Archive has no FK on text.archive_id → delete **succeeds and leaves texts pointing to a missing archive**. Proposal: shared `guardDelete` beforeWrite (op:'delete', ctx.id) generated by the codemod from the Prisma back-relations (+ hand relations text.archive) → 409 "Still used by 3 texts, 1 level". Not applied — approve?
 - (resolved 2026-11-20) Sequence sync approved and run: `db/sql/sync-sequences.sql` (133 sequences; idempotent; re-run after every dump).
 - 0.7 FK constraints, only if the Prisma-only relation fails.
 
 ## Unconfirmed
-- 5.3 / 5.5 / 5.6 (add a place / material / image on the Text page): the sub-tables render and their sub-routes answer 200 (/api/text/60/textLocation|textMaterial|textImage), and the identical sub-table create/delete flow is verified for keywords (0.6), regions (2.1), occupations (4.3), flags (5.7); not clicked individually.
 - sidebar collapse, `parent`, layout component props, modal from a custom component, computed lookup labels, filtered autocomplete, hook order vs validation, annotated-text selection events. These are resolved by 0.2 and 0.8–0.10.
 
 ## Log
@@ -309,3 +326,7 @@ Files: `R/handshiftAnnotation`
 - 10.0 `pnpm typecheck` exit 0: `nx.json` turns off the `@nx/js/typescript` inferred typecheck and the `@nx/js:typescript-sync` generator (needed a root tsconfig); backend has an explicit `typecheck` target `tsc -p tsconfig.typecheck.json` (rootDir `../..` so `generated/` types are inside; specs excluded); `title` dropped from the CroutonApiModule options (comes from crouton.json). Frontend has no typecheck (no vue-tsc installed) — out of scope unless asked.
 - 10.1 `pnpm lint` 0 errors / 0 warnings (control-char regex → split/join, no non-null assertions, no unused destructuring), `pnpm typecheck` 0, `crouton validate` 0 issues, anchor spec 11/11.
 - User decisions 2026-11-20: 8.4 Structure tab deferred (gutter bars + cards suffice); related concepts open view modals (no RelatedLinks component) — accepted outcome for that Done-means line.
+- 5.3/5.5/5.6 clicked on text 60 (BrowserOS): Places → Add → location autocomplete "Oxyrh" → Oxyrhynchus + Written → Save → psql `text__location` (32, Oxyrhynchus, t,f,f), table shows ✓ under Written → deleted via trash+Ok → 4 rows. Materiality (lists) → Material Ostracon → psql row 18 → deleted → 1. Images & links → image autocomplete over 61,478 rows, "48845467" → 48845467_IPAP.jpeg in 0.6 s → psql (34, image 1) → unlinked → only 27594. Social distance Informal → psql row 12 → deleted → 1.
+- 10.2 drill: `crouton update resources --skip-pull --yes` → nothing to write; `codemod --all` → 0 changes; git diff empty.
+- 10.4 no hardcoded ids/titles in code (grep; only comments mention test titles); anchor report/next-id have no 17-text assumptions (anchor-export dumps all texts as one JSON — fine for the full corpus, but large). `tools/smoke.sh [base]`: 197 resources, 0 failures, 6.7 s.
+- 10.3 walkthrough (text 4769, in progress): metadata edit year_begin -250→-251→-250 via autosave after the blank-strings fix; found nested sub-resource bug (Discovered).
