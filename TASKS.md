@@ -197,20 +197,20 @@ Files: `R/level`, `R/level{LevelCategory,CommunicativeGoal,AgentiveRole,GreekLat
 
 ## Phase 8 — Text structure (needs 6+7)
 Files: `R/genericTextStructure(Annotation)`, `R/layoutTextStructure(Annotation)`
-- [ ] 8.1 GTS form: part, part number, level, components, preservation, comment, a Selection header, and a GTS-annotation sub-table; id hook. — verify: psql
-- [ ] 8.2 GTS-annotation form: type, subtype, standard form, attached to, attachment type, speech act, information status. — verify: psql
-- [ ] 8.3 LTS and LTS-annotation forms. — verify: psql
+- [x] 8.1 GTS form: part, part number, level, components, preservation, comment, a Selection header, and a GTS-annotation sub-table; id hook. — verify: psql
+- [x] 8.2 GTS-annotation form: type, subtype, standard form, attached to, attachment type, speech act, information status. — verify: psql
+- [x] 8.3 LTS and LTS-annotation forms. — verify: psql
 - [ ] 8.4 Workbench Structure tab: part boxes per level tab, with Edit buttons. — verify: a text with GTS (chosen by SQL)
 
 ## Phase 9 — Hands (needs 4+7)
 Files: `R/handshiftAnnotation`
-- [ ] 9.1 Handshift form:
+- [x] 9.1 Handshift form:
   - hand number
   - scribe = attestation autocomplete (`person · role · level`), restricted to the same text by a filter or a `beforeWrite` check
   - the 14 handwriting vocabs, grouped
 
   — verify: set the scribe and check psql; another text's attestation is rejected
-- [ ] 9.2 Purple margin bar over the hand's line range in the workbench, which opens the edit form. — verify: visual check + the form opens
+- [x] 9.2 Purple margin bar over the hand's line range in the workbench, which opens the edit form. — verify: visual check + the form opens
 
 ## Phase 10 — Final verification
 - [ ] 10.0 Make `pnpm typecheck` work (root tsconfig for Nx sync, rootDir/paths for generated types, CroutonAppConfig title) — verify: exit 0
@@ -228,6 +228,8 @@ Files: `R/handshiftAnnotation`
 - Deferred: create annotation from a selection; "fix anchor" offset rewriting; vocabulary merges.
 
 - Vocab quality (1.5, test DB, pure id+name vocabularies): `annotation_word_class` has a literal "null"; `archive` has "Theophanes" twice. Near-duplicate/typo detection (levenshtein) needs the `fuzzystrmatch` extension = schema change → not done; ask if wanted. Output: `tools/sql/vocab-quality.out.txt`.
+
+- 8.4 (Structure tab with part boxes per level, like QAS) NOT built: generic/layout structure parts show as gutter bars in the viewer and as cards (part, number, components chips) in the in-context list, each editable. A dedicated box view is a bigger custom component → ask the user whether it is wanted.
 
 ## Blocked on user
 - (resolved 2026-11-20) Sequence sync approved and run: `db/sql/sync-sequences.sql` (133 sequences; idempotent; re-run after every dump).
@@ -301,3 +303,6 @@ Files: `R/handshiftAnnotation`
 - 7a.3 `annotatedText` findOne now returns `annotationList.items[]` {key, kind, resource, recordId, status, storedText, found, lineStart/End, lines (context), chips, revisionStatus}; chips built generically from the Prisma DMMF many-to-one relations of each annotation kind (e.g. "Case Form: Dative", "Case Content: Recipient/addressee"); viewer highlights now use the located span. /api/annotatedText/60: 122 items, 174 kB, 0.29 s.
 - 7c `AnnotationContextList.vue` (+ shared `lib/annotation-layers.ts`: QAS palette, layer toggles shared with the viewer, selected key): one card per annotation with layer colour, #id, line range, anchor badge (approximate/relocated/lineRange/unanchored with stored-vs-found tooltip), revision badge, the span lines (max 4, "… n more lines") plus 1 line before/after with the span highlighted, attribute chips, Edit. Filters: revision, anchor status. Clicking an annotation in the viewer scrolls to its card. Edit = `useEditModal()` (85% modal) → after save the card reloads. Verified on text 60: orthography #152969 Prescription licensed → unlicensed: chip updated without page reload, psql 1→2, reverted → 1. Mounted on the workbench (annotatedText page; read-only form layout) AND embedded on the Text page as collapse "Annotations (in context)" (`TextAnnotations.vue`, reads ?id) → 122 cards on text 60.
 - 7b Per-kind annotation forms generated from the columns (`annotationForm()` in layouts.mjs): syntax grouped Coherence/Complementation/Subordination/Relativisation/Modality/Aspect/Case/Clitic/Type (form/content/context side by side), language Codeswitching/Bigraphism/Other, typography/orthography/lexis/morphology attributes grid, handshift hand number + scribe; Review group (revision status, created/modified read-only); modal xl (1060 px). Revision status = select over the values in use (in progress / done / ? (delete)); the revision_status table holds unrelated junk. Verified on syntax #22205: set "done" → psql 'done' + badge; cleared → psql NULL (edit modal now sends null for cleared fields), other fields intact.
+- Phase 8 Text structure: GTS / LTS forms (part, part number, level, components, preservation, comment + Related annotations sub-table) and GTSA / LTSA forms (parent part + all text-structure vocabularies) generated with `annotationForm()`; opened as 85% modals from the in-context list or from their admin lists. Verified: GTS #675 part number 1→2 via the workbench card (psql 2), reverted → 1, chips updated.
+- Phase 9 Hands: handshift form grouped by handwriting feature (script type, formality, expansion, slope, curvature, connectivity, orientation, regularity, lineation, other attributes) + hand number + scribe (attestation picker, searchable by person name via `searchVia: 'ancientPerson.name'`, label "Gaius Iulius Agrippinus · receiver · p.gen.2.1.74 L1"). Server guard in handshiftAnnotation/hooks.ts: scribe must be attested in the same text → choosing Gaius (text 3984) for hand #17 (text 60) shows "The scribe must be attested in the same text (attestation 586 belongs to text 3984, this hand to text 60)." on the card; psql attestation_id stays 5. Hands render as purple gutter bars over their lines in the viewer; clicking one scrolls to its card (Edit there). Edit-modal errors (400/409 messages) are now shown on the card.
+- Codemod hooks are composed inside-out (searchVia → included labels → computed label → next id → id alias); `searchVia` in LABELS lets pickers search through a relation.

@@ -123,7 +123,7 @@ const lookups = (models, byModel) => {
       const search = L.search.filter((s) => cols[s] || m.fields[s]);
       j.operations ??= {};
       j.operations.findAll = { ...opObj(j.operations.findAll), search };
-      const filter = uniq([...(opObj(j.operations.findAll).filter ?? []), ...search]);
+      const filter = uniq([...(opObj(j.operations.findAll).filter ?? []), ...search, ...(L.searchVia ? [L.searchVia] : [])]);
       j.operations.findAll.filter = filter;
       j.lookup = { labels: [L.expr ? (L.search[0] ?? L.labelKey) : L.display] };
     }
@@ -204,14 +204,19 @@ const hooks = (models, byModel, sidebarMap) => {
     }
     const L = LABELS[m.name];
     const imports = ["import { withIdAlias } from '../../shared/id-alias';"];
+    // compose inside-out: search-via → included labels → computed label → next id → id alias
     let inner = '';
+    if (L?.searchVia) {
+      imports.push("import { qAsFilter } from '../../shared/lookup-hooks';");
+      inner = `{ beforeFindAll: async (params) => qAsFilter(${JSON.stringify(L.searchVia)}, params) }`;
+    }
     const inc = Object.values(m.fields).filter((f) => f.kind === 'manyToOne' && LABELS[f.type]?.expr).map((f) => {
       const T = models[f.type]; const TL = LABELS[f.type];
       return { rel: f.name, table: T.table, pkColumn: T.pkColumn, pkField: T.pk, expr: TL.expr };
     });
     if (inc.length) {
       imports.push("import { withIncludedLabels } from '../../shared/included-labels';");
-      inner = `withIncludedLabels(${JSON.stringify(inc)})`;
+      inner = `withIncludedLabels(${JSON.stringify(inc)}${inner ? `, ${inner}` : ''})`;
     }
     if (L?.expr) {
       imports.push("import { withComputedLabel } from '../../shared/computed-label';");

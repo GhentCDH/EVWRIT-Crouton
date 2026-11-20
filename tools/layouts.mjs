@@ -37,14 +37,16 @@ export const COLUMN_PROPS = {
 };
 
 // ---- annotation forms, generated from the resource's own columns ----
-const fkCols = (j) => Object.keys(j.columns ?? {}).filter((k) => /^annotation[A-Z].*Id$/.test(k));
-const human = (k) => k.replace(/^annotation/, '').replace(/Id$/, '');
+const fkCols = (j) => Object.keys(j.columns ?? {}).filter((k) => /^(annotation|textStructure)[A-Z].*Id$/.test(k));
+const human = (k) => k.replace(/^annotation/, '').replace(/^textStructure/, '').replace(/Id$/, '');
 const catOf = (k, cats) => cats.find((c) => human(k).startsWith(c));
-const review = (j) => group('Review', grid(...['revisionStatus', 'created', 'createdBy', 'modified', 'modifiedBy'].filter((c) => j.columns?.[c])
-  .map((col) => (col === 'revisionStatus' ? c(col, 4) : ro(col, 2)))));
+const review = (j) => {
+  const cols = ['revisionStatus', 'created', 'createdBy', 'modified', 'modifiedBy'].filter((col) => j.columns?.[col]);
+  return cols.length ? [group('Review', grid(...cols.map((col) => (col === 'revisionStatus' ? c(col, 4) : ro(col, 2)))))] : [];
+};
 const selectionHeader = (j) => grid({ id: 'textSelection', colspan: 12, label: 'Selected text' });
 /** categories → one group per category with its form/content/context (or other) fields in a row */
-const annotationForm = (cats, extraTop = []) => (j) => {
+const annotationForm = (cats, extraTop = [], rel = []) => (j) => {
   const fks = fkCols(j);
   const groups = cats.map((cat) => ({ cat, items: fks.filter((k) => catOf(k, cats) === cat) })).filter((g) => g.items.length);
   const rest = fks.filter((k) => !catOf(k, cats));
@@ -53,8 +55,9 @@ const annotationForm = (cats, extraTop = []) => (j) => {
     ...(extraTop.length ? [grid(...extraTop.filter((x) => j.columns?.[x.id ?? x]))] : []),
     ...groups.map((g) => group(g.cat.replace(/([A-Z])/g, ' $1').trim(), grid(...g.items.map((k) => c(k, span(g.items.length)))))),
     ...(rest.length ? [group('Attributes', grid(...rest.map((k) => c(k, 4))))] : []),
-    ...(j.columns?.comment ? [grid(c('comment', 12))] : []),
-    review(j),
+    ...(j.columns?.comment && !extraTop.some((x) => (x.id ?? x) === 'comment') ? [grid(c('comment', 12))] : []),
+    ...(rel.length ? [related(...rel)] : []),
+    ...review(j),
   ];
   // relation columns don't render in forms (crouton drops them from the form data schema), so the
   // "Selected text" header is view-only; the in-context list shows the text around it anyway
@@ -184,7 +187,12 @@ export const LAYOUTS = {
   morphologyAnnotation: annotationForm([]),
   morphoSyntacticalAnnotation: annotationForm(SYNTAX_CATS),
   languageAnnotation: annotationForm(LANG_CATS),
-  handshiftAnnotation: annotationForm([], [c('internalHandNum', 2), c('attestationId', 10)]),
+  handshiftAnnotation: annotationForm(HAND_CATS, [c('internalHandNum', 2), c('attestationId', 10)]),
+  genericTextStructure: annotationForm([], [c('genericTextStructurePartId', 4), c('genericTextStructurePartNumber', 2), c('levelId', 6),
+    c('components', 12), c('preservationStatus', 6), c('comment', 6)], ['genericTextStructureAnnotation']),
+  genericTextStructureAnnotation: annotationForm([], [c('genericTextStructureId', 12)]),
+  layoutTextStructure: annotationForm([], [c('layoutTextStructurePartId', 4), c('layoutTextStructurePartNumber', 2), c('preservationStatus', 6), c('comment', 12)], ['layoutTextStructureAnnotation']),
+  layoutTextStructureAnnotation: annotationForm([], [c('layoutTextStructureId', 12)]),
   annotatedText: {
     form: { container: page, items: [grid(ro('title', 8), ro('tmId', 2), ro('annotationCount', 2), { id: 'annotatedText', colspan: 12, hideLabel: true }, { id: 'annotationList', colspan: 12, hideLabel: true })] },
   },

@@ -1,7 +1,8 @@
 // Per-target label/search rules for the EVWRIT codemod. Keys are Prisma model names.
 // labelKey: field the autocomplete shows (may be the computed "label");
 // display: field shown for the relation in tables/views; 'label' = computed onto included rows by shared/included-labels.ts;
-// search: real columns for ?q=; expr: SQL for the computed label (alias `main`).
+// search: real columns for ?q=; searchVia: relation path searched instead (hook turns ?q= into a filter);
+// expr: SQL for the computed label (alias `main`).
 export const LABELS = {
   Text: { labelKey: 'title', display: 'title', search: ['title'] },
   Url: { labelKey: 'title', display: 'title', search: ['title', 'url'] },
@@ -23,7 +24,7 @@ export const LABELS = {
     expr: "main.name || coalesce(' (TM ' || main.tm_id || ')', '')" },
   AncientPerson: { labelKey: 'label', display: 'label', search: ['name', 'alias'],
     expr: "coalesce(main.name, '?') || coalesce(' (TM ' || main.tm_id || ')', '')" },
-  Attestation: { labelKey: 'label', display: 'label', search: ['comment'],
+  Attestation: { labelKey: 'label', display: 'label', search: ['comment'], searchVia: 'ancientPerson.name',
     expr: "coalesce((SELECT p.name FROM ancient_person p WHERE p.ancient_person_id = main.ancient_person_id), '?')"
       + " || coalesce(' · ' || (SELECT string_agg(r.name, ', ') FROM attestation__role ar JOIN role r ON r.role_id = ar.role_id WHERE ar.attestation_id = main.attestation_id), '')"
       + " || coalesce(' · ' || (SELECT t.title || ' L' || l.number FROM level l JOIN text t ON t.text_id = l.text_id WHERE l.level_id = main.level_id), '')" },
@@ -54,6 +55,8 @@ export const SUBTABLES = {
     levelGreekLatin: 'Ancient label', levelProductionStage: 'Production stage', levelObject: 'Objects',
     attestation: 'People (attestations)', genericTextStructure: 'Generic structure',
   },
+  genericTextStructure: { genericTextStructureAnnotation: 'Annotations' },
+  layoutTextStructure: { layoutTextStructureAnnotation: 'Annotations' },
   location: { locationRegion: 'Regions', textLocation: 'Texts (written / found here)' },
   region: { locationRegion: 'Locations' },
   archive: { text: 'Texts' },

@@ -47,6 +47,7 @@
         <button type="button" class="btn btn-xs btn-primary" @click="edit(item)">Edit</button>
       </header>
 
+      <div v-if="errors[item.key]" class="alert alert-error mb-2 py-1 text-sm">{{ errors[item.key] }}</div>
       <div class="font-serif text-base leading-relaxed">
         <div
           v-for="line in visibleLines(item)"
@@ -143,8 +144,11 @@ const reload = async () => {
   items.value = res.data?.annotationList?.items ?? items.value;
 };
 
+const errors = ref<Record<string, string>>({});
 const edit = async (item: Item) => {
-  const saved = await openEditModal(item.resource, item.recordId);
+  const saved = await openEditModal(item.resource, item.recordId) as { error?: string } | null;
+  if (saved?.error) { errors.value = { ...errors.value, [item.key]: saved.error }; return; }
+  delete errors.value[item.key];
   if (saved) await reload();
 };
 

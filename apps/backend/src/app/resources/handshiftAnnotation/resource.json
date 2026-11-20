@@ -565,6 +565,141 @@
         },
         {
           "type": "group",
+          "title": "Script Type",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationScriptTypeId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Degree Of Formality",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationDegreeOfFormalityId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Expansion",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationExpansionId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Slope",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationSlopeId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Curvature",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationCurvatureId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Connectivity",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationConnectivityId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Orientation",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationOrientationId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Regularity",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationRegularityId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Lineation",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationLineationId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
           "title": "Attributes",
           "items": [
             {
@@ -579,47 +714,11 @@
                   "colspan": 4
                 },
                 {
-                  "id": "annotationConnectivityId",
-                  "colspan": 4
-                },
-                {
                   "id": "annotationCorrectionId",
                   "colspan": 4
                 },
                 {
-                  "id": "annotationCurvatureId",
-                  "colspan": 4
-                },
-                {
-                  "id": "annotationDegreeOfFormalityId",
-                  "colspan": 4
-                },
-                {
-                  "id": "annotationExpansionId",
-                  "colspan": 4
-                },
-                {
-                  "id": "annotationLineationId",
-                  "colspan": 4
-                },
-                {
-                  "id": "annotationOrientationId",
-                  "colspan": 4
-                },
-                {
                   "id": "annotationPunctuationId",
-                  "colspan": 4
-                },
-                {
-                  "id": "annotationRegularityId",
-                  "colspan": 4
-                },
-                {
-                  "id": "annotationScriptTypeId",
-                  "colspan": 4
-                },
-                {
-                  "id": "annotationSlopeId",
                   "colspan": 4
                 },
                 {
@@ -707,6 +806,141 @@
         },
         {
           "type": "group",
+          "title": "Script Type",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationScriptTypeId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Degree Of Formality",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationDegreeOfFormalityId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Expansion",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationExpansionId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Slope",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationSlopeId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Curvature",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationCurvatureId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Connectivity",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationConnectivityId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Orientation",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationOrientationId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Regularity",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationRegularityId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Lineation",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationLineationId",
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
           "title": "Attributes",
           "items": [
             {
@@ -721,47 +955,11 @@
                   "colspan": 4
                 },
                 {
-                  "id": "annotationConnectivityId",
-                  "colspan": 4
-                },
-                {
                   "id": "annotationCorrectionId",
                   "colspan": 4
                 },
                 {
-                  "id": "annotationCurvatureId",
-                  "colspan": 4
-                },
-                {
-                  "id": "annotationDegreeOfFormalityId",
-                  "colspan": 4
-                },
-                {
-                  "id": "annotationExpansionId",
-                  "colspan": 4
-                },
-                {
-                  "id": "annotationLineationId",
-                  "colspan": 4
-                },
-                {
-                  "id": "annotationOrientationId",
-                  "colspan": 4
-                },
-                {
                   "id": "annotationPunctuationId",
-                  "colspan": 4
-                },
-                {
-                  "id": "annotationRegularityId",
-                  "colspan": 4
-                },
-                {
-                  "id": "annotationScriptTypeId",
-                  "colspan": 4
-                },
-                {
-                  "id": "annotationSlopeId",
                   "colspan": 4
                 },
                 {

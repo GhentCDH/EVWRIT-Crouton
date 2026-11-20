@@ -42,6 +42,7 @@
     },
     "findOne": {
       "include": [
+        "layoutTextStructureAnnotation",
         "layoutTextStructurePart",
         "textSelection",
         "textStructureAlignment",
@@ -334,14 +335,18 @@
       }
     },
     "layoutTextStructureAnnotation": {
+      "label": "Annotations",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../layoutTextStructureAnnotation/resource.json",
         "type": "oneToMany",
-        "foreignKey": "layoutTextStructureId",
-        "embed": false
+        "foreignKey": "layoutTextStructureId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     }
   },
@@ -349,5 +354,175 @@
     "labels": [
       "comment"
     ]
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "layoutTextStructurePartId",
+              "colspan": 4
+            },
+            {
+              "id": "layoutTextStructurePartNumber",
+              "colspan": 2
+            },
+            {
+              "id": "preservationStatus",
+              "colspan": 6
+            },
+            {
+              "id": "comment",
+              "colspan": 12
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Attributes",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "textStructureSpacingId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureSeparationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureOrientationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureAlignmentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureIndentationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureLectionalSignsId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureLineationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructurePaginationId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Related",
+          "items": [
+            "layoutTextStructureAnnotation"
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "textSelection",
+              "colspan": 12,
+              "label": "Selected text"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "layoutTextStructurePartId",
+              "colspan": 4
+            },
+            {
+              "id": "layoutTextStructurePartNumber",
+              "colspan": 2
+            },
+            {
+              "id": "preservationStatus",
+              "colspan": 6
+            },
+            {
+              "id": "comment",
+              "colspan": 12
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Attributes",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "textStructureSpacingId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureSeparationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureOrientationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureAlignmentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureIndentationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureLectionalSignsId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureLineationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructurePaginationId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Related",
+          "items": [
+            "layoutTextStructureAnnotation"
+          ]
+        }
+      ]
+    }
   }
 }

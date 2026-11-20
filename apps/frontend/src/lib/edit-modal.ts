@@ -39,7 +39,9 @@ export const useEditModal = () => {
             resolve((await api.patch(`${route}/${id}`, body)).data);
           } catch (e) {
             console.error('[openEditModal] save failed', e);
-            resolve({ error: String(e) });
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const msg = (e as any)?.response?.data?.message;
+            resolve({ error: Array.isArray(msg) ? msg.map((m) => m.message ?? m).join('; ') : msg ?? String(e) });
           }
         } else resolve(null);
       },

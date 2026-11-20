@@ -368,5 +368,153 @@
         "displayKey": "name"
       }
     }
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "layoutTextStructureId",
+              "colspan": 12
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Attributes",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "textStructureAnnotationTypeId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureAnnotationSubtypeId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureSpacingId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureSeparationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureOrientationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureAlignmentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureIndentationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureLectionalSignsId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureLineationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructurePaginationId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "textSelection",
+              "colspan": 12,
+              "label": "Selected text"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "layoutTextStructureId",
+              "colspan": 12
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Attributes",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "textStructureAnnotationTypeId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureAnnotationSubtypeId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureSpacingId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureSeparationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureOrientationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureAlignmentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureIndentationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureLectionalSignsId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureLineationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructurePaginationId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }

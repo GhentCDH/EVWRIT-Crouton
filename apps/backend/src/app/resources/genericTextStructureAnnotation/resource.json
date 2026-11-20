@@ -284,5 +284,129 @@
         "displayKey": "name"
       }
     }
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "genericTextStructureId",
+              "colspan": 12
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Attributes",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "textStructureAnnotationTypeId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureAnnotationSubtypeId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureStandardFormId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureAttachedToId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureAttachmentTypeId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureSpeechActId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureInformationStatusId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "textSelection",
+              "colspan": 12,
+              "label": "Selected text"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "genericTextStructureId",
+              "colspan": 12
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Attributes",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "textStructureAnnotationTypeId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureAnnotationSubtypeId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureStandardFormId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureAttachedToId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureAttachmentTypeId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureSpeechActId",
+                  "colspan": 4
+                },
+                {
+                  "id": "textStructureInformationStatusId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }

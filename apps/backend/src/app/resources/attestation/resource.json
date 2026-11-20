@@ -25,7 +25,8 @@
         "comment"
       ],
       "filter": [
-        "comment"
+        "comment",
+        "ancientPerson.name"
       ],
       "include": [
         "age",
