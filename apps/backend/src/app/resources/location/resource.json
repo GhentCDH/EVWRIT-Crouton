@@ -19,7 +19,15 @@
     "position": 1
   },
   "operations": {
-    "findAll": true,
+    "findAll": {
+      "search": [
+        "name"
+      ],
+      "filter": [
+        "name",
+        "tmId"
+      ]
+    },
     "findOne": true,
     "create": true,
     "update": true,
@@ -64,5 +72,10 @@
       "hiddenInForm": true,
       "hiddenInView": true
     }
+  },
+  "lookup": {
+    "labels": [
+      "name"
+    ]
   }
 }
