@@ -21,7 +21,6 @@ import AnnotationContextList from './AnnotationContextList.vue';
 
 const route = useRoute();
 const api = useApi();
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const data = ref<any>(null);
 const loading = ref(false);
 const error = ref<string | null>(null);

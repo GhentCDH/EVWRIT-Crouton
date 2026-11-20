@@ -37,6 +37,7 @@ export const qAsFilter = <T>(path: string, params: T): T => {
   if (!p?.q) return params;
   const extra = `${path}:${p.q}:contains`;
   const filter = p.filter == null ? [extra] : Array.isArray(p.filter) ? [...p.filter, extra] : [p.filter, extra];
-  const { q: _q, ...rest } = p;
+  const rest: Record<string, unknown> = { ...p };
+  delete rest.q;
   return { ...(rest as object), filter } as T;
 };

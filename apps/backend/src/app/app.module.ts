@@ -9,11 +9,8 @@ import { resolve } from 'node:path';
     CroutonApiModule.forResourceDir(
       resolve(__dirname, 'resources'),
       resolve(__dirname, 'data-sources'),
-      {
-        baseUrl: '',
-        title: 'EVWRIT',
-        enumsFile: resolve(__dirname, '..', '..', '..', '..', 'crouton.enums.json'),
-      },
+      // title comes from crouton.json; crouton.enums.json is found by walking up from the resources dir
+      { baseUrl: '' },
     ),
   ],
 })

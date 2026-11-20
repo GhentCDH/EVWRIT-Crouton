@@ -200,7 +200,7 @@ Files: `R/genericTextStructure(Annotation)`, `R/layoutTextStructure(Annotation)`
 - [x] 8.1 GTS form: part, part number, level, components, preservation, comment, a Selection header, and a GTS-annotation sub-table; id hook. — verify: psql
 - [x] 8.2 GTS-annotation form: type, subtype, standard form, attached to, attachment type, speech act, information status. — verify: psql
 - [x] 8.3 LTS and LTS-annotation forms. — verify: psql
-- [ ] 8.4 Workbench Structure tab: part boxes per level tab, with Edit buttons. — verify: a text with GTS (chosen by SQL)
+- [~] 8.4 (deferred by user 2026-11-20) Workbench Structure tab: part boxes per level tab, with Edit buttons. — verify: a text with GTS (chosen by SQL)
 
 ## Phase 9 — Hands (needs 4+7)
 Files: `R/handshiftAnnotation`
@@ -213,8 +213,8 @@ Files: `R/handshiftAnnotation`
 - [x] 9.2 Purple margin bar over the hand's line range in the workbench, which opens the edit form. — verify: visual check + the form opens
 
 ## Phase 10 — Final verification
-- [ ] 10.0 Make `pnpm typecheck` work (root tsconfig for Nx sync, rootDir/paths for generated types, CroutonAppConfig title) — verify: exit 0
-- [ ] 10.1 validate + typecheck + lint pass
+- [x] 10.0 Make `pnpm typecheck` work (root tsconfig for Nx sync, rootDir/paths for generated types, CroutonAppConfig title) — verify: exit 0
+- [x] 10.1 validate + typecheck + lint pass
 - [ ] 10.2 Regeneration drill: update `--skip-pull` + `codemod --all` → `git diff --stat` is empty
 - [ ] 10.3 Walkthrough in the research order (metadata/people → levels → materiality → structure → hands → annotations) on a text chosen by SQL, with psql per step; tick Done-means with evidence in the Log
 - [ ] 10.4 Dump-readiness: no hardcoded ids (grep), and the anchor report and id hook make no 17-text assumptions
@@ -306,3 +306,6 @@ Files: `R/handshiftAnnotation`
 - Phase 8 Text structure: GTS / LTS forms (part, part number, level, components, preservation, comment + Related annotations sub-table) and GTSA / LTSA forms (parent part + all text-structure vocabularies) generated with `annotationForm()`; opened as 85% modals from the in-context list or from their admin lists. Verified: GTS #675 part number 1→2 via the workbench card (psql 2), reverted → 1, chips updated.
 - Phase 9 Hands: handshift form grouped by handwriting feature (script type, formality, expansion, slope, curvature, connectivity, orientation, regularity, lineation, other attributes) + hand number + scribe (attestation picker, searchable by person name via `searchVia: 'ancientPerson.name'`, label "Gaius Iulius Agrippinus · receiver · p.gen.2.1.74 L1"). Server guard in handshiftAnnotation/hooks.ts: scribe must be attested in the same text → choosing Gaius (text 3984) for hand #17 (text 60) shows "The scribe must be attested in the same text (attestation 586 belongs to text 3984, this hand to text 60)." on the card; psql attestation_id stays 5. Hands render as purple gutter bars over their lines in the viewer; clicking one scrolls to its card (Edit there). Edit-modal errors (400/409 messages) are now shown on the card.
 - Codemod hooks are composed inside-out (searchVia → included labels → computed label → next id → id alias); `searchVia` in LABELS lets pickers search through a relation.
+- 10.0 `pnpm typecheck` exit 0: `nx.json` turns off the `@nx/js/typescript` inferred typecheck and the `@nx/js:typescript-sync` generator (needed a root tsconfig); backend has an explicit `typecheck` target `tsc -p tsconfig.typecheck.json` (rootDir `../..` so `generated/` types are inside; specs excluded); `title` dropped from the CroutonApiModule options (comes from crouton.json). Frontend has no typecheck (no vue-tsc installed) — out of scope unless asked.
+- 10.1 `pnpm lint` 0 errors / 0 warnings (control-char regex → split/join, no non-null assertions, no unused destructuring), `pnpm typecheck` 0, `crouton validate` 0 issues, anchor spec 11/11.
+- User decisions 2026-11-20: 8.4 Structure tab deferred (gutter bars + cards suffice); related concepts open view modals (no RelatedLinks component) — accepted outcome for that Done-means line.

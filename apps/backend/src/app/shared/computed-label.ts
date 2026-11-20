@@ -24,8 +24,9 @@ export const withComputedLabel = (
     afterFindAll: async (rows, ctx) => {
       const r = extra.afterFindAll ? await extra.afterFindAll(rows, ctx) : rows;
       if (!Array.isArray(r)) return r;
-      const labels = await fetchLabels(ctx.prisma, r.map((x: Record<string, unknown>) => Number(x[opts.pkField])));
-      return r.map((x: Record<string, unknown>) => ({ ...x, [field]: labels.get(Number(x[opts.pkField])) ?? null }));
+      const rs = r as Record<string, unknown>[];
+      const labels = await fetchLabels(ctx.prisma, rs.map((x) => Number(x[opts.pkField])));
+      return rs.map((x) => ({ ...x, [field]: labels.get(Number(x[opts.pkField])) ?? null }));
     },
     afterRead: async (row, ctx) => {
       const r = extra.afterRead ? await extra.afterRead(row, ctx) : row;

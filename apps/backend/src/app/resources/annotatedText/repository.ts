@@ -167,7 +167,9 @@ const repository: CustomRepository<AnnotatedTextRow, PrismaClient> = {
     const idsByRelation = new Map<string, number[]>();
     for (const sel of selections as unknown as Array<Record<string, unknown>>) {
       for (const src of SOURCES) for (const row of (sel[src.relation] as Array<Record<string, number>>) ?? []) {
-        (idsByRelation.get(src.relation) ?? idsByRelation.set(src.relation, []).get(src.relation)!).push(row[src.idField]);
+        const ids = idsByRelation.get(src.relation) ?? [];
+        ids.push(row[src.idField]);
+        idsByRelation.set(src.relation, ids);
       }
     }
     const rowsByKey = new Map<string, Record<string, unknown>>();
@@ -223,7 +225,7 @@ const repository: CustomRepository<AnnotatedTextRow, PrismaClient> = {
       tmId: text.tmId,
       annotationCount: annotations.length,
       // Lines are separated by vertical tabs in the DB; "\n" keeps every offset intact.
-      annotatedText: { text: text.text.replace(/\u000b/g, '\n'), annotations },
+      annotatedText: { text: text.text.split('\u000b').join('\n'), annotations },
       annotationList: { items },
     };
   },

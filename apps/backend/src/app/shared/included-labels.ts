@@ -35,7 +35,7 @@ export const withIncludedLabels = (specs: IncludedLabelSpec[], extra: ResourceHo
     ...extra,
     afterFindAll: async (rows, ctx) => {
       const r = extra.afterFindAll ? await extra.afterFindAll(rows, ctx) : rows;
-      return Array.isArray(r) ? enrich(ctx.prisma, r) : r;
+      return Array.isArray(r) ? enrich(ctx.prisma, r as Record<string, any>[]) : r; // eslint-disable-line @typescript-eslint/no-explicit-any
     },
     afterRead: async (row, ctx) => {
       const r = extra.afterRead ? await extra.afterRead(row, ctx) : row;

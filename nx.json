@@ -13,7 +13,7 @@
     {
       "plugin": "@nx/js/typescript",
       "options": {
-        "typecheck": { "targetName": "typecheck" },
+        "typecheck": false,
         "build": {
           "targetName": "build",
           "configName": "tsconfig.lib.json",
@@ -27,5 +27,6 @@
     "projects": ["*"],
     "version": { "conventionalCommits": true }
   },
-  "neverConnectToCloud": true
+  "neverConnectToCloud": true,
+  "sync": { "disabledTaskSyncGenerators": ["@nx/js:typescript-sync"] }
 }

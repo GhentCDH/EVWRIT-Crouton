@@ -20,6 +20,13 @@
         "cwd": "apps/backend",
         "envFile": ".env"
       }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p tsconfig.typecheck.json",
+        "cwd": "apps/backend"
+      }
     }
   }
 }
