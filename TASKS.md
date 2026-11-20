@@ -35,6 +35,8 @@
 - Full width tables/pages, ~85% modals (0.13).
 - A "Related" section under both the view and the edit layout of each concept, every related item linking to its concept (0.14). Each phase's verify step includes clicking through one related link.
 
+**Side task (ongoing):** keep `CROUTON-ISSUES.md` up to date: only clear bugs / clearly missing functionality or APIs in crouton core, each with evidence and the local workaround (user request 2026-11-20).
+
 **Conventions:**
 - `X` = `docker compose -f compose.dev.yml run --rm node`.
 - `R/` = `apps/backend/src/app/resources/`.
