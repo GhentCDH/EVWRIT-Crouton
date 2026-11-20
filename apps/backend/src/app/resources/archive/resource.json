@@ -96,7 +96,9 @@
           "type": "group",
           "title": "Related",
           "items": [
-            "text"
+            {
+              "component": "ArchiveTexts"
+            }
           ]
         }
       ]
@@ -123,7 +125,9 @@
           "type": "group",
           "title": "Related",
           "items": [
-            "text"
+            {
+              "component": "ArchiveTexts"
+            }
           ]
         }
       ]

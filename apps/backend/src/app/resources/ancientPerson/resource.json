@@ -166,7 +166,9 @@
           "type": "group",
           "title": "Related",
           "items": [
-            "attestation"
+            {
+              "component": "PersonAttestations"
+            }
           ]
         }
       ]
@@ -209,7 +211,9 @@
           "type": "group",
           "title": "Related",
           "items": [
-            "attestation"
+            {
+              "component": "PersonAttestations"
+            }
           ]
         }
       ]

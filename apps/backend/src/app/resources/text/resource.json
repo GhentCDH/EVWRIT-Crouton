@@ -1547,7 +1547,9 @@
           "type": "group",
           "title": "Levels & people",
           "items": [
-            "level"
+            {
+              "component": "TextLevels"
+            }
           ]
         },
         {
@@ -1985,7 +1987,9 @@
           "type": "group",
           "title": "Levels & people",
           "items": [
-            "level"
+            {
+              "component": "TextLevels"
+            }
           ]
         },
         {

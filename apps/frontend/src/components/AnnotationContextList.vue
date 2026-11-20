@@ -76,10 +76,10 @@
 <script setup lang="ts">
 import { useApi } from '@ghentcdh/crouton-vue';
 import { computed, nextTick, ref, watch, type PropType } from 'vue';
-import { useRoute } from 'vue-router';
 
 import { annotationLayers, isLayerVisible, layerColor, layerName } from '../lib/annotation-layers';
 import { useEditModal } from '../lib/edit-modal';
+import { useRecordId } from '../lib/record-id';
 
 type ContextLine = { index: number; label: string | null; content: string; highlight?: [number, number] | null; role: 'before' | 'span' | 'after' };
 type Item = {
@@ -99,7 +99,7 @@ const STATUS_CLASS: Record<string, string> = {
 };
 const MAX_SPAN_LINES = 4;
 
-const route = useRoute();
+const textId = useRecordId(); // the text (workbench form, or the Text page form when embedded)
 const api = useApi();
 const openEditModal = useEditModal();
 
@@ -137,8 +137,7 @@ const statusTitle = (item: Item) => {
 };
 
 const reload = async () => {
-  const id = route.query.id;
-  // also used embedded on the Text page, where ?id= is the text id as well
+  const id = textId.value;
   if (!id) return;
   const res = await api.get(`/annotatedText/${id}`);
   items.value = res.data?.annotationList?.items ?? items.value;

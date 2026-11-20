@@ -1,5 +1,47 @@
 import { JsonFormModalService, useCrouton, useApi } from '@ghentcdh/crouton-vue';
 
+const errorMessage = (e: unknown): string => {
+  const msg = (e as { response?: { data?: { message?: unknown } } })?.response?.data?.message;
+  return Array.isArray(msg) ? msg.map((m) => (m as { message?: string })?.message ?? String(m)).join('; ') : (msg as string | undefined) ?? String(e);
+};
+
+/**
+ * Open crouton's form modal to CREATE a record with prefilled values (e.g. the parent FK).
+ * crouton-vue's exported `openFormModal` resolves the crouton instance outside component setup, so it
+ * silently does nothing when called from a click handler; this variant captures it in setup.
+ * Resolves with the created record, `{ error }` when the POST failed, or null when cancelled.
+ */
+export const useCreateModal = () => {
+  const crouton = useCrouton();
+  const api = useApi();
+  return async (resource: string, initialData: Record<string, unknown>): Promise<unknown | null> => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const def: any = await crouton.getFormDefById(resource);
+    if (!def?.schemas?.form) throw new Error(`No form for resource "${resource}"`);
+    const route = String(def.route ?? `/${resource}`).replace(/\/+$/, '');
+    return new Promise((resolve) => {
+      JsonFormModalService.openModal({
+        initialData,
+        schema: def.schemas.form.data,
+        uiSchema: def.schemas.form.ui,
+        modalSize: 'lg',
+        modalTitle: `Create ${def.title ?? resource}`,
+        saveLabel: 'Create',
+        http: api,
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        onClose: async (res: any) => {
+          if (!res?.valid) { resolve(null); return; }
+          try {
+            resolve((await api.post(route, { ...initialData, ...(res.data ?? {}) })).data);
+          } catch (e) {
+            resolve({ error: errorMessage(e) });
+          }
+        },
+      });
+    });
+  };
+};
+
 /**
  * Open crouton's form modal to EDIT an existing record of another resource.
  * crouton-vue 0.1.0 only exports a create-only `openFormModal` (title "Create …", always POSTs),

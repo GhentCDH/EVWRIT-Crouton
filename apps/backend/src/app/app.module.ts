@@ -1,7 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { APP_INTERCEPTOR } from '@nestjs/core';
 import { CroutonApiModule } from '@ghentcdh/crouton-api';
 import { resolve } from 'node:path';
+
+import { ScopeSubresourceSchemasInterceptor } from './shared/scope-subresource-schemas.interceptor';
 
 @Module({
   imports: [
@@ -12,6 +15,10 @@ import { resolve } from 'node:path';
       // title comes from crouton.json; crouton.enums.json is found by walking up from the resources dir
       { baseUrl: '' },
     ),
+  ],
+  providers: [
+    // nested sub-resource forms: scope the child's own sub-tables to the child (CROUTON-ISSUES #29)
+    { provide: APP_INTERCEPTOR, useClass: ScopeSubresourceSchemasInterceptor },
   ],
 })
 export class AppModule {}

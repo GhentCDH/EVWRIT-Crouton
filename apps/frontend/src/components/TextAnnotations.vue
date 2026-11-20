@@ -11,21 +11,21 @@
 
 <script setup lang="ts">
 // Layout component for the Text page: crouton passes no props to layout components,
-// so the text id comes from the page route (?id=…) and the data from /api/annotatedText/:id.
+// so the text id comes from the form context (useRecordId) and the data from /api/annotatedText/:id.
 import { useApi } from '@ghentcdh/crouton-vue';
 import { ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
 
 import AnnotatedTextViewer from './AnnotatedTextViewer.vue';
 import AnnotationContextList from './AnnotationContextList.vue';
+import { useRecordId } from '../lib/record-id';
 
-const route = useRoute();
+const textId = useRecordId();
 const api = useApi();
 const data = ref<any>(null);
 const loading = ref(false);
 const error = ref<string | null>(null);
 
-watch(() => route.query.id, async (id) => {
+watch(textId, async (id) => {
   data.value = null;
   error.value = null;
   if (!id) return;

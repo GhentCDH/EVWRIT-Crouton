@@ -275,14 +275,18 @@
           "type": "group",
           "title": "People",
           "items": [
-            "attestation"
+            {
+              "component": "LevelAttestations"
+            }
           ]
         },
         {
           "type": "collapse",
           "title": "Generic structure",
           "items": [
-            "genericTextStructure"
+            {
+              "component": "LevelStructures"
+            }
           ]
         }
       ]
@@ -335,14 +339,18 @@
           "type": "group",
           "title": "People",
           "items": [
-            "attestation"
+            {
+              "component": "LevelAttestations"
+            }
           ]
         },
         {
           "type": "collapse",
           "title": "Generic structure",
           "items": [
-            "genericTextStructure"
+            {
+              "component": "LevelStructures"
+            }
           ]
         }
       ]

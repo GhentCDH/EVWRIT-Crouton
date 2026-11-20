@@ -17,6 +17,9 @@ const concept = ({ form, view, rel = [], tbl }) => ({
 const linkTable = (...ids) => ({ table: { density: 'compact', items: ids.map((id) => ({ id })) } });
 
 const group = (title, ...items) => ({ type: 'group', title, items });
+// Children that have sub-tables of their own (levels, attestations, texts, GTS) are shown with the
+// ChildList components (apps/frontend/src/custom-components.ts), not crouton sub-tables: crouton's inline
+// nested forms replay the shared relation_* URL params at every depth (CROUTON-ISSUES #31).
 
 // Extra column properties merged by --layouts (data rules the layout can't express).
 // annotation revision status is free text in the DB; the revision_status table holds unrelated junk ("| Levels"),
@@ -110,7 +113,7 @@ export const LAYOUTS = {
   region: concept({ form: [ro('regionId'), c('name', 10)], rel: ['locationRegion'], tbl: table([sort('name')]) }),
   textLocation: linkTable('text', 'location', 'isWritten', 'isFound', 'isUncertain'),
   locationRegion: linkTable('location', 'region'),
-  archive: concept({ form: [ro('archiveId'), c('name', 10)], rel: ['text'], tbl: table([sort('name')]) }),
+  archive: concept({ form: [ro('archiveId'), c('name', 10)], rel: [{ component: 'ArchiveTexts' }], tbl: table([sort('name')]) }),
   project: concept({ form: [ro('projectId'), c('name', 10)], rel: ['textProject'], tbl: table([sort('name')]) }),
   collaborator: concept({ form: [ro('collaboratorId'), c('name', 10)], rel: ['textCollaborator'], tbl: table([sort('name')]) }),
   url: concept({ form: [ro('urlId'), c('title', 4), c('url', 6)], rel: ['textUrl'], tbl: table([sort('title'), { id: 'url' }]) }),
@@ -121,7 +124,7 @@ export const LAYOUTS = {
   ancientPerson: concept({
     form: [ro('ancientPersonId'), c('name', 4), c('alias', 3), c('patronymic', 3), c('tmId', 2), c('genderId', 3)],
     view: [c('ancientPersonId', 2), c('name', 4), c('alias', 3), c('patronymic', 3), c('tmId', 2), c('gender', 3)],
-    rel: ['attestation'],
+    rel: [{ component: 'PersonAttestations' }],
     tbl: table([sort('name'), s('alias', 'md'), s('patronymic', 'md'), s('tmId', 'xs'), { id: 'gender', width: 'xs' }]),
   }),
   attestation: {
@@ -167,7 +170,7 @@ export const LAYOUTS = {
         ro('greekRelative'), ro('latinRelative'), ro('copticRelative'), ro('arabicRelative'),
         ro('greekAbsolute'), ro('latinAbsolute'), ro('copticAbsolute'), ro('arabicAbsolute'),
         { id: 'textLemmas', readonly: true, colspan: 12, type: 'textarea' }, { id: 'textEdited', readonly: true, colspan: 12, type: 'textarea' }, { id: 'textScrubbed', readonly: true, colspan: 12, type: 'textarea' })),
-      group('Levels & people', 'level'),
+      group('Levels & people', { component: 'TextLevels' }),
       group('Places', 'textLocation'),
       col('Classification', 'textKeyword', 'textProject', 'textLanguage', 'textScript', 'textSocialDistance', 'textCollaborator'),
       col('Materiality (lists)', 'textMaterial', 'textForm', 'textWritingDirection', 'textPreservationState'),
@@ -201,15 +204,15 @@ export const LAYOUTS = {
       grid(ro('levelId'), c('textId', 5), c('number', 2), c('attestedInText', 3)),
       group('Text type & ancient label', 'levelLevelCategory', 'levelGreekLatin'),
       group('Communication', 'levelCommunicativeGoal', 'levelAgentiveRole', 'levelProductionStage', 'levelObject'),
-      group('People', 'attestation'),
-      { type: 'collapse', title: 'Generic structure', items: ['genericTextStructure'] },
+      group('People', { component: 'LevelAttestations' }),
+      { type: 'collapse', title: 'Generic structure', items: [{ component: 'LevelStructures' }] },
     ] },
     view: { container: page, items: [
       grid(c('levelId', 2), c('text', 5), c('number', 2), c('attestedInText', 3)),
       group('Text type & ancient label', 'levelLevelCategory', 'levelGreekLatin'),
       group('Communication', 'levelCommunicativeGoal', 'levelAgentiveRole', 'levelProductionStage', 'levelObject'),
-      group('People', 'attestation'),
-      { type: 'collapse', title: 'Generic structure', items: ['genericTextStructure'] },
+      group('People', { component: 'LevelAttestations' }),
+      { type: 'collapse', title: 'Generic structure', items: [{ component: 'LevelStructures' }] },
     ] },
     table: table([{ id: 'text' }, s('number', 'xs'), s('attestedInText', 'md')]),
   },
