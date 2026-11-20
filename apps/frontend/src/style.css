@@ -4,3 +4,16 @@
 @import '@ghentcdh/crouton-vue/styles.css';
 
 @source './';
+/* EVWRIT (TASKS 0.13): use the screen. Form/view modals take ~85% of the viewport width
+   (crouton defaults to max-w-sm / 50vw); small confirm dialogs keep their size. */
+.modal .modal-box:has(form) {
+  width: 85vw;
+  max-width: 85vw;
+  max-height: 90vh;
+}
+/* Page-mode view/edit and tables: no artificial max width. */
+.crouton-form,
+main .card,
+main table {
+  max-width: none;
+}
