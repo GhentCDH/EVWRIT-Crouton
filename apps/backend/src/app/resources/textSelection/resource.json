@@ -19,8 +19,22 @@
     "label": "Text selections"
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "search": [
+        "text"
+      ],
+      "filter": [
+        "text"
+      ],
+      "include": [
+        "textRef"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "textRef"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -35,9 +49,18 @@
     },
     "textId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/text/resource.json",
+          "labelKey": "title",
+          "valueKey": "textId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "text": {
       "fieldInput": {
@@ -80,62 +103,139 @@
     "genericTextStructure": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../genericTextStructure/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textSelectionId",
+        "embed": false
+      }
     },
     "genericTextStructureAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../genericTextStructureAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textSelectionId",
+        "embed": false
+      }
     },
     "handshiftAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../handshiftAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textSelectionId",
+        "embed": false
+      }
     },
     "languageAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../languageAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textSelectionId",
+        "embed": false
+      }
     },
     "layoutTextStructure": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../layoutTextStructure/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textSelectionId",
+        "embed": false
+      }
     },
     "layoutTextStructureAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../layoutTextStructureAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textSelectionId",
+        "embed": false
+      }
     },
     "lexisAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../lexisAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textSelectionId",
+        "embed": false
+      }
     },
     "morphoSyntacticalAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../morphoSyntacticalAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textSelectionId",
+        "embed": false
+      }
     },
     "morphologyAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../morphologyAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textSelectionId",
+        "embed": false
+      }
     },
     "orthographyAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../orthographyAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textSelectionId",
+        "embed": false
+      }
     },
     "textRef": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text",
+      "displayKey": "title",
+      "relation": {
+        "resource": "../text/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textId",
+        "displayKey": "title"
+      }
     },
     "typographyAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../typographyAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textSelectionId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "text"
+    ]
   }
 }

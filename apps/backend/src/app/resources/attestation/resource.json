@@ -20,8 +20,36 @@
     "label": "Attestations"
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "search": [
+        "comment"
+      ],
+      "filter": [
+        "comment"
+      ],
+      "include": [
+        "age",
+        "ancientPerson",
+        "attestationHypertype",
+        "domicile",
+        "education",
+        "graphType",
+        "level",
+        "locationType"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "age",
+        "ancientPerson",
+        "attestationHypertype",
+        "domicile",
+        "education",
+        "graphType",
+        "level",
+        "locationType"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -36,51 +64,123 @@
     },
     "levelId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Level",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/level/resource.json",
+          "labelKey": "label",
+          "valueKey": "levelId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "ancientPersonId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Ancient Person",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/ancientPerson/resource.json",
+          "labelKey": "label",
+          "valueKey": "ancientPersonId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "attestationHypertypeId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Attestation Hypertype",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/attestationHypertype/resource.json",
+          "labelKey": "name",
+          "valueKey": "attestationHypertypeId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "educationId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Education",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/education/resource.json",
+          "labelKey": "name",
+          "valueKey": "educationId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "domicileId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Domicile",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/domicile/resource.json",
+          "labelKey": "name",
+          "valueKey": "domicileId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "locationTypeId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Location Type",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/locationType/resource.json",
+          "labelKey": "name",
+          "valueKey": "locationTypeId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "graphTypeId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Graph Type",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/graphType/resource.json",
+          "labelKey": "name",
+          "valueKey": "graphTypeId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "ageId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Age",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/age/resource.json",
+          "labelKey": "name",
+          "valueKey": "ageId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "remarkSocialBackground": {
       "fieldInput": {
@@ -108,69 +208,152 @@
       }
     },
     "age": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Age",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../age/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "ageId",
+        "displayKey": "name"
+      }
     },
     "ancientPerson": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Ancient Person",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../ancientPerson/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "ancientPersonId",
+        "displayKey": "name"
+      }
     },
     "attestationHypertype": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Attestation Hypertype",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../attestationHypertype/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "attestationHypertypeId",
+        "displayKey": "name"
+      }
     },
     "domicile": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Domicile",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../domicile/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "domicileId",
+        "displayKey": "name"
+      }
     },
     "education": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Education",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../education/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "educationId",
+        "displayKey": "name"
+      }
     },
     "graphType": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Graph Type",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../graphType/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "graphTypeId",
+        "displayKey": "name"
+      }
     },
     "level": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Level",
+      "displayKey": "number",
+      "relation": {
+        "resource": "../level/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "levelId",
+        "displayKey": "number"
+      }
     },
     "locationType": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Location Type",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../locationType/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "locationTypeId",
+        "displayKey": "name"
+      }
     },
     "attestationHonorificEpithet": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../attestationHonorificEpithet/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "attestationId",
+        "embed": false
+      }
     },
     "attestationOccupation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../attestationOccupation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "attestationId",
+        "embed": false
+      }
     },
     "attestationRole": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../attestationRole/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "attestationId",
+        "embed": false
+      }
     },
     "attestationSocialRank": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../attestationSocialRank/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "attestationId",
+        "embed": false
+      }
     },
     "handshiftAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../handshiftAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "attestationId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "attestationId"
+    ]
   }
 }

@@ -19,7 +19,16 @@
     "label": "Occupation"
   },
   "operations": {
-    "findAll": true,
+    "findAll": {
+      "search": [
+        "nameGr",
+        "nameEn"
+      ],
+      "filter": [
+        "nameGr",
+        "nameEn"
+      ]
+    },
     "findOne": true,
     "create": true,
     "update": true,
@@ -46,7 +55,18 @@
     "attestationOccupation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../attestationOccupation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "occupationId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "nameGr"
+    ]
   }
 }

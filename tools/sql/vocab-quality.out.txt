@@ -1,0 +1,3 @@
+NOTICE:  annotation_word_class	null-literal	null
+NOTICE:  archive	duplicate	Theophanes | Theophanes
+NOTICE:  TOTAL	2	issues

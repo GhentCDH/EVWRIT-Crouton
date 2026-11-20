@@ -19,8 +19,18 @@
     "label": "Text ↔ Collaborator"
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "include": [
+        "collaborator",
+        "text"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "collaborator",
+        "text"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -36,23 +46,44 @@
     "textId": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "hiddenInView": true
     },
     "collaboratorId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Collaborator",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/collaborator/resource.json",
+          "labelKey": "name",
+          "valueKey": "collaboratorId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "collaborator": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Collaborator",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../collaborator/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "collaboratorId",
+        "displayKey": "name"
+      }
     },
     "text": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
+      "displayKey": "title",
+      "relation": {
+        "resource": "../text/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textId",
+        "displayKey": "title"
+      },
+      "hiddenInTable": true,
       "hiddenInView": true
     }
   }

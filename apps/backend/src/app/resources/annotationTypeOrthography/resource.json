@@ -19,7 +19,14 @@
     "label": "Type"
   },
   "operations": {
-    "findAll": true,
+    "findAll": {
+      "search": [
+        "name"
+      ],
+      "filter": [
+        "name"
+      ]
+    },
     "findOne": true,
     "create": true,
     "update": true,
@@ -41,7 +48,18 @@
     "orthographyAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../orthographyAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "annotationTypeOrthographyId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "name"
+    ]
   }
 }

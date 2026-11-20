@@ -80,8 +80,8 @@
 - [x] 0.12 `.claude/skills/crouton/project.md`: relation pattern, select/autocomplete threshold of 200, regeneration rule, id hook, sidebar rule. — verify: the file exists and each item links to its Log entry
 
 ## Phase 1 — Vocabularies and lookup wiring (codemod)
-- [ ] 1.1 `--lookups`: on the 141 id+name lookups, set `lookup.labels:["name"]`, a title, search on name, and sort by name. — verify: `jq` count is 141
-- [ ] 1.2 Composite labels:
+- [x] 1.1 `--lookups`: on the 141 id+name lookups, set `lookup.labels:["name"]`, a title, search on name, and sort by name. — verify: `jq` count is 141
+- [x] 1.2 Composite labels:
   - occupation: `nameGr (nameEn)`
   - greek_latin
   - agentive_role
@@ -92,9 +92,9 @@
   - archive
 
   — verify: spot-check the pickers
-- [ ] 1.3 `--relations`: wire every manyToOne FK from `schema.prisma` (select vs autocomplete based on `tools/lookup-sizes.json`), add includes, and unhide FKs. The misspelled `annotation_modality_for_id` is labelled "Modality form". — verify: `node tools/check-fk-wiring.mjs` reports 0; validate passes
-- [ ] 1.4 Idempotency: codemod ×2, update `--skip-pull`, codemod again. — verify: `git diff --stat` is empty
-- [ ] 1.5 Read-only `tools/sql/vocab-quality.sql` ('null', empty, case and near-duplicates). — verify: output goes under ## Discovered
+- [x] 1.3 `--relations`: wire every manyToOne FK from `schema.prisma` (select vs autocomplete based on `tools/lookup-sizes.json`), add includes, and unhide FKs. The misspelled `annotation_modality_for_id` is labelled "Modality form". — verify: `node tools/check-fk-wiring.mjs` reports 0; validate passes
+- [x] 1.4 Idempotency: codemod ×2, update `--skip-pull`, codemod again. — verify: `git diff --stat` is empty
+- [x] 1.5 Read-only `tools/sql/vocab-quality.sql` ('null', empty, case and near-duplicates). — verify: output goes under ## Discovered
 - 120 of 180 id sequences were behind max(id) in the test dump → every default-id insert failed (500). Fixed by `db/sql/sync-sequences.sql` (user-approved); must be re-run after the QAS dump.
 - `pnpm typecheck` fails in the scaffold itself (Nx typescript-sync: no root tsconfig.json; tsc: rootDir vs generated types, `title` not in CroutonAppConfig). Baseline problem, not ours. Interim check: `cd apps/backend && npx tsc --noEmit | grep -E 'src/app/(shared|resources/[^/]+/hooks)'` must be empty. Fixing the scaffold typecheck = new task 10.0.
 - Crouton UI does not show the 409 message from a sub-resource create (dialog just stays open). Candidate crouton issue / later custom toast.
@@ -227,6 +227,8 @@ Files: `R/handshiftAnnotation`
 - Attestation has `location_type_id`.
 - Deferred: create annotation from a selection; "fix anchor" offset rewriting; vocabulary merges.
 
+- Vocab quality (1.5, test DB, pure id+name vocabularies): `annotation_word_class` has a literal "null"; `archive` has "Theophanes" twice. Near-duplicate/typo detection (levenshtein) needs the `fuzzystrmatch` extension = schema change → not done; ask if wanted. Output: `tools/sql/vocab-quality.out.txt`.
+
 ## Blocked on user
 - (resolved 2026-11-20) Sequence sync approved and run: `db/sql/sync-sequences.sql` (133 sequences; idempotent; re-run after every dump).
 - 0.7 FK constraints, only if the Prisma-only relation fails.
@@ -269,3 +271,11 @@ Files: `R/handshiftAnnotation`
   - NOT possible: linking to a concept's own page by URL — `/crouton/<res>?id=&event=view|update` never opens a record (fresh load or in-app pushState; CROUTON-ISSUES #15), and in page mode the table "View" button opens the edit page (`event=update`; #20). So related links open modals; the edit page doubles as the view page for page-mode concepts.
   - Fallback if the user wants real page links: a `RelatedLinks` layout component (route id → fetch → chips that open view modals / push routes). Not built yet.
 - 0.12 `.claude/skills/crouton/project.md` written (regeneration, lookup + sub-table recipes, ids, layout, sidebar, checks), each rule pointing to its spike entry. Phase 0 complete.
+- Phase 1 (lookups) via `node tools/crouton-codemod.mjs --all` (+ `tools/prisma-model.mjs` parser, `tools/codemod-config.mjs` label rules):
+  - `--lookups`: 160 FK-target resources get `lookup.labels`, `findAll.search/filter` on real columns; every back-relation column gets `relation{…, embed:false}` — before this `/api/gender` returned 8.3 MB (each gender embedded its 3.6k–68k persons), after: 202 bytes.
+  - `--relations`: all 221 manyToOne FKs: 186 editable autocompletes + label display relation columns + includes; 35 deliberately hidden (11 annotation `textSelectionId` anchors read-only; 24 link-table parent FKs, creatable). `node tools/check-fk-wiring.mjs` → unwired: 0.
+  - `--hooks`: 191 generated `hooks.ts` = `withIdAlias(pk[, withNextId][, withComputedLabel])` (marker line; hand-written kept: archive, level, text, textKeyword, textProject; text now also has withNextId).
+  - Composite labels verified via API: occupation "Grammateus (secretary)", agentiveRole "Father (writing to son) (Family (writing to family))", communicativeGoal "making a request / to arrest someone", levelCategory "LAW › Contract › Lease", ancientPerson "Aurelius Isidoros (TM 41755)" (search over 80k in 0.04 s), location "Oxyrynchos (TM 1524)", attestation "Aurelius Didymus · receiver · bgu.1.321rpdupl L1", GTS "Body 1 · bgu.1.321rpdupl".
+  - Smoke test (`/tmp/smoke.sh` → move to tools in 10.x): list + first record of all 197 resources → 200, none >300 kB or >2 s; status.json resourceErrors 0.
+  - UI: attestation edit form shows 8 labelled dropdowns (Level "bgu.1.321rpdupl · L1", Ancient Person "Aurelius Didymus (TM 34854)", Domicile "Arsinoiton Polis", …).
+  - 1.4 drill: `crouton update resources --skip-pull --yes` → "nothing to write"; codemod --all → 0 changes; `git diff` empty.

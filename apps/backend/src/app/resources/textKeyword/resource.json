@@ -21,12 +21,14 @@
   "operations": {
     "findAll": {
       "include": [
-        "keyword"
+        "keyword",
+        "text"
       ]
     },
     "findOne": {
       "include": [
-        "keyword"
+        "keyword",
+        "text"
       ]
     },
     "create": true,
@@ -58,7 +60,8 @@
           "storeValue": true,
           "clearable": true
         }
-      }
+      },
+      "label": "Keyword"
     },
     "keyword": {
       "hiddenInForm": true,
@@ -68,11 +71,19 @@
         "type": "manyToOne",
         "foreignKey": "keywordId",
         "displayKey": "name"
-      }
+      },
+      "label": "Keyword"
     },
     "text": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
+      "displayKey": "title",
+      "relation": {
+        "resource": "../text/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textId",
+        "displayKey": "title"
+      },
+      "hiddenInTable": true,
       "hiddenInView": true
     }
   }

@@ -22,16 +22,36 @@
   "operations": {
     "findAll": {
       "include": [
-        "archive",
-        "era"
+        "drawing",
+        "era",
+        "marginFiller",
+        "marginWriting",
+        "preservationStatusH",
+        "preservationStatusW",
+        "revisionStatusRef",
+        "textFormat",
+        "archive"
+      ],
+      "search": [
+        "title"
+      ],
+      "filter": [
+        "title"
       ]
     },
     "findOne": {
       "include": [
-        "archive",
-        "era",
         "textKeyword",
-        "textProject"
+        "textProject",
+        "drawing",
+        "era",
+        "marginFiller",
+        "marginWriting",
+        "preservationStatusH",
+        "preservationStatusW",
+        "revisionStatusRef",
+        "textFormat",
+        "archive"
       ]
     },
     "create": true,
@@ -63,7 +83,8 @@
         }
       },
       "hiddenInTable": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "label": "Archive"
     },
     "title": {
       "fieldInput": {
@@ -222,9 +243,18 @@
     },
     "preservationStatusWId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Preservation Status W",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/preservationStatusW/resource.json",
+          "labelKey": "name",
+          "valueKey": "preservationStatusWId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "height": {
       "fieldInput": {
@@ -233,9 +263,18 @@
     },
     "preservationStatusHId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Preservation Status H",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/preservationStatusH/resource.json",
+          "labelKey": "name",
+          "valueKey": "preservationStatusHId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "lettersPerLineAuto": {
       "fieldInput": {
@@ -274,15 +313,33 @@
     },
     "revisionStatusId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Revision Status",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/revisionStatus/resource.json",
+          "labelKey": "name",
+          "valueKey": "revisionStatusId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textFormatId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Format",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textFormat/resource.json",
+          "labelKey": "name",
+          "valueKey": "textFormatId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textFormatUncertain": {
       "fieldInput": {
@@ -412,31 +469,70 @@
     },
     "drawingId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Drawing",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/drawing/resource.json",
+          "labelKey": "name",
+          "valueKey": "drawingId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "marginFillerId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Margin Filler",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/marginFiller/resource.json",
+          "labelKey": "name",
+          "valueKey": "marginFillerId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "marginWritingId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Margin Writing",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/marginWriting/resource.json",
+          "labelKey": "name",
+          "valueKey": "marginWritingId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "level": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../level/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId",
+        "embed": false
+      }
     },
     "drawing": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Drawing",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../drawing/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "drawingId",
+        "displayKey": "name"
+      }
     },
     "era": {
       "label": "Era",
@@ -450,49 +546,103 @@
       }
     },
     "marginFiller": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Margin Filler",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../marginFiller/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "marginFillerId",
+        "displayKey": "name"
+      }
     },
     "marginWriting": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Margin Writing",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../marginWriting/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "marginWritingId",
+        "displayKey": "name"
+      }
     },
     "preservationStatusH": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Preservation Status H",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../preservationStatusH/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "preservationStatusHId",
+        "displayKey": "name"
+      }
     },
     "preservationStatusW": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Preservation Status W",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../preservationStatusW/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "preservationStatusWId",
+        "displayKey": "name"
+      }
     },
     "revisionStatusRef": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Revision Status",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../revisionStatus/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "revisionStatusId",
+        "displayKey": "name"
+      }
     },
     "textFormat": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Format",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textFormat/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textFormatId",
+        "displayKey": "name"
+      }
     },
     "textCollaborator": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textCollaborator/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId",
+        "embed": false
+      }
     },
     "textForm": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textForm/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId",
+        "embed": false
+      }
     },
     "textImage": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textImage/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId",
+        "embed": false
+      }
     },
     "textKeyword": {
       "label": "Keywords",
@@ -515,52 +665,112 @@
     "textLanguage": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textLanguage/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId",
+        "embed": false
+      }
     },
     "textLocation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textLocation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId",
+        "embed": false
+      }
     },
     "textMaterial": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textMaterial/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId",
+        "embed": false
+      }
     },
     "textPreservationState": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textPreservationState/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId",
+        "embed": false
+      }
     },
     "textScript": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textScript/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId",
+        "embed": false
+      }
     },
     "textSocialDistance": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textSocialDistance/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId",
+        "embed": false
+      }
     },
     "textUrl": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textUrl/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId",
+        "embed": false
+      }
     },
     "textWritingDirection": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textWritingDirection/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId",
+        "embed": false
+      }
     },
     "textFlags": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textFlags/resource.json",
+        "type": "oneToOne",
+        "foreignKey": "textId",
+        "embed": false
+      }
     },
     "textSelection": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textSelection/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId",
+        "embed": false
+      }
     },
     "archive": {
       "relation": {
@@ -570,7 +780,8 @@
         "displayKey": "name"
       },
       "hiddenInForm": true,
-      "displayKey": "name"
+      "displayKey": "name",
+      "label": "Archive"
     },
     "textProject": {
       "label": "Projects",
@@ -591,13 +802,12 @@
       "hiddenInTable": true,
       "relation": {
         "resource": "../textTranslation/resource.json",
-        "type": "oneToOne"
+        "type": "oneToOne",
+        "foreignKey": "textId",
+        "embed": false
       },
-      "fieldInput": {
-        "options": {
-          "display": "autocomplete"
-        }
-      }
+      "hiddenInForm": true,
+      "hiddenInView": true
     }
   },
   "layout": {
@@ -700,5 +910,10 @@
         }
       ]
     }
+  },
+  "lookup": {
+    "labels": [
+      "title"
+    ]
   }
 }

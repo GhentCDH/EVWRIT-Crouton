@@ -20,7 +20,14 @@
     "label": "Regions"
   },
   "operations": {
-    "findAll": true,
+    "findAll": {
+      "search": [
+        "name"
+      ],
+      "filter": [
+        "name"
+      ]
+    },
     "findOne": true,
     "create": true,
     "update": true,
@@ -42,7 +49,18 @@
     "locationRegion": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../locationRegion/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "regionId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "name"
+    ]
   }
 }

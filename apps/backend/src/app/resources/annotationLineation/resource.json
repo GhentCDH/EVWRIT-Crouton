@@ -19,7 +19,14 @@
     "label": "Lineation"
   },
   "operations": {
-    "findAll": true,
+    "findAll": {
+      "search": [
+        "name"
+      ],
+      "filter": [
+        "name"
+      ]
+    },
     "findOne": true,
     "create": true,
     "update": true,
@@ -41,7 +48,18 @@
     "handshiftAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../handshiftAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "annotationLineationId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "name"
+    ]
   }
 }

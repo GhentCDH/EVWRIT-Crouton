@@ -1,9 +1,14 @@
 #!/usr/bin/env node
 // EVWRIT crouton codemod. Idempotent; re-run after `crouton update resources --skip-pull --yes`.
 //   node tools/crouton-codemod.mjs --sidebar     apply tools/sidebar-map.json + sidebarGroups
+//   node tools/crouton-codemod.mjs --lookups     lookup labels + search on FK targets, back-relations embed:false
+//   node tools/crouton-codemod.mjs --relations   every manyToOne FK -> autocomplete + label display
+//   node tools/crouton-codemod.mjs --hooks       generated hooks.ts (id alias, eq-filter fix, next id, computed label)
 //   node tools/crouton-codemod.mjs --all         everything below
 import fs from 'node:fs';
 import path from 'node:path';
+import { parsePrisma, scalars } from './prisma-model.mjs';
+import { LABELS, DEFAULT_LABEL, KEEP_HIDDEN_FK } from './codemod-config.mjs';
 
 const RES = 'apps/backend/src/app/resources';
 const args = new Set(process.argv.slice(2));
@@ -47,4 +52,134 @@ const sidebar = () => {
   console.log(`sidebar: ${changed} file(s) changed`);
 };
 
+
+// ---------- model <-> resource ----------
+const lc = (s) => s[0].toLowerCase() + s.slice(1);
+const loadResources = () => {
+  const byModel = {};
+  for (const f of resources()) {
+    const j = readJson(f);
+    if (j.kind === 'custom' || !j.source?.model) continue;
+    byModel[j.source.model] = { file: f, dir: path.dirname(f), json: j };
+  }
+  return byModel;
+};
+const labelOf = (modelName) => LABELS[modelName] ?? DEFAULT_LABEL;
+const opObj = (v) => (v && typeof v === 'object' ? { ...v } : {});
+const uniq = (a) => [...new Set(a)];
+
+const lookups = (models, byModel) => {
+  let changed = 0;
+  const targets = new Set();
+  for (const m of Object.values(models)) for (const f of Object.values(m.fields)) if (f.kind === 'manyToOne') targets.add(f.type);
+  for (const m of Object.values(models)) {
+    const r = byModel[lc(m.name)];
+    if (!r) continue;
+    const j = r.json;
+    const cols = (j.columns ??= {});
+    // back-relations: never embed (a gender would otherwise carry 68k persons); keep explicit sub-tables
+    for (const f of Object.values(m.fields)) {
+      if (!f.isRelation || f.fk) continue;
+      const c = cols[f.name] ?? {};
+      if (c.fieldInput?.type === 'relation') continue;
+      const target = byModel[lc(f.type)];
+      if (!target) continue;
+      cols[f.name] = { ...c, hiddenInTable: true, hiddenInForm: true, hiddenInView: true,
+        relation: { resource: `../${path.basename(target.dir)}/resource.json`, type: f.list ? 'oneToMany' : 'oneToOne', ...(f.backFk ? { foreignKey: f.backFk } : {}), embed: false } };
+      delete cols[f.name].fieldInput;
+    }
+    if (targets.has(m.name)) {
+      const L = labelOf(m.name);
+      const search = L.search.filter((s) => cols[s] || m.fields[s]);
+      j.operations ??= {};
+      j.operations.findAll = { ...opObj(j.operations.findAll), search };
+      const filter = uniq([...(opObj(j.operations.findAll).filter ?? []), ...search]);
+      j.operations.findAll.filter = filter;
+      j.lookup = { labels: [L.display] };
+    }
+    if (writeJson(r.file, j)) changed++;
+  }
+  console.log(`lookups: ${changed} file(s) changed`);
+};
+
+const relations = (models, byModel, sidebarMap) => {
+  let changed = 0;
+  for (const m of Object.values(models)) {
+    const r = byModel[lc(m.name)];
+    if (!r) continue;
+    const j = r.json;
+    const cols = (j.columns ??= {});
+    const isLink = sidebarMap[j.name]?.group === 'links';
+    const relNames = [];
+    for (const f of Object.values(m.fields)) {
+      if (f.kind !== 'manyToOne') continue;
+      const T = models[f.type];
+      const target = byModel[lc(f.type)];
+      if (!target) { console.warn(`relations: no resource for ${f.type} (${j.name}.${f.name})`); continue; }
+      const L = labelOf(f.type);
+      const route = target.json.route ?? target.json.name;
+      const parentFk = isLink && m.name.startsWith(f.type);
+      const fkCol = cols[f.fk] ?? {};
+      if (KEEP_HIDDEN_FK.has(f.fk) || parentFk) {
+        cols[f.fk] = { ...fkCol, hiddenInTable: true, hiddenInForm: true, hiddenInView: true };
+        if (parentFk) { delete cols[f.fk].creatable; delete cols[f.fk].updatable; }
+      } else {
+        const { creatable, updatable, hiddenInForm, relation, ...rest } = fkCol;
+        cols[f.fk] = { ...rest, label: fkCol.label ?? (f.name.replace(/Ref$/, '').replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase()).trim()),
+          hiddenInTable: true, hiddenInView: true,
+          fieldInput: { type: 'autocomplete', options: { resource: `/${route}/resource.json`, labelKey: L.labelKey, valueKey: T.pk, storeValue: true, clearable: true } } };
+      }
+      const relCol = cols[f.name] ?? {};
+      const { fieldInput, hiddenInTable, hiddenInView, ...relRest } = relCol;
+      cols[f.name] = { ...relRest, label: relCol.label ?? cols[f.fk].label, hiddenInForm: true, displayKey: L.display,
+        relation: { resource: `../${path.basename(target.dir)}/resource.json`, type: 'manyToOne', foreignKey: f.fk, displayKey: L.display } };
+      if (parentFk) { cols[f.name].hiddenInTable = true; cols[f.name].hiddenInView = true; }
+      relNames.push(f.name);
+    }
+    if (relNames.length) {
+      j.operations ??= {};
+      for (const op of ['findAll', 'findOne']) {
+        const o = opObj(j.operations[op]);
+        o.include = uniq([...(o.include ?? []).filter((x) => typeof x !== 'string' || !relNames.includes(x)), ...relNames]);
+        j.operations[op] = o;
+      }
+    }
+    if (writeJson(r.file, j)) changed++;
+  }
+  console.log(`relations: ${changed} file(s) changed`);
+};
+
+const MARK = '// generated by tools/crouton-codemod.mjs (--hooks); hand-edit = remove this line';
+const LOOKUP_REEXPORT = "export { default } from '../../shared/lookup-hooks';";
+const hooks = (models, byModel) => {
+  let changed = 0, kept = [];
+  for (const m of Object.values(models)) {
+    const r = byModel[lc(m.name)];
+    if (!r) continue;
+    const f = path.join(r.dir, 'hooks.ts');
+    const cur = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
+    if (cur && !cur.includes(MARK) && cur.trim() !== LOOKUP_REEXPORT) { kept.push(r.json.name); continue; }
+    const L = LABELS[m.name];
+    const imports = ["import { withIdAlias } from '../../shared/id-alias';"];
+    let inner = '';
+    if (L?.expr) {
+      imports.push("import { withComputedLabel } from '../../shared/computed-label';");
+      inner = `withComputedLabel({ table: ${JSON.stringify(m.table)}, pkColumn: ${JSON.stringify(m.pkColumn)}, pkField: ${JSON.stringify(m.pk)}, ${L.field ? `field: ${JSON.stringify(L.field)}, ` : ''}expr: ${JSON.stringify(L.expr)} })`;
+    }
+    if (!m.pkHasDefault) {
+      imports.push("import { withNextId } from '../../shared/next-id';");
+      inner = `withNextId(${JSON.stringify(lc(m.name))}, ${JSON.stringify(m.pk)}${inner ? `, ${inner}` : ''})`;
+    }
+    const body = `${MARK}\n${imports.join('\n')}\n\nexport default withIdAlias(${JSON.stringify(m.pk)}${inner ? `, ${inner}` : ''});\n`;
+    if (cur !== body) { fs.writeFileSync(f, body); changed++; }
+  }
+  console.log(`hooks: ${changed} file(s) written; hand-written kept: ${kept.join(', ')}`);
+};
+
 if (all || args.has('--sidebar')) sidebar();
+if (all || args.has('--lookups') || args.has('--relations') || args.has('--hooks')) {
+  const models = parsePrisma();
+  if (all || args.has('--lookups')) lookups(models, loadResources());
+  if (all || args.has('--relations')) relations(models, loadResources(), readJson('tools/sidebar-map.json'));
+  if (all || args.has('--hooks')) hooks(models, loadResources());
+}

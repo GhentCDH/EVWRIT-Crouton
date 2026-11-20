@@ -19,8 +19,18 @@
     "label": "Level ↔ Production stage"
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "include": [
+        "level",
+        "productionStage"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "level",
+        "productionStage"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -35,15 +45,23 @@
     },
     "productionStageId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Production Stage",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/productionStage/resource.json",
+          "labelKey": "name",
+          "valueKey": "productionStageId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "levelId": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "hiddenInView": true
     },
     "isUncertain": {
       "fieldInput": {
@@ -51,14 +69,27 @@
       }
     },
     "level": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
+      "displayKey": "number",
+      "relation": {
+        "resource": "../level/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "levelId",
+        "displayKey": "number"
+      },
+      "hiddenInTable": true,
       "hiddenInView": true
     },
     "productionStage": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Production Stage",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../productionStage/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "productionStageId",
+        "displayKey": "name"
+      }
     }
   }
 }

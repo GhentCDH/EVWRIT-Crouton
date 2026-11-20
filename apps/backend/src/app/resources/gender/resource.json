@@ -19,8 +19,18 @@
     "label": "Gender"
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "search": [
+        "name"
+      ],
+      "include": [],
+      "filter": [
+        "name"
+      ]
+    },
+    "findOne": {
+      "include": []
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -41,7 +51,18 @@
     "ancientPerson": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../ancientPerson/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "genderId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "name"
+    ]
   }
 }

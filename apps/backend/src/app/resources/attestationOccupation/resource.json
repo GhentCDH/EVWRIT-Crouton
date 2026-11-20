@@ -19,8 +19,18 @@
     "label": "Attestation ↔ Occupation"
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "include": [
+        "attestation",
+        "occupation"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "attestation",
+        "occupation"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -36,24 +46,45 @@
     "attestationId": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "hiddenInView": true
     },
     "occupationId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Occupation",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/occupation/resource.json",
+          "labelKey": "label",
+          "valueKey": "occupationId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "attestation": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
+      "displayKey": "attestationId",
+      "relation": {
+        "resource": "../attestation/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "attestationId",
+        "displayKey": "attestationId"
+      },
+      "hiddenInTable": true,
       "hiddenInView": true
     },
     "occupation": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Occupation",
+      "displayKey": "nameGr",
+      "relation": {
+        "resource": "../occupation/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "occupationId",
+        "displayKey": "nameGr"
+      }
     }
   }
 }

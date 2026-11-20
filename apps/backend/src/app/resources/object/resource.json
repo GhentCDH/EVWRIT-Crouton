@@ -19,7 +19,14 @@
     "label": "Object"
   },
   "operations": {
-    "findAll": true,
+    "findAll": {
+      "search": [
+        "name"
+      ],
+      "filter": [
+        "name"
+      ]
+    },
     "findOne": true,
     "create": true,
     "update": true,
@@ -41,7 +48,18 @@
     "levelObject": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../levelObject/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "objectId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "name"
+    ]
   }
 }

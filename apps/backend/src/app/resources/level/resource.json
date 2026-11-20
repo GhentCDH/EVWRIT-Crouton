@@ -26,10 +26,18 @@
       ],
       "filter": [
         "textId",
-        "number"
+        "number",
+        "attestedInText"
+      ],
+      "include": [
+        "text"
       ]
     },
-    "findOne": true,
+    "findOne": {
+      "include": [
+        "text"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -44,9 +52,18 @@
     },
     "textId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/text/resource.json",
+          "labelKey": "title",
+          "valueKey": "textId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "number": {
       "fieldInput": {
@@ -61,52 +78,106 @@
     "attestation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../attestation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "levelId",
+        "embed": false
+      }
     },
     "genericTextStructure": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../genericTextStructure/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "levelId",
+        "embed": false
+      }
     },
     "text": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text",
+      "displayKey": "title",
+      "relation": {
+        "resource": "../text/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textId",
+        "displayKey": "title"
+      }
     },
     "levelAgentiveRole": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../levelAgentiveRole/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "levelId",
+        "embed": false
+      }
     },
     "levelCommunicativeGoal": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../levelCommunicativeGoal/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "levelId",
+        "embed": false
+      }
     },
     "levelGreekLatin": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../levelGreekLatin/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "levelId",
+        "embed": false
+      }
     },
     "levelLevelCategory": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../levelLevelCategory/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "levelId",
+        "embed": false
+      }
     },
     "levelObject": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../levelObject/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "levelId",
+        "embed": false
+      }
     },
     "levelProductionStage": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../levelProductionStage/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "levelId",
+        "embed": false
+      }
     }
   },
   "lookup": {
     "labels": [
-      "label"
+      "number"
     ]
   }
 }

@@ -19,7 +19,14 @@
     "label": "Wordclass"
   },
   "operations": {
-    "findAll": true,
+    "findAll": {
+      "search": [
+        "name"
+      ],
+      "filter": [
+        "name"
+      ]
+    },
     "findOne": true,
     "create": true,
     "update": true,
@@ -41,7 +48,18 @@
     "lexisAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../lexisAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "annotationWordclassLexisId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "name"
+    ]
   }
 }

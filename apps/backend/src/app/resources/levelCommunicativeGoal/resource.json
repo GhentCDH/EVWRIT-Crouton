@@ -19,8 +19,18 @@
     "label": "Level ↔ Communicative goal"
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "include": [
+        "communicativeGoal",
+        "level"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "communicativeGoal",
+        "level"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -35,24 +45,45 @@
     },
     "communicativeGoalId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Communicative Goal",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/communicativeGoal/resource.json",
+          "labelKey": "label",
+          "valueKey": "communicativeGoalId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "levelId": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
-    },
-    "communicativeGoal": {
-      "hiddenInTable": true,
-      "hiddenInForm": true,
       "hiddenInView": true
     },
-    "level": {
-      "hiddenInTable": true,
+    "communicativeGoal": {
       "hiddenInForm": true,
+      "label": "Communicative Goal",
+      "displayKey": "type",
+      "relation": {
+        "resource": "../communicativeGoal/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "communicativeGoalId",
+        "displayKey": "type"
+      }
+    },
+    "level": {
+      "hiddenInForm": true,
+      "displayKey": "number",
+      "relation": {
+        "resource": "../level/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "levelId",
+        "displayKey": "number"
+      },
+      "hiddenInTable": true,
       "hiddenInView": true
     }
   }

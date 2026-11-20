@@ -21,12 +21,14 @@
   "operations": {
     "findAll": {
       "include": [
-        "project"
+        "project",
+        "text"
       ]
     },
     "findOne": {
       "include": [
-        "project"
+        "project",
+        "text"
       ]
     },
     "create": true,
@@ -58,7 +60,8 @@
           "storeValue": true,
           "clearable": true
         }
-      }
+      },
+      "label": "Project"
     },
     "project": {
       "hiddenInForm": true,
@@ -68,19 +71,20 @@
         "type": "manyToOne",
         "foreignKey": "projectId",
         "displayKey": "name"
-      }
+      },
+      "label": "Project"
     },
     "text": {
-      "hiddenInTable": true,
       "relation": {
         "resource": "../text/resource.json",
-        "type": "manyToOne"
+        "type": "manyToOne",
+        "foreignKey": "textId",
+        "displayKey": "title"
       },
-      "fieldInput": {
-        "options": {
-          "display": "autocomplete"
-        }
-      }
+      "hiddenInForm": true,
+      "displayKey": "title",
+      "hiddenInTable": true,
+      "hiddenInView": true
     }
   }
 }

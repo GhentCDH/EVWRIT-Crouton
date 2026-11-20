@@ -19,7 +19,14 @@
     "label": "Lectional signs"
   },
   "operations": {
-    "findAll": true,
+    "findAll": {
+      "search": [
+        "name"
+      ],
+      "filter": [
+        "name"
+      ]
+    },
     "findOne": true,
     "create": true,
     "update": true,
@@ -41,12 +48,29 @@
     "layoutTextStructure": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../layoutTextStructure/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textStructureLectionalSignsId",
+        "embed": false
+      }
     },
     "layoutTextStructureAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../layoutTextStructureAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textStructureLectionalSignsId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "name"
+    ]
   }
 }

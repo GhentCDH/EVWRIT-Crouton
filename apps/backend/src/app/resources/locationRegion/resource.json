@@ -19,8 +19,18 @@
     "label": "Location ↔ Region"
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "include": [
+        "location",
+        "region"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "location",
+        "region"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -36,24 +46,45 @@
     "locationId": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "hiddenInView": true
     },
     "regionId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Region",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/region/resource.json",
+          "labelKey": "name",
+          "valueKey": "regionId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "location": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
+      "displayKey": "name",
+      "relation": {
+        "resource": "../location/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "locationId",
+        "displayKey": "name"
+      },
+      "hiddenInTable": true,
       "hiddenInView": true
     },
     "region": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Region",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../region/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "regionId",
+        "displayKey": "name"
+      }
     }
   }
 }

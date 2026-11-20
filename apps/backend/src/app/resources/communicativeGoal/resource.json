@@ -19,8 +19,26 @@
     "label": "Communicative goal"
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "search": [
+        "type",
+        "subtype"
+      ],
+      "filter": [
+        "type",
+        "subtype"
+      ],
+      "include": [
+        "communicativeGoalSubtype",
+        "communicativeGoalType"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "communicativeGoalSubtype",
+        "communicativeGoalType"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -40,9 +58,18 @@
     },
     "communicativeGoalTypeId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Communicative Goal Type",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/communicativeGoalType/resource.json",
+          "labelKey": "name",
+          "valueKey": "communicativeGoalTypeId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "subtype": {
       "fieldInput": {
@@ -51,24 +78,56 @@
     },
     "communicativeGoalSubtypeId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Communicative Goal Subtype",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/communicativeGoalSubtype/resource.json",
+          "labelKey": "name",
+          "valueKey": "communicativeGoalSubtypeId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "communicativeGoalSubtype": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Communicative Goal Subtype",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../communicativeGoalSubtype/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "communicativeGoalSubtypeId",
+        "displayKey": "name"
+      }
     },
     "communicativeGoalType": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Communicative Goal Type",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../communicativeGoalType/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "communicativeGoalTypeId",
+        "displayKey": "name"
+      }
     },
     "levelCommunicativeGoal": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../levelCommunicativeGoal/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "communicativeGoalId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "type"
+    ]
   }
 }

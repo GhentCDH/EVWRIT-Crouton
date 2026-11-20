@@ -19,7 +19,14 @@
     "label": "Image"
   },
   "operations": {
-    "findAll": true,
+    "findAll": {
+      "search": [
+        "filename"
+      ],
+      "filter": [
+        "filename"
+      ]
+    },
     "findOne": true,
     "create": true,
     "update": true,
@@ -136,7 +143,18 @@
     "textImage": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textImage/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "imageId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "filename"
+    ]
   }
 }

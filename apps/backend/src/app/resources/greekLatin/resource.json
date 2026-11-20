@@ -19,7 +19,16 @@
     "label": "Greek / Latin"
   },
   "operations": {
-    "findAll": true,
+    "findAll": {
+      "search": [
+        "label",
+        "english"
+      ],
+      "filter": [
+        "label",
+        "english"
+      ]
+    },
     "findOne": true,
     "create": true,
     "update": true,
@@ -51,7 +60,18 @@
     "levelGreekLatin": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../levelGreekLatin/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "greekLatinId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "label"
+    ]
   }
 }

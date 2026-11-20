@@ -20,8 +20,24 @@
     "label": "Ancient persons"
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "search": [
+        "name",
+        "alias"
+      ],
+      "filter": [
+        "name",
+        "alias"
+      ],
+      "include": [
+        "gender"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "gender"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -56,19 +72,45 @@
     },
     "genderId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Gender",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/gender/resource.json",
+          "labelKey": "name",
+          "valueKey": "genderId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "gender": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Gender",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../gender/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "genderId",
+        "displayKey": "name"
+      }
     },
     "attestation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../attestation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "ancientPersonId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "name"
+    ]
   }
 }

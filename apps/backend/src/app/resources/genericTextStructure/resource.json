@@ -22,11 +22,21 @@
   "operations": {
     "findAll": {
       "include": [
+        "genericTextStructurePart",
+        "level",
         "textSelection"
+      ],
+      "search": [
+        "components"
+      ],
+      "filter": [
+        "components"
       ]
     },
     "findOne": {
       "include": [
+        "genericTextStructurePart",
+        "level",
         "textSelection"
       ]
     },
@@ -45,8 +55,7 @@
         "type": "manyToOne",
         "foreignKey": "textSelectionId",
         "displayKey": "text"
-      },
-      "hiddenInView": false
+      }
     },
     "genericTextStructureId": {
       "idField": true,
@@ -58,13 +67,23 @@
       "hiddenInTable": true,
       "hiddenInForm": true,
       "creatable": false,
-      "updatable": false
+      "updatable": false,
+      "hiddenInView": true
     },
     "genericTextStructurePartId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Generic Text Structure Part",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/genericTextStructurePart/resource.json",
+          "labelKey": "name",
+          "valueKey": "genericTextStructurePartId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "genericTextStructurePartNumber": {
       "fieldInput": {
@@ -73,9 +92,18 @@
     },
     "levelId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Level",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/level/resource.json",
+          "labelKey": "label",
+          "valueKey": "levelId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "components": {
       "fieldInput": {
@@ -93,19 +121,42 @@
       }
     },
     "genericTextStructurePart": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Generic Text Structure Part",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../genericTextStructurePart/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "genericTextStructurePartId",
+        "displayKey": "name"
+      }
     },
     "level": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Level",
+      "displayKey": "number",
+      "relation": {
+        "resource": "../level/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "levelId",
+        "displayKey": "number"
+      }
     },
     "genericTextStructureAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../genericTextStructureAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "genericTextStructureId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "genericTextStructurePartNumber"
+    ]
   }
 }

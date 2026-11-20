@@ -50,13 +50,12 @@
       "hiddenInTable": true,
       "relation": {
         "resource": "../text/resource.json",
-        "type": "oneToMany"
+        "type": "oneToMany",
+        "foreignKey": "archiveId",
+        "embed": false
       },
-      "fieldInput": {
-        "options": {
-          "display": "table"
-        }
-      }
+      "hiddenInForm": true,
+      "hiddenInView": true
     }
   },
   "lookup": {

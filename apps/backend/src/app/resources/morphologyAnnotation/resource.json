@@ -22,11 +22,29 @@
   "operations": {
     "findAll": {
       "include": [
+        "annotationFormulaicityMorphology",
+        "annotationIdentifierMorphology",
+        "annotationPositionInWordMorphology",
+        "annotationPrescriptionMorphology",
+        "annotationProscriptionMorphology",
+        "annotationStandardFormMorphology",
+        "annotationSubtypeMorphology",
+        "annotationTypeMorphology",
+        "annotationWordclassMorphology",
         "textSelection"
       ]
     },
     "findOne": {
       "include": [
+        "annotationFormulaicityMorphology",
+        "annotationIdentifierMorphology",
+        "annotationPositionInWordMorphology",
+        "annotationPrescriptionMorphology",
+        "annotationProscriptionMorphology",
+        "annotationStandardFormMorphology",
+        "annotationSubtypeMorphology",
+        "annotationTypeMorphology",
+        "annotationWordclassMorphology",
         "textSelection"
       ]
     },
@@ -45,8 +63,7 @@
         "type": "manyToOne",
         "foreignKey": "textSelectionId",
         "displayKey": "text"
-      },
-      "hiddenInView": false
+      }
     },
     "morphologyAnnotationId": {
       "idField": true,
@@ -58,61 +75,143 @@
       "hiddenInTable": true,
       "hiddenInForm": true,
       "creatable": false,
-      "updatable": false
+      "updatable": false,
+      "hiddenInView": true
     },
     "annotationStandardFormMorphologyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Standard Form Morphology",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationStandardFormMorphology/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationStandardFormMorphologyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationTypeMorphologyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Type Morphology",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationTypeMorphology/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationTypeMorphologyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationSubtypeMorphologyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Subtype Morphology",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationSubtypeMorphology/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationSubtypeMorphologyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationWordclassMorphologyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Wordclass Morphology",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationWordclassMorphology/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationWordclassMorphologyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationFormulaicityMorphologyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Formulaicity Morphology",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationFormulaicityMorphology/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationFormulaicityMorphologyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationPrescriptionMorphologyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Prescription Morphology",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationPrescriptionMorphology/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationPrescriptionMorphologyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationProscriptionMorphologyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Proscription Morphology",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationProscriptionMorphology/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationProscriptionMorphologyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationPositionInWordMorphologyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Position In Word Morphology",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationPositionInWordMorphology/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationPositionInWordMorphologyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationIdentifierMorphologyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Identifier Morphology",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationIdentifierMorphology/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationIdentifierMorphologyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "created": {
       "hiddenInTable": true,
@@ -141,49 +240,103 @@
       }
     },
     "annotationFormulaicityMorphology": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Formulaicity Morphology",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationFormulaicityMorphology/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationFormulaicityMorphologyId",
+        "displayKey": "name"
+      }
     },
     "annotationIdentifierMorphology": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Identifier Morphology",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationIdentifierMorphology/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationIdentifierMorphologyId",
+        "displayKey": "name"
+      }
     },
     "annotationPositionInWordMorphology": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Position In Word Morphology",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationPositionInWordMorphology/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationPositionInWordMorphologyId",
+        "displayKey": "name"
+      }
     },
     "annotationPrescriptionMorphology": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Prescription Morphology",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationPrescriptionMorphology/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationPrescriptionMorphologyId",
+        "displayKey": "name"
+      }
     },
     "annotationProscriptionMorphology": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Proscription Morphology",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationProscriptionMorphology/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationProscriptionMorphologyId",
+        "displayKey": "name"
+      }
     },
     "annotationStandardFormMorphology": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Standard Form Morphology",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationStandardFormMorphology/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationStandardFormMorphologyId",
+        "displayKey": "name"
+      }
     },
     "annotationSubtypeMorphology": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Subtype Morphology",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationSubtypeMorphology/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationSubtypeMorphologyId",
+        "displayKey": "name"
+      }
     },
     "annotationTypeMorphology": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Type Morphology",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationTypeMorphology/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationTypeMorphologyId",
+        "displayKey": "name"
+      }
     },
     "annotationWordclassMorphology": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Wordclass Morphology",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationWordclassMorphology/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationWordclassMorphologyId",
+        "displayKey": "name"
+      }
     }
   }
 }

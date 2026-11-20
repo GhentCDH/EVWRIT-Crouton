@@ -22,11 +22,51 @@
   "operations": {
     "findAll": {
       "include": [
+        "annotationAbbreviation",
+        "annotationAccentuation",
+        "annotationAccronym",
+        "annotationConnectivity",
+        "annotationCorrection",
+        "annotationCurvature",
+        "annotationDeletion",
+        "annotationExpansion",
+        "annotationInsertion",
+        "annotationOrientation",
+        "annotationPositionInText",
+        "annotationPunctuation",
+        "annotationRegularity",
+        "annotationScriptType",
+        "annotationSlope",
+        "annotationSymbol",
+        "annotationVacat",
+        "annotationWeight",
+        "annotationWordClass",
+        "annotationWordSplitting",
         "textSelection"
       ]
     },
     "findOne": {
       "include": [
+        "annotationAbbreviation",
+        "annotationAccentuation",
+        "annotationAccronym",
+        "annotationConnectivity",
+        "annotationCorrection",
+        "annotationCurvature",
+        "annotationDeletion",
+        "annotationExpansion",
+        "annotationInsertion",
+        "annotationOrientation",
+        "annotationPositionInText",
+        "annotationPunctuation",
+        "annotationRegularity",
+        "annotationScriptType",
+        "annotationSlope",
+        "annotationSymbol",
+        "annotationVacat",
+        "annotationWeight",
+        "annotationWordClass",
+        "annotationWordSplitting",
         "textSelection"
       ]
     },
@@ -57,127 +97,308 @@
       "hiddenInTable": true,
       "hiddenInForm": true,
       "creatable": false,
-      "updatable": false
+      "updatable": false,
+      "hiddenInView": true
     },
     "annotationAbbreviationId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Abbreviation",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationAbbreviation/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationAbbreviationId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationAccentuationId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Accentuation",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationAccentuation/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationAccentuationId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationAccronymId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Accronym",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationAccronym/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationAccronymId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationInsertionId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Insertion",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationInsertion/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationInsertionId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationExpansionId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Expansion",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationExpansion/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationExpansionId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationConnectivityId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Connectivity",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationConnectivity/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationConnectivityId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCorrectionId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Correction",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCorrection/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCorrectionId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCurvatureId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Curvature",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCurvature/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCurvatureId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationDeletionId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Deletion",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationDeletion/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationDeletionId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationOrientationId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Orientation",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationOrientation/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationOrientationId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationVacatId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Vacat",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationVacat/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationVacatId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationWeightId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Weight",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationWeight/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationWeightId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationSymbolId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Symbol",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationSymbol/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationSymbolId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationWordSplittingId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Word Splitting",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationWordSplitting/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationWordSplittingId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationWordClassId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Word Class",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationWordClass/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationWordClassId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationPunctuationId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Punctuation",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationPunctuation/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationPunctuationId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationPositionInTextId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Position In Text",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationPositionInText/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationPositionInTextId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationRegularityId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Regularity",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationRegularity/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationRegularityId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationSlopeId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Slope",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationSlope/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationSlopeId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationScriptTypeId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Script Type",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationScriptType/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationScriptTypeId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "comment": {
       "fieldInput": {
@@ -211,104 +432,224 @@
       }
     },
     "annotationAbbreviation": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Abbreviation",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationAbbreviation/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationAbbreviationId",
+        "displayKey": "name"
+      }
     },
     "annotationAccentuation": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Accentuation",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationAccentuation/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationAccentuationId",
+        "displayKey": "name"
+      }
     },
     "annotationAccronym": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Accronym",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationAccronym/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationAccronymId",
+        "displayKey": "name"
+      }
     },
     "annotationConnectivity": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Connectivity",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationConnectivity/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationConnectivityId",
+        "displayKey": "name"
+      }
     },
     "annotationCorrection": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Correction",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCorrection/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCorrectionId",
+        "displayKey": "name"
+      }
     },
     "annotationCurvature": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Curvature",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCurvature/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCurvatureId",
+        "displayKey": "name"
+      }
     },
     "annotationDeletion": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Deletion",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationDeletion/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationDeletionId",
+        "displayKey": "name"
+      }
     },
     "annotationExpansion": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Expansion",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationExpansion/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationExpansionId",
+        "displayKey": "name"
+      }
     },
     "annotationInsertion": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Insertion",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationInsertion/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationInsertionId",
+        "displayKey": "name"
+      }
     },
     "annotationOrientation": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Orientation",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationOrientation/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationOrientationId",
+        "displayKey": "name"
+      }
     },
     "annotationPositionInText": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Position In Text",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationPositionInText/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationPositionInTextId",
+        "displayKey": "name"
+      }
     },
     "annotationPunctuation": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Punctuation",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationPunctuation/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationPunctuationId",
+        "displayKey": "name"
+      }
     },
     "annotationRegularity": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Regularity",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationRegularity/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationRegularityId",
+        "displayKey": "name"
+      }
     },
     "annotationScriptType": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Script Type",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationScriptType/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationScriptTypeId",
+        "displayKey": "name"
+      }
     },
     "annotationSlope": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Slope",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationSlope/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationSlopeId",
+        "displayKey": "name"
+      }
     },
     "annotationSymbol": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Symbol",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationSymbol/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationSymbolId",
+        "displayKey": "name"
+      }
     },
     "annotationVacat": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Vacat",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationVacat/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationVacatId",
+        "displayKey": "name"
+      }
     },
     "annotationWeight": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Weight",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationWeight/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationWeightId",
+        "displayKey": "name"
+      }
     },
     "annotationWordClass": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Word Class",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationWordClass/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationWordClassId",
+        "displayKey": "name"
+      }
     },
     "annotationWordSplitting": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Word Splitting",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationWordSplitting/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationWordSplittingId",
+        "displayKey": "name"
+      }
     }
   }
 }

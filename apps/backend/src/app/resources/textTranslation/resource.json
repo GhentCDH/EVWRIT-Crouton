@@ -19,8 +19,16 @@
     "label": "Text translation"
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "include": [
+        "textRef"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "textRef"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -35,8 +43,18 @@
     },
     "textId": {
       "fieldInput": {
-        "type": "number"
-      }
+        "type": "autocomplete",
+        "options": {
+          "resource": "/text/resource.json",
+          "labelKey": "title",
+          "valueKey": "textId",
+          "storeValue": true,
+          "clearable": true
+        }
+      },
+      "label": "Text",
+      "hiddenInTable": true,
+      "hiddenInView": true
     },
     "text": {
       "fieldInput": {
@@ -49,16 +67,15 @@
       }
     },
     "textRef": {
-      "hiddenInTable": true,
       "relation": {
         "resource": "../text/resource.json",
-        "type": "oneToOne"
+        "type": "manyToOne",
+        "foreignKey": "textId",
+        "displayKey": "title"
       },
-      "fieldInput": {
-        "options": {
-          "display": "autocomplete"
-        }
-      }
+      "label": "Text",
+      "hiddenInForm": true,
+      "displayKey": "title"
     }
   }
 }

@@ -49,7 +49,13 @@
     "text": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../text/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "eraId",
+        "embed": false
+      }
     }
   },
   "lookup": {

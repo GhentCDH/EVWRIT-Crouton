@@ -21,12 +21,14 @@
   "operations": {
     "findAll": {
       "include": [
-        "location"
+        "location",
+        "text"
       ]
     },
     "findOne": {
       "include": [
-        "location"
+        "location",
+        "text"
       ]
     },
     "create": true,
@@ -44,8 +46,7 @@
     "textId": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "hiddenInView": true
     },
     "locationId": {
       "hiddenInTable": true,
@@ -54,12 +55,13 @@
         "type": "autocomplete",
         "options": {
           "resource": "/location/resource.json",
-          "labelKey": "name",
+          "labelKey": "label",
           "valueKey": "locationId",
           "storeValue": true,
           "clearable": true
         }
-      }
+      },
+      "label": "Location"
     },
     "isWritten": {
       "fieldInput": {
@@ -84,11 +86,19 @@
         "type": "manyToOne",
         "foreignKey": "locationId",
         "displayKey": "name"
-      }
+      },
+      "label": "Location"
     },
     "text": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
+      "displayKey": "title",
+      "relation": {
+        "resource": "../text/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textId",
+        "displayKey": "title"
+      },
+      "hiddenInTable": true,
       "hiddenInView": true
     }
   }

@@ -22,11 +22,63 @@
   "operations": {
     "findAll": {
       "include": [
+        "annotationAspectContent",
+        "annotationAspectContext",
+        "annotationAspectForm",
+        "annotationCaseContent",
+        "annotationCaseContext",
+        "annotationCaseForm",
+        "annotationCliticContent",
+        "annotationCliticContext",
+        "annotationCliticForm",
+        "annotationCoherenceContent",
+        "annotationCoherenceContext",
+        "annotationCoherenceForm",
+        "annotationComplementationContent",
+        "annotationComplementationContext",
+        "annotationComplementationForm",
+        "annotationModalityContent",
+        "annotationModalityContext",
+        "annotationModalityForm",
+        "annotationRelativisationContent",
+        "annotationRelativisationContext",
+        "annotationRelativisationForm",
+        "annotationSubordinationContent",
+        "annotationSubordinationContext",
+        "annotationSubordinationForm",
+        "annotationTypeFormulaicity",
+        "annotationTypeReconstruction",
         "textSelection"
       ]
     },
     "findOne": {
       "include": [
+        "annotationAspectContent",
+        "annotationAspectContext",
+        "annotationAspectForm",
+        "annotationCaseContent",
+        "annotationCaseContext",
+        "annotationCaseForm",
+        "annotationCliticContent",
+        "annotationCliticContext",
+        "annotationCliticForm",
+        "annotationCoherenceContent",
+        "annotationCoherenceContext",
+        "annotationCoherenceForm",
+        "annotationComplementationContent",
+        "annotationComplementationContext",
+        "annotationComplementationForm",
+        "annotationModalityContent",
+        "annotationModalityContext",
+        "annotationModalityForm",
+        "annotationRelativisationContent",
+        "annotationRelativisationContext",
+        "annotationRelativisationForm",
+        "annotationSubordinationContent",
+        "annotationSubordinationContext",
+        "annotationSubordinationForm",
+        "annotationTypeFormulaicity",
+        "annotationTypeReconstruction",
         "textSelection"
       ]
     },
@@ -45,8 +97,7 @@
         "type": "manyToOne",
         "foreignKey": "textSelectionId",
         "displayKey": "text"
-      },
-      "hiddenInView": false
+      }
     },
     "morphoSyntacticalAnnotationId": {
       "idField": true,
@@ -58,163 +109,398 @@
       "hiddenInTable": true,
       "hiddenInForm": true,
       "creatable": false,
-      "updatable": false
+      "updatable": false,
+      "hiddenInView": true
     },
     "annotationAspectContentId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Aspect Content",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationAspectContent/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationAspectContentId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationAspectContextId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Aspect Context",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationAspectContext/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationAspectContextId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationAspectFormId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Aspect Form",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationAspectForm/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationAspectFormId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationComplementationContentId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Complementation Content",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationComplementationContent/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationComplementationContentId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationComplementationContextId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Complementation Context",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationComplementationContext/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationComplementationContextId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationComplementationFormId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Complementation Form",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationComplementationForm/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationComplementationFormId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationModalityContentId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Modality Content",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationModalityContent/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationModalityContentId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationModalityContextId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Modality Context",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationModalityContext/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationModalityContextId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationModalityForId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Modality Form",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationModalityForm/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationModalityFormId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCoherenceContentId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Coherence Content",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCoherenceContent/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCoherenceContentId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCoherenceContextId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Coherence Context",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCoherenceContext/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCoherenceContextId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCoherenceFormId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Coherence Form",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCoherenceForm/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCoherenceFormId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCliticContentId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Clitic Content",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCliticContent/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCliticContentId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCliticContextId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Clitic Context",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCliticContext/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCliticContextId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCliticFormId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Clitic Form",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCliticForm/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCliticFormId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCaseContentId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Case Content",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCaseContent/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCaseContentId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCaseContextId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Case Context",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCaseContext/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCaseContextId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCaseFormId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Case Form",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCaseForm/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCaseFormId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationSubordinationContentId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Subordination Content",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationSubordinationContent/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationSubordinationContentId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationSubordinationFormId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Subordination Form",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationSubordinationForm/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationSubordinationFormId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationSubordinationContextId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Subordination Context",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationSubordinationContext/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationSubordinationContextId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationRelativisationContentId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Relativisation Content",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationRelativisationContent/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationRelativisationContentId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationRelativisationContextId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Relativisation Context",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationRelativisationContext/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationRelativisationContextId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationRelativisationFormId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Relativisation Form",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationRelativisationForm/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationRelativisationFormId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationTypeFormulaicityId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Type Formulaicity",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationTypeFormulaicity/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationTypeFormulaicityId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationTypeReconstructionId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Type Reconstruction",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationTypeReconstruction/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationTypeReconstructionId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "created": {
       "hiddenInTable": true,
@@ -243,134 +529,290 @@
       }
     },
     "annotationAspectContent": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Aspect Content",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationAspectContent/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationAspectContentId",
+        "displayKey": "name"
+      }
     },
     "annotationAspectContext": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Aspect Context",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationAspectContext/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationAspectContextId",
+        "displayKey": "name"
+      }
     },
     "annotationAspectForm": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Aspect Form",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationAspectForm/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationAspectFormId",
+        "displayKey": "name"
+      }
     },
     "annotationCaseContent": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Case Content",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCaseContent/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCaseContentId",
+        "displayKey": "name"
+      }
     },
     "annotationCaseContext": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Case Context",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCaseContext/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCaseContextId",
+        "displayKey": "name"
+      }
     },
     "annotationCaseForm": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Case Form",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCaseForm/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCaseFormId",
+        "displayKey": "name"
+      }
     },
     "annotationCliticContent": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Clitic Content",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCliticContent/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCliticContentId",
+        "displayKey": "name"
+      }
     },
     "annotationCliticContext": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Clitic Context",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCliticContext/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCliticContextId",
+        "displayKey": "name"
+      }
     },
     "annotationCliticForm": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Clitic Form",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCliticForm/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCliticFormId",
+        "displayKey": "name"
+      }
     },
     "annotationCoherenceContent": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Coherence Content",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCoherenceContent/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCoherenceContentId",
+        "displayKey": "name"
+      }
     },
     "annotationCoherenceContext": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Coherence Context",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCoherenceContext/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCoherenceContextId",
+        "displayKey": "name"
+      }
     },
     "annotationCoherenceForm": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Coherence Form",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCoherenceForm/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCoherenceFormId",
+        "displayKey": "name"
+      }
     },
     "annotationComplementationContent": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Complementation Content",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationComplementationContent/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationComplementationContentId",
+        "displayKey": "name"
+      }
     },
     "annotationComplementationContext": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Complementation Context",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationComplementationContext/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationComplementationContextId",
+        "displayKey": "name"
+      }
     },
     "annotationComplementationForm": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Complementation Form",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationComplementationForm/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationComplementationFormId",
+        "displayKey": "name"
+      }
     },
     "annotationModalityContent": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Modality Content",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationModalityContent/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationModalityContentId",
+        "displayKey": "name"
+      }
     },
     "annotationModalityContext": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Modality Context",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationModalityContext/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationModalityContextId",
+        "displayKey": "name"
+      }
     },
     "annotationModalityForm": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Modality Form",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationModalityForm/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationModalityForId",
+        "displayKey": "name"
+      }
     },
     "annotationRelativisationContent": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Relativisation Content",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationRelativisationContent/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationRelativisationContentId",
+        "displayKey": "name"
+      }
     },
     "annotationRelativisationContext": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Relativisation Context",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationRelativisationContext/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationRelativisationContextId",
+        "displayKey": "name"
+      }
     },
     "annotationRelativisationForm": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Relativisation Form",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationRelativisationForm/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationRelativisationFormId",
+        "displayKey": "name"
+      }
     },
     "annotationSubordinationContent": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Subordination Content",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationSubordinationContent/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationSubordinationContentId",
+        "displayKey": "name"
+      }
     },
     "annotationSubordinationContext": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Subordination Context",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationSubordinationContext/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationSubordinationContextId",
+        "displayKey": "name"
+      }
     },
     "annotationSubordinationForm": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Subordination Form",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationSubordinationForm/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationSubordinationFormId",
+        "displayKey": "name"
+      }
     },
     "annotationTypeFormulaicity": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Type Formulaicity",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationTypeFormulaicity/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationTypeFormulaicityId",
+        "displayKey": "name"
+      }
     },
     "annotationTypeReconstruction": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Type Reconstruction",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationTypeReconstruction/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationTypeReconstructionId",
+        "displayKey": "name"
+      }
     }
   }
 }

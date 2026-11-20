@@ -22,11 +22,29 @@
   "operations": {
     "findAll": {
       "include": [
+        "annotationFormulaicityOrthography",
+        "annotationIdentifierOrthography",
+        "annotationPositionInWordOrthography",
+        "annotationPrescriptionOrthography",
+        "annotationProscriptionOrthography",
+        "annotationStandardFormOrthography",
+        "annotationSubtypeOrthography",
+        "annotationTypeOrthography",
+        "annotationWordclassOrthography",
         "textSelection"
       ]
     },
     "findOne": {
       "include": [
+        "annotationFormulaicityOrthography",
+        "annotationIdentifierOrthography",
+        "annotationPositionInWordOrthography",
+        "annotationPrescriptionOrthography",
+        "annotationProscriptionOrthography",
+        "annotationStandardFormOrthography",
+        "annotationSubtypeOrthography",
+        "annotationTypeOrthography",
+        "annotationWordclassOrthography",
         "textSelection"
       ]
     },
@@ -45,8 +63,7 @@
         "type": "manyToOne",
         "foreignKey": "textSelectionId",
         "displayKey": "text"
-      },
-      "hiddenInView": false
+      }
     },
     "orthographyAnnotationId": {
       "idField": true,
@@ -58,61 +75,143 @@
       "hiddenInTable": true,
       "hiddenInForm": true,
       "creatable": false,
-      "updatable": false
+      "updatable": false,
+      "hiddenInView": true
     },
     "annotationStandardFormOrthographyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Standard Form Orthography",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationStandardFormOrthography/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationStandardFormOrthographyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationTypeOrthographyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Type Orthography",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationTypeOrthography/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationTypeOrthographyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationSubtypeOrthographyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Subtype Orthography",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationSubtypeOrthography/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationSubtypeOrthographyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationWordclassOrthographyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Wordclass Orthography",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationWordclassOrthography/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationWordclassOrthographyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationFormulaicityOrthographyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Formulaicity Orthography",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationFormulaicityOrthography/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationFormulaicityOrthographyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationPrescriptionOrthographyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Prescription Orthography",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationPrescriptionOrthography/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationPrescriptionOrthographyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationProscriptionOrthographyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Proscription Orthography",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationProscriptionOrthography/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationProscriptionOrthographyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationPositionInWordOrthographyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Position In Word Orthography",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationPositionInWordOrthography/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationPositionInWordOrthographyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationIdentifierOrthographyId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Identifier Orthography",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationIdentifierOrthography/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationIdentifierOrthographyId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "created": {
       "hiddenInTable": true,
@@ -141,49 +240,103 @@
       }
     },
     "annotationFormulaicityOrthography": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Formulaicity Orthography",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationFormulaicityOrthography/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationFormulaicityOrthographyId",
+        "displayKey": "name"
+      }
     },
     "annotationIdentifierOrthography": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Identifier Orthography",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationIdentifierOrthography/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationIdentifierOrthographyId",
+        "displayKey": "name"
+      }
     },
     "annotationPositionInWordOrthography": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Position In Word Orthography",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationPositionInWordOrthography/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationPositionInWordOrthographyId",
+        "displayKey": "name"
+      }
     },
     "annotationPrescriptionOrthography": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Prescription Orthography",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationPrescriptionOrthography/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationPrescriptionOrthographyId",
+        "displayKey": "name"
+      }
     },
     "annotationProscriptionOrthography": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Proscription Orthography",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationProscriptionOrthography/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationProscriptionOrthographyId",
+        "displayKey": "name"
+      }
     },
     "annotationStandardFormOrthography": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Standard Form Orthography",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationStandardFormOrthography/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationStandardFormOrthographyId",
+        "displayKey": "name"
+      }
     },
     "annotationSubtypeOrthography": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Subtype Orthography",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationSubtypeOrthography/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationSubtypeOrthographyId",
+        "displayKey": "name"
+      }
     },
     "annotationTypeOrthography": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Type Orthography",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationTypeOrthography/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationTypeOrthographyId",
+        "displayKey": "name"
+      }
     },
     "annotationWordclassOrthography": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Wordclass Orthography",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationWordclassOrthography/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationWordclassOrthographyId",
+        "displayKey": "name"
+      }
     }
   }
 }

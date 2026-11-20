@@ -22,12 +22,28 @@
   "operations": {
     "findAll": {
       "include": [
-        "textSelection"
+        "genericTextStructure",
+        "textSelection",
+        "textStructureAnnotationSubtype",
+        "textStructureAnnotationType",
+        "textStructureAttachedTo",
+        "textStructureAttachmentType",
+        "textStructureInformationStatus",
+        "textStructureSpeechAct",
+        "textStructureStandardForm"
       ]
     },
     "findOne": {
       "include": [
-        "textSelection"
+        "genericTextStructure",
+        "textSelection",
+        "textStructureAnnotationSubtype",
+        "textStructureAnnotationType",
+        "textStructureAttachedTo",
+        "textStructureAttachmentType",
+        "textStructureInformationStatus",
+        "textStructureSpeechAct",
+        "textStructureStandardForm"
       ]
     },
     "create": true,
@@ -45,8 +61,7 @@
         "type": "manyToOne",
         "foreignKey": "textSelectionId",
         "displayKey": "text"
-      },
-      "hiddenInView": false
+      }
     },
     "genericTextStructureAnnotationId": {
       "idField": true,
@@ -56,97 +71,218 @@
     },
     "genericTextStructureId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Generic Text Structure",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/genericTextStructure/resource.json",
+          "labelKey": "label",
+          "valueKey": "genericTextStructureId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textSelectionId": {
       "hiddenInTable": true,
       "hiddenInForm": true,
       "creatable": false,
-      "updatable": false
+      "updatable": false,
+      "hiddenInView": true
     },
     "textStructureAnnotationTypeId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Annotation Type",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructureAnnotationType/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructureAnnotationTypeId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textStructureAnnotationSubtypeId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Annotation Subtype",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructureAnnotationSubtype/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructureAnnotationSubtypeId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textStructureStandardFormId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Standard Form",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructureStandardForm/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructureStandardFormId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textStructureAttachedToId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Attached To",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructureAttachedTo/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructureAttachedToId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textStructureAttachmentTypeId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Attachment Type",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructureAttachmentType/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructureAttachmentTypeId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textStructureSpeechActId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Speech Act",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructureSpeechAct/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructureSpeechActId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textStructureInformationStatusId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Information Status",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructureInformationStatus/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructureInformationStatusId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "genericTextStructure": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Generic Text Structure",
+      "displayKey": "genericTextStructurePartNumber",
+      "relation": {
+        "resource": "../genericTextStructure/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "genericTextStructureId",
+        "displayKey": "genericTextStructurePartNumber"
+      }
     },
     "textStructureAnnotationSubtype": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Annotation Subtype",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructureAnnotationSubtype/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructureAnnotationSubtypeId",
+        "displayKey": "name"
+      }
     },
     "textStructureAnnotationType": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Annotation Type",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructureAnnotationType/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructureAnnotationTypeId",
+        "displayKey": "name"
+      }
     },
     "textStructureAttachedTo": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Attached To",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructureAttachedTo/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructureAttachedToId",
+        "displayKey": "name"
+      }
     },
     "textStructureAttachmentType": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Attachment Type",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructureAttachmentType/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructureAttachmentTypeId",
+        "displayKey": "name"
+      }
     },
     "textStructureInformationStatus": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Information Status",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructureInformationStatus/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructureInformationStatusId",
+        "displayKey": "name"
+      }
     },
     "textStructureSpeechAct": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Speech Act",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructureSpeechAct/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructureSpeechActId",
+        "displayKey": "name"
+      }
     },
     "textStructureStandardForm": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Standard Form",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructureStandardForm/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructureStandardFormId",
+        "displayKey": "name"
+      }
     }
   }
 }

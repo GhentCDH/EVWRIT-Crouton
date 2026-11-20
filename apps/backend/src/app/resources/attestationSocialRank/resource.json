@@ -19,8 +19,18 @@
     "label": "Attestation ↔ Social rank"
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "include": [
+        "attestation",
+        "socialRank"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "attestation",
+        "socialRank"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -36,24 +46,45 @@
     "attestationId": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "hiddenInView": true
     },
     "socialRankId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Social Rank",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/socialRank/resource.json",
+          "labelKey": "name",
+          "valueKey": "socialRankId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "attestation": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
+      "displayKey": "attestationId",
+      "relation": {
+        "resource": "../attestation/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "attestationId",
+        "displayKey": "attestationId"
+      },
+      "hiddenInTable": true,
       "hiddenInView": true
     },
     "socialRank": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Social Rank",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../socialRank/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "socialRankId",
+        "displayKey": "name"
+      }
     }
   }
 }

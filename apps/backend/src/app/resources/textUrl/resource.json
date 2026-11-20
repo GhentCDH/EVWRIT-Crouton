@@ -19,8 +19,18 @@
     "label": "Text ↔ Url"
   },
   "operations": {
-    "findAll": true,
-    "findOne": true,
+    "findAll": {
+      "include": [
+        "text",
+        "url"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "text",
+        "url"
+      ]
+    },
     "create": true,
     "update": true,
     "patch": true,
@@ -36,24 +46,45 @@
     "textId": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "hiddenInView": true
     },
     "urlId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Url",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/url/resource.json",
+          "labelKey": "title",
+          "valueKey": "urlId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "text": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
+      "displayKey": "title",
+      "relation": {
+        "resource": "../text/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textId",
+        "displayKey": "title"
+      },
+      "hiddenInTable": true,
       "hiddenInView": true
     },
     "url": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Url",
+      "displayKey": "title",
+      "relation": {
+        "resource": "../url/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "urlId",
+        "displayKey": "title"
+      }
     }
   }
 }

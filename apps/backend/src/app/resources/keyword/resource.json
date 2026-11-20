@@ -48,7 +48,18 @@
     "textKeyword": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../textKeyword/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "keywordId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "name"
+    ]
   }
 }

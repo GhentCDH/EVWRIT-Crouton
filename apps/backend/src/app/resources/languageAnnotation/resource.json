@@ -22,11 +22,41 @@
   "operations": {
     "findAll": {
       "include": [
+        "annotationBigraphismComments",
+        "annotationBigraphismDomain",
+        "annotationBigraphismFormulaicity",
+        "annotationBigraphismRank",
+        "annotationBigraphismType",
+        "annotationCodeswitchingComments",
+        "annotationCodeswitchingDomain",
+        "annotationCodeswitchingFormulaicity",
+        "annotationCodeswitchingRank",
+        "annotationCodeswitchingType",
+        "annotationOtherComments",
+        "annotationOtherDomain",
+        "annotationOtherFormulaicity",
+        "annotationOtherRank",
+        "annotationOtherType",
         "textSelection"
       ]
     },
     "findOne": {
       "include": [
+        "annotationBigraphismComments",
+        "annotationBigraphismDomain",
+        "annotationBigraphismFormulaicity",
+        "annotationBigraphismRank",
+        "annotationBigraphismType",
+        "annotationCodeswitchingComments",
+        "annotationCodeswitchingDomain",
+        "annotationCodeswitchingFormulaicity",
+        "annotationCodeswitchingRank",
+        "annotationCodeswitchingType",
+        "annotationOtherComments",
+        "annotationOtherDomain",
+        "annotationOtherFormulaicity",
+        "annotationOtherRank",
+        "annotationOtherType",
         "textSelection"
       ]
     },
@@ -45,8 +75,7 @@
         "type": "manyToOne",
         "foreignKey": "textSelectionId",
         "displayKey": "text"
-      },
-      "hiddenInView": false
+      }
     },
     "languageAnnotationId": {
       "idField": true,
@@ -58,97 +87,233 @@
       "hiddenInTable": true,
       "hiddenInForm": true,
       "creatable": false,
-      "updatable": false
+      "updatable": false,
+      "hiddenInView": true
     },
     "annotationBigraphismCommentsId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Bigraphism Comments",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationBigraphismComments/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationBigraphismCommentsId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationBigraphismDomainId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Bigraphism Domain",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationBigraphismDomain/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationBigraphismDomainId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationBigraphismFormulaicityId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Bigraphism Formulaicity",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationBigraphismFormulaicity/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationBigraphismFormulaicityId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationBigraphismRankId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Bigraphism Rank",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationBigraphismRank/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationBigraphismRankId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationBigraphismTypeId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Bigraphism Type",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationBigraphismType/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationBigraphismTypeId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCodeswitchingCommentsId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Codeswitching Comments",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCodeswitchingComments/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCodeswitchingCommentsId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCodeswitchingDomainId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Codeswitching Domain",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCodeswitchingDomain/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCodeswitchingDomainId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCodeswitchingFormulaicityId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Codeswitching Formulaicity",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCodeswitchingFormulaicity/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCodeswitchingFormulaicityId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCodeswitchingRankId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Codeswitching Rank",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCodeswitchingRank/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCodeswitchingRankId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationCodeswitchingTypeId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Codeswitching Type",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationCodeswitchingType/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationCodeswitchingTypeId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationOtherCommentsId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Other Comments",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationOtherComments/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationOtherCommentsId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationOtherDomainId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Other Domain",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationOtherDomain/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationOtherDomainId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationOtherFormulaicityId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Other Formulaicity",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationOtherFormulaicity/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationOtherFormulaicityId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationOtherRankId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Other Rank",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationOtherRank/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationOtherRankId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "annotationOtherTypeId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Annotation Other Type",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/annotationOtherType/resource.json",
+          "labelKey": "name",
+          "valueKey": "annotationOtherTypeId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "created": {
       "hiddenInTable": true,
@@ -177,79 +342,169 @@
       }
     },
     "annotationBigraphismComments": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Bigraphism Comments",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationBigraphismComments/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationBigraphismCommentsId",
+        "displayKey": "name"
+      }
     },
     "annotationBigraphismDomain": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Bigraphism Domain",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationBigraphismDomain/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationBigraphismDomainId",
+        "displayKey": "name"
+      }
     },
     "annotationBigraphismFormulaicity": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Bigraphism Formulaicity",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationBigraphismFormulaicity/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationBigraphismFormulaicityId",
+        "displayKey": "name"
+      }
     },
     "annotationBigraphismRank": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Bigraphism Rank",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationBigraphismRank/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationBigraphismRankId",
+        "displayKey": "name"
+      }
     },
     "annotationBigraphismType": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Bigraphism Type",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationBigraphismType/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationBigraphismTypeId",
+        "displayKey": "name"
+      }
     },
     "annotationCodeswitchingComments": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Codeswitching Comments",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCodeswitchingComments/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCodeswitchingCommentsId",
+        "displayKey": "name"
+      }
     },
     "annotationCodeswitchingDomain": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Codeswitching Domain",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCodeswitchingDomain/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCodeswitchingDomainId",
+        "displayKey": "name"
+      }
     },
     "annotationCodeswitchingFormulaicity": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Codeswitching Formulaicity",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCodeswitchingFormulaicity/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCodeswitchingFormulaicityId",
+        "displayKey": "name"
+      }
     },
     "annotationCodeswitchingRank": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Codeswitching Rank",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCodeswitchingRank/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCodeswitchingRankId",
+        "displayKey": "name"
+      }
     },
     "annotationCodeswitchingType": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Codeswitching Type",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationCodeswitchingType/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationCodeswitchingTypeId",
+        "displayKey": "name"
+      }
     },
     "annotationOtherComments": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Other Comments",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationOtherComments/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationOtherCommentsId",
+        "displayKey": "name"
+      }
     },
     "annotationOtherDomain": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Other Domain",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationOtherDomain/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationOtherDomainId",
+        "displayKey": "name"
+      }
     },
     "annotationOtherFormulaicity": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Other Formulaicity",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationOtherFormulaicity/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationOtherFormulaicityId",
+        "displayKey": "name"
+      }
     },
     "annotationOtherRank": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Other Rank",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationOtherRank/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationOtherRankId",
+        "displayKey": "name"
+      }
     },
     "annotationOtherType": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Annotation Other Type",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../annotationOtherType/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "annotationOtherTypeId",
+        "displayKey": "name"
+      }
     }
   }
 }

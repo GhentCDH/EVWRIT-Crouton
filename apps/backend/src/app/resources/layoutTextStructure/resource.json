@@ -22,12 +22,36 @@
   "operations": {
     "findAll": {
       "include": [
-        "textSelection"
+        "layoutTextStructurePart",
+        "textSelection",
+        "textStructureAlignment",
+        "textStructureIndentation",
+        "textStructureLectionalSigns",
+        "textStructureLineation",
+        "textStructureOrientation",
+        "textStructurePagination",
+        "textStructureSeparation",
+        "textStructureSpacing"
+      ],
+      "search": [
+        "comment"
+      ],
+      "filter": [
+        "comment"
       ]
     },
     "findOne": {
       "include": [
-        "textSelection"
+        "layoutTextStructurePart",
+        "textSelection",
+        "textStructureAlignment",
+        "textStructureIndentation",
+        "textStructureLectionalSigns",
+        "textStructureLineation",
+        "textStructureOrientation",
+        "textStructurePagination",
+        "textStructureSeparation",
+        "textStructureSpacing"
       ]
     },
     "create": true,
@@ -45,8 +69,7 @@
         "type": "manyToOne",
         "foreignKey": "textSelectionId",
         "displayKey": "text"
-      },
-      "hiddenInView": false
+      }
     },
     "layoutTextStructureId": {
       "idField": true,
@@ -58,13 +81,23 @@
       "hiddenInTable": true,
       "hiddenInForm": true,
       "creatable": false,
-      "updatable": false
+      "updatable": false,
+      "hiddenInView": true
     },
     "layoutTextStructurePartId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Layout Text Structure Part",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/layoutTextStructurePart/resource.json",
+          "labelKey": "name",
+          "valueKey": "layoutTextStructurePartId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "layoutTextStructurePartNumber": {
       "fieldInput": {
@@ -73,51 +106,123 @@
     },
     "textStructureSpacingId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Spacing",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructureSpacing/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructureSpacingId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textStructureSeparationId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Separation",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructureSeparation/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructureSeparationId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textStructureOrientationId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Orientation",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructureOrientation/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructureOrientationId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textStructureAlignmentId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Alignment",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructureAlignment/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructureAlignmentId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textStructureIndentationId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Indentation",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructureIndentation/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructureIndentationId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textStructureLectionalSignsId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Lectional Signs",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructureLectionalSigns/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructureLectionalSignsId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textStructureLineationId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Lineation",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructureLineation/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructureLineationId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "textStructurePaginationId": {
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "creatable": false,
-      "updatable": false
+      "label": "Text Structure Pagination",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/textStructurePagination/resource.json",
+          "labelKey": "name",
+          "valueKey": "textStructurePaginationId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
     },
     "comment": {
       "fieldInput": {
@@ -130,54 +235,119 @@
       }
     },
     "layoutTextStructurePart": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Layout Text Structure Part",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../layoutTextStructurePart/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "layoutTextStructurePartId",
+        "displayKey": "name"
+      }
     },
     "textStructureAlignment": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Alignment",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructureAlignment/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructureAlignmentId",
+        "displayKey": "name"
+      }
     },
     "textStructureIndentation": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Indentation",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructureIndentation/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructureIndentationId",
+        "displayKey": "name"
+      }
     },
     "textStructureLectionalSigns": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Lectional Signs",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructureLectionalSigns/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructureLectionalSignsId",
+        "displayKey": "name"
+      }
     },
     "textStructureLineation": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Lineation",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructureLineation/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructureLineationId",
+        "displayKey": "name"
+      }
     },
     "textStructureOrientation": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Orientation",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructureOrientation/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructureOrientationId",
+        "displayKey": "name"
+      }
     },
     "textStructurePagination": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Pagination",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructurePagination/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructurePaginationId",
+        "displayKey": "name"
+      }
     },
     "textStructureSeparation": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Separation",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructureSeparation/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructureSeparationId",
+        "displayKey": "name"
+      }
     },
     "textStructureSpacing": {
-      "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "label": "Text Structure Spacing",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../textStructureSpacing/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "textStructureSpacingId",
+        "displayKey": "name"
+      }
     },
     "layoutTextStructureAnnotation": {
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "relation": {
+        "resource": "../layoutTextStructureAnnotation/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "layoutTextStructureId",
+        "embed": false
+      }
     }
+  },
+  "lookup": {
+    "labels": [
+      "layoutTextStructurePartNumber"
+    ]
   }
 }
