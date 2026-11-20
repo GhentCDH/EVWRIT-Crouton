@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "TextImage"
   },
-  "title": "Text image",
+  "title": "Images",
   "sidebar": {
     "hide": false,
     "group": "links",

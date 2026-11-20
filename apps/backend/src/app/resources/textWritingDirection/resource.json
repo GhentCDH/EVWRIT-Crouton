@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "TextWritingDirection"
   },
-  "title": "Text writing direction",
+  "title": "Writing direction",
   "sidebar": {
     "hide": false,
     "group": "links",

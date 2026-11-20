@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "Level"
   },
-  "title": "Level",
+  "title": "Levels",
   "sidebar": {
     "hide": false,
     "group": "texts",
@@ -36,6 +36,14 @@
     },
     "findOne": {
       "include": [
+        "attestation",
+        "genericTextStructure",
+        "levelAgentiveRole",
+        "levelCommunicativeGoal",
+        "levelGreekLatin",
+        "levelLevelCategory",
+        "levelObject",
+        "levelProductionStage",
         "text"
       ]
     },
@@ -81,25 +89,33 @@
       "label": "Attested in text"
     },
     "attestation": {
+      "label": "People (attestations)",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../attestation/resource.json",
         "type": "oneToMany",
-        "foreignKey": "levelId",
-        "embed": false
+        "foreignKey": "levelId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "genericTextStructure": {
+      "label": "Generic structure",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../genericTextStructure/resource.json",
         "type": "oneToMany",
-        "foreignKey": "levelId",
-        "embed": false
+        "foreignKey": "levelId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "text": {
@@ -114,69 +130,93 @@
       }
     },
     "levelAgentiveRole": {
+      "label": "Agentive role",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../levelAgentiveRole/resource.json",
         "type": "oneToMany",
-        "foreignKey": "levelId",
-        "embed": false
+        "foreignKey": "levelId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "levelCommunicativeGoal": {
+      "label": "Communicative goal",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../levelCommunicativeGoal/resource.json",
         "type": "oneToMany",
-        "foreignKey": "levelId",
-        "embed": false
+        "foreignKey": "levelId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "levelGreekLatin": {
+      "label": "Ancient label",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../levelGreekLatin/resource.json",
         "type": "oneToMany",
-        "foreignKey": "levelId",
-        "embed": false
+        "foreignKey": "levelId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "levelLevelCategory": {
+      "label": "Text type",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../levelLevelCategory/resource.json",
         "type": "oneToMany",
-        "foreignKey": "levelId",
-        "embed": false
+        "foreignKey": "levelId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "levelObject": {
+      "label": "Objects",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../levelObject/resource.json",
         "type": "oneToMany",
-        "foreignKey": "levelId",
-        "embed": false
+        "foreignKey": "levelId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     },
     "levelProductionStage": {
+      "label": "Production stage",
       "hiddenInTable": true,
-      "hiddenInForm": true,
-      "hiddenInView": true,
       "relation": {
         "resource": "../levelProductionStage/resource.json",
         "type": "oneToMany",
-        "foreignKey": "levelId",
-        "embed": false
+        "foreignKey": "levelId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
       }
     }
   },
@@ -184,5 +224,153 @@
     "labels": [
       "attestedInText"
     ]
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "levelId",
+              "readonly": true,
+              "colspan": 2
+            },
+            {
+              "id": "textId",
+              "colspan": 5
+            },
+            {
+              "id": "number",
+              "colspan": 2
+            },
+            {
+              "id": "attestedInText",
+              "colspan": 3
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Text type & ancient label",
+          "items": [
+            "levelLevelCategory",
+            "levelGreekLatin"
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Communication",
+          "items": [
+            "levelCommunicativeGoal",
+            "levelAgentiveRole",
+            "levelProductionStage",
+            "levelObject"
+          ]
+        },
+        {
+          "type": "group",
+          "title": "People",
+          "items": [
+            "attestation"
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Generic structure",
+          "items": [
+            "genericTextStructure"
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "levelId",
+              "colspan": 2
+            },
+            {
+              "id": "text",
+              "colspan": 5
+            },
+            {
+              "id": "number",
+              "colspan": 2
+            },
+            {
+              "id": "attestedInText",
+              "colspan": 3
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Text type & ancient label",
+          "items": [
+            "levelLevelCategory",
+            "levelGreekLatin"
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Communication",
+          "items": [
+            "levelCommunicativeGoal",
+            "levelAgentiveRole",
+            "levelProductionStage",
+            "levelObject"
+          ]
+        },
+        {
+          "type": "group",
+          "title": "People",
+          "items": [
+            "attestation"
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Generic structure",
+          "items": [
+            "genericTextStructure"
+          ]
+        }
+      ]
+    },
+    "table": {
+      "pageSize": 50,
+      "pageSizes": [
+        20,
+        50,
+        100
+      ],
+      "density": "compact",
+      "rowClick": "edit",
+      "items": [
+        {
+          "id": "text"
+        },
+        {
+          "id": "number",
+          "sortable": true,
+          "width": "xs"
+        },
+        {
+          "id": "attestedInText",
+          "sortable": true,
+          "width": "md"
+        }
+      ]
+    }
   }
 }

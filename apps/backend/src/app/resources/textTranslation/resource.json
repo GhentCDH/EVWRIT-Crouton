@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "TextTranslation"
   },
-  "title": "Text translation",
+  "title": "Translation",
   "sidebar": {
     "hide": false,
     "group": "records",

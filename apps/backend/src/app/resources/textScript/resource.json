@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "TextScript"
   },
-  "title": "Text script",
+  "title": "Scripts",
   "sidebar": {
     "hide": false,
     "group": "links",

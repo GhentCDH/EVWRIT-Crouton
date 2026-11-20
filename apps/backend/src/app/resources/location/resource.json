@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "Location"
   },
-  "title": "Location",
+  "title": "Locations",
   "sidebar": {
     "hide": false,
     "group": "places",

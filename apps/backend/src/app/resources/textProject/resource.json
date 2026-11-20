@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "TextProject"
   },
-  "title": "Text project",
+  "title": "Projects",
   "sidebar": {
     "hide": false,
     "group": "links",

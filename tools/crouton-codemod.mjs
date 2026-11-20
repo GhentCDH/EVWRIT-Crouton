@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parsePrisma, scalars } from './prisma-model.mjs';
 import { LABELS, DEFAULT_LABEL, KEEP_HIDDEN_FK, SUBTABLES } from './codemod-config.mjs';
-import { LAYOUTS, COLUMN_LABELS, COLUMN_PROPS } from './layouts.mjs';
+import { LAYOUTS, COLUMN_LABELS, COLUMN_PROPS, TITLES } from './layouts.mjs';
 
 const RES = 'apps/backend/src/app/resources';
 const args = new Set(process.argv.slice(2));
@@ -234,7 +234,8 @@ const layouts = () => {
     const L = LAYOUTS[j.name];
     const labels = COLUMN_LABELS[j.name];
     const props = COLUMN_PROPS[j.name];
-    if (!L && !labels && !props) continue;
+    if (!L && !labels && !props && !TITLES[j.name]) continue;
+    if (TITLES[j.name]) j.title = TITLES[j.name];
     for (const [col, extra] of Object.entries(props ?? {})) {
       if (!j.columns?.[col]) continue;
       const cur = j.columns[col];

@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "AncientPerson"
   },
-  "title": "Ancient person",
+  "title": "Ancient persons",
   "sidebar": {
     "hide": false,
     "group": "people",

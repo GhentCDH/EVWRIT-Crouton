@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "TextPreservationState"
   },
-  "title": "Text preservation state",
+  "title": "Preservation state",
   "sidebar": {
     "hide": false,
     "group": "links",

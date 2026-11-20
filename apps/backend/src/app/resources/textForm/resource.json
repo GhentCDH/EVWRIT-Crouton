@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "TextForm"
   },
-  "title": "Text form",
+  "title": "Form",
   "sidebar": {
     "hide": false,
     "group": "links",

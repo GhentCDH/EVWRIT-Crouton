@@ -29,6 +29,18 @@ export const COLUMN_PROPS = {
   },
 };
 
+// Resource titles (shown as sub-table headings and dialog titles).
+export const TITLES = {
+  levelLevelCategory: 'Text type', levelGreekLatin: 'Ancient label', levelCommunicativeGoal: 'Communicative goal',
+  levelAgentiveRole: 'Agentive role', levelProductionStage: 'Production stage', levelObject: 'Objects',
+  textKeyword: 'Keywords', textProject: 'Projects', textLocation: 'Places', textLanguage: 'Languages', textScript: 'Scripts',
+  textSocialDistance: 'Social distance', textCollaborator: 'Collaborators', textMaterial: 'Material', textForm: 'Form',
+  textWritingDirection: 'Writing direction', textPreservationState: 'Preservation state', textImage: 'Images', textUrl: 'Links',
+  textTranslation: 'Translation', textFlags: 'Flags', locationRegion: 'Regions',
+  attestationRole: 'Roles', attestationOccupation: 'Occupations', attestationSocialRank: 'Social rank', attestationHonorificEpithet: 'Honorific epithets',
+  attestation: 'Attestations', level: 'Levels', ancientPerson: 'Ancient persons', location: 'Locations', text: 'Texts',
+};
+
 export const COLUMN_LABELS = {
   ancientPerson: { ancientPersonId: 'ID', tmId: 'TM ID', gender: 'Gender', genderId: 'Gender' },
   attestation: { attestationId: 'ID', ancientPerson: 'Person', ancientPersonId: 'Person', level: 'Level', levelId: 'Level',
@@ -41,7 +53,8 @@ export const COLUMN_LABELS = {
     marginFiller: 'Margin filler', marginFillerId: 'Margin filler', marginWriting: 'Writing in margin', marginWritingId: 'Writing in margin', drawing: 'Drawing', drawingId: 'Drawing',
     text: 'Text (edition)', textLemmas: 'Lemmas', textScrubbed: 'Text (scrubbed)', textEdited: 'Text (edited)', isRecto: 'Recto', isVerso: 'Verso', isTransversaCharta: 'Transversa charta' },
   textTranslation: { text: 'Translation', isoLanguageId: 'Language (ISO)' },
-  level: { levelId: 'ID', number: 'Level', attestedInText: 'Attested in text' },
+  level: { levelId: 'ID', number: 'Level', attestedInText: 'Attested in text', text: 'Text', textId: 'Text' },
+  levelProductionStage: { isUncertain: 'Uncertain' },
   location: { locationId: 'ID', tmId: 'TM ID', locationType: 'Default type', defaultLocationTypeId: 'Default type' },
   textLocation: { isWritten: 'Written', isFound: 'Found', isUncertain: 'Uncertain' },
   archive: { archiveId: 'ID' }, project: { projectId: 'ID' }, collaborator: { collaboratorId: 'ID' }, url: { urlId: 'ID', url: 'URL' },
@@ -128,6 +141,26 @@ export const LAYOUTS = {
       table: table([s('textId', 'xs'), s('tmId', 'xs'), sort('title'), { id: 'era', width: 'md' }, s('yearBegin', 'xs'), s('yearEnd', 'xs')]),
     };
   })(),
+  level: {
+    form: { container: page, items: [
+      grid(ro('levelId'), c('textId', 5), c('number', 2), c('attestedInText', 3)),
+      group('Text type & ancient label', 'levelLevelCategory', 'levelGreekLatin'),
+      group('Communication', 'levelCommunicativeGoal', 'levelAgentiveRole', 'levelProductionStage', 'levelObject'),
+      group('People', 'attestation'),
+      { type: 'collapse', title: 'Generic structure', items: ['genericTextStructure'] },
+    ] },
+    view: { container: page, items: [
+      grid(c('levelId', 2), c('text', 5), c('number', 2), c('attestedInText', 3)),
+      group('Text type & ancient label', 'levelLevelCategory', 'levelGreekLatin'),
+      group('Communication', 'levelCommunicativeGoal', 'levelAgentiveRole', 'levelProductionStage', 'levelObject'),
+      group('People', 'attestation'),
+      { type: 'collapse', title: 'Generic structure', items: ['genericTextStructure'] },
+    ] },
+    table: table([{ id: 'text' }, s('number', 'xs'), s('attestedInText', 'md')]),
+  },
+  levelLevelCategory: linkTable('levelCategory'), levelCommunicativeGoal: linkTable('communicativeGoal'),
+  levelAgentiveRole: linkTable('agentiveRole'), levelGreekLatin: linkTable('greekLatin'),
+  levelProductionStage: linkTable('productionStage', 'isUncertain'), levelObject: linkTable('object', 'amount', 'action'),
   textLanguage: linkTable('language'), textScript: linkTable('script'), textSocialDistance: linkTable('socialDistance'),
   textMaterial: linkTable('material'), textForm: linkTable('form'), textWritingDirection: linkTable('writingDirection'),
   textPreservationState: linkTable('preservationState'), textImage: linkTable('image'),

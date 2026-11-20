@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "LevelProductionStage"
   },
-  "title": "Level production stage",
+  "title": "Production stage",
   "sidebar": {
     "hide": false,
     "group": "links",
@@ -68,7 +68,8 @@
         "type": "boolean",
         "defaultValue": false
       },
-      "type": "boolean"
+      "type": "boolean",
+      "label": "Uncertain"
     },
     "level": {
       "hiddenInForm": true,
@@ -90,6 +91,19 @@
         "foreignKey": "productionStageId",
         "displayKey": "name"
       }
+    }
+  },
+  "layout": {
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "productionStage"
+        },
+        {
+          "id": "isUncertain"
+        }
+      ]
     }
   }
 }

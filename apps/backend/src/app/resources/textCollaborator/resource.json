@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "TextCollaborator"
   },
-  "title": "Text collaborator",
+  "title": "Collaborators",
   "sidebar": {
     "hide": false,
     "group": "links",

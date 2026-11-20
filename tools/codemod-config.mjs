@@ -49,6 +49,11 @@ export const SUBTABLES = {
     textMaterial: 'Material', textForm: 'Form', textWritingDirection: 'Writing direction', textPreservationState: 'Preservation state',
     textImage: 'Images', textUrl: 'Links', textTranslation: 'Translation', textFlags: 'Flags',
   },
+  level: {
+    levelLevelCategory: 'Text type', levelCommunicativeGoal: 'Communicative goal', levelAgentiveRole: 'Agentive role',
+    levelGreekLatin: 'Ancient label', levelProductionStage: 'Production stage', levelObject: 'Objects',
+    attestation: 'People (attestations)', genericTextStructure: 'Generic structure',
+  },
   location: { locationRegion: 'Regions', textLocation: 'Texts (written / found here)' },
   region: { locationRegion: 'Locations' },
   archive: { text: 'Texts' },

@@ -155,16 +155,16 @@ Files: `R/ancientPerson`, `R/attestation`, `R/attestation{Role,Occupation,Social
 
 ## Phase 6 — Level & socio-pragmatics (needs 4)
 Files: `R/level`, `R/level{LevelCategory,CommunicativeGoal,AgentiveRole,GreekLatin,ProductionStage,Object}`
-- [ ] 6.1 Level form:
+- [x] 6.1 Level form:
   - Level: text, number, attested
   - Text type: level_category sub-table
   - Communication: goal, Greek/Latin label, agentive role, production stage + uncertain, object
   - id hook
 
   — verify: `level__communicative_goal` in psql
-- [ ] 6.2 People section: attestation sub-table; "add" opens the Phase 4 form with the level prefilled. — verify: add/remove; `attestation.level_id`
-- [ ] 6.3 Levels sub-table on the Text view (column JSON handed to Phase 5). — verify: Text → Level → edit → back
-- [ ] 6.4 Level label `title · L{n}`. — verify: the attestation picker shows it
+- [x] 6.2 People section: attestation sub-table; "add" opens the Phase 4 form with the level prefilled. — verify: add/remove; `attestation.level_id`
+- [x] 6.3 Levels sub-table on the Text view (column JSON handed to Phase 5). — verify: Text → Level → edit → back
+- [x] 6.4 Level label `title · L{n}`. — verify: the attestation picker shows it
 
 ## Phase 7 — Annotations in context (7a/7b can run after Phase 1; 7c needs 0.9)
 - [ ] 7a.1 `apps/backend/src/app/shared/anchor.ts` `locate(text, sel)` → exact / relocated / lineRange / unanchored, plus lines before / span / after:
@@ -296,3 +296,4 @@ Files: `R/handshiftAnnotation`
   - Create: "ZZ test text" → POST /api/text 201, textId 350761 = max 350760 + 1, derived fields '' → deleted via UI (0 left, 17 texts).
   - Edition text is editable on create and locked afterwards (`disabledWhen: {field:'textId', exists:true}`) because annotation offsets depend on it. Derived NOT NULL fields (lemmas/edited/scrubbed/apparatus) default to ' ' in the form (crouton adds minLength 1 to non-null strings and hides the error in collapsed sections) and the text hook stores '' (create only; updates never fill missing fields).
   - Codemod: explicit `type` for every non-FK Int/Float/Boolean column (sub-resource schemas otherwise typed them "string"/minLength 1 → Save never enabled); booleans default to the DB default (or null). COLUMN_PROPS in layouts.mjs for column data rules.
+- Phase 6 Level page: ID / Text (picker) / Level number / Attested in text; groups Text type & ancient label (level category "ADMINISTRATION › Petition › Petition", Greek/Latin label), Communication (communicative goal, agentive role "Citizen (writing to official) (Subordinate …)", production stage + uncertain, objects + amount/action), People (attestations sub-table, add creates an attestation under the level), collapse Generic structure. Text page has the Levels sub-table (6.3). Level label "title · L{n}" (6.4) in all pickers/chips; level pickers search by text title. Verified on level 694: added "thanking someone" → psql row 6313; deleted → only "making a request" left. Friendly resource titles for link/concept resources (TITLES in layouts.mjs) → sub-table headings/dialogs "Communicative goal", "Text type", "Keywords", …

@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "TextSocialDistance"
   },
-  "title": "Text social distance",
+  "title": "Social distance",
   "sidebar": {
     "hide": false,
     "group": "links",

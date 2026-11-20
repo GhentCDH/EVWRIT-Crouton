@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "TextUrl"
   },
-  "title": "Text url",
+  "title": "Links",
   "sidebar": {
     "hide": false,
     "group": "links",

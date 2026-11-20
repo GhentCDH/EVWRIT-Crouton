@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "TextFlags"
   },
-  "title": "Text flags",
+  "title": "Flags",
   "sidebar": {
     "hide": false,
     "group": "records",

@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "TextLanguage"
   },
-  "title": "Text language",
+  "title": "Languages",
   "sidebar": {
     "hide": false,
     "group": "links",

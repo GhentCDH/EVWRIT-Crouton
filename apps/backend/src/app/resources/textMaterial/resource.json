@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "TextMaterial"
   },
-  "title": "Text material",
+  "title": "Material",
   "sidebar": {
     "hide": false,
     "group": "links",

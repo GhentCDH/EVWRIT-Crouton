@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "LevelLevelCategory"
   },
-  "title": "Level level category",
+  "title": "Text type",
   "sidebar": {
     "hide": false,
     "group": "links",
@@ -83,6 +83,16 @@
         "foreignKey": "levelId",
         "displayKey": "label"
       }
+    }
+  },
+  "layout": {
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "levelCategory"
+        }
+      ]
     }
   }
 }

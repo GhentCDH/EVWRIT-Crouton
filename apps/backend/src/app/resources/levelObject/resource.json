@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "LevelObject"
   },
-  "title": "Level object",
+  "title": "Objects",
   "sidebar": {
     "hide": false,
     "group": "links",
@@ -93,6 +93,22 @@
         "foreignKey": "objectId",
         "displayKey": "name"
       }
+    }
+  },
+  "layout": {
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "object"
+        },
+        {
+          "id": "amount"
+        },
+        {
+          "id": "action"
+        }
+      ]
     }
   }
 }

@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "LevelCommunicativeGoal"
   },
-  "title": "Level communicative goal",
+  "title": "Communicative goal",
   "sidebar": {
     "hide": false,
     "group": "links",
@@ -83,6 +83,16 @@
         "foreignKey": "levelId",
         "displayKey": "label"
       }
+    }
+  },
+  "layout": {
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "communicativeGoal"
+        }
+      ]
     }
   }
 }

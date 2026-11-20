@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "LevelGreekLatin"
   },
-  "title": "Level greek latin",
+  "title": "Ancient label",
   "sidebar": {
     "hide": false,
     "group": "links",
@@ -83,6 +83,16 @@
         "foreignKey": "levelId",
         "displayKey": "label"
       }
+    }
+  },
+  "layout": {
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "greekLatin"
+        }
+      ]
     }
   }
 }

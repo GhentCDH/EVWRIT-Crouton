@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "AttestationRole"
   },
-  "title": "Attestation role",
+  "title": "Roles",
   "sidebar": {
     "hide": false,
     "group": "links",

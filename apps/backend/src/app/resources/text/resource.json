@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "Text"
   },
-  "title": "Text",
+  "title": "Texts",
   "sidebar": {
     "hide": false,
     "group": "texts",

@@ -12,7 +12,7 @@
   "openapi": {
     "tag": "AttestationHonorificEpithet"
   },
-  "title": "Attestation honorific epithet",
+  "title": "Honorific epithets",
   "sidebar": {
     "hide": false,
     "group": "links",
