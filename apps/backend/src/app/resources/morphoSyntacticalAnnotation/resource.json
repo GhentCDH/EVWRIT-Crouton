@@ -525,8 +525,29 @@
     },
     "revisionStatus": {
       "fieldInput": {
-        "type": "string"
-      }
+        "type": "select",
+        "options": {
+          "labelKey": "label",
+          "valueKey": "value",
+          "storeValue": true,
+          "clearable": true,
+          "options": [
+            {
+              "label": "in progress",
+              "value": "in progress"
+            },
+            {
+              "label": "done",
+              "value": "done"
+            },
+            {
+              "label": "? (delete)",
+              "value": "? (delete)"
+            }
+          ]
+        }
+      },
+      "label": "Revision status"
     },
     "annotationAspectContent": {
       "hiddenInForm": true,
@@ -813,6 +834,510 @@
         "foreignKey": "annotationTypeReconstructionId",
         "displayKey": "name"
       }
+    }
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "group",
+          "title": "Coherence",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationCoherenceContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCoherenceContextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCoherenceFormId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Complementation",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationComplementationContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationComplementationContextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationComplementationFormId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Subordination",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationSubordinationContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationSubordinationFormId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationSubordinationContextId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Relativisation",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationRelativisationContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationRelativisationContextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationRelativisationFormId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Modality",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationModalityContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationModalityContextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationModalityForId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Aspect",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationAspectContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationAspectContextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationAspectFormId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Case",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationCaseContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCaseContextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCaseFormId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Clitic",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationCliticContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCliticContextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCliticFormId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Type",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationTypeFormulaicityId",
+                  "colspan": 6
+                },
+                {
+                  "id": "annotationTypeReconstructionId",
+                  "colspan": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Review",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "revisionStatus",
+                  "colspan": 4
+                },
+                {
+                  "id": "created",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "createdBy",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modified",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modifiedBy",
+                  "readonly": true,
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "textSelection",
+              "colspan": 12,
+              "label": "Selected text"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Coherence",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationCoherenceContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCoherenceContextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCoherenceFormId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Complementation",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationComplementationContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationComplementationContextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationComplementationFormId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Subordination",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationSubordinationContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationSubordinationFormId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationSubordinationContextId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Relativisation",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationRelativisationContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationRelativisationContextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationRelativisationFormId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Modality",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationModalityContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationModalityContextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationModalityForId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Aspect",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationAspectContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationAspectContextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationAspectFormId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Case",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationCaseContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCaseContextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCaseFormId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Clitic",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationCliticContentId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCliticContextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCliticFormId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Type",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationTypeFormulaicityId",
+                  "colspan": 6
+                },
+                {
+                  "id": "annotationTypeReconstructionId",
+                  "colspan": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Review",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "revisionStatus",
+                  "colspan": 4
+                },
+                {
+                  "id": "created",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "createdBy",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modified",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modifiedBy",
+                  "readonly": true,
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   }
 }

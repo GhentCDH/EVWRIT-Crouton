@@ -175,15 +175,15 @@ Files: `R/level`, `R/level{LevelCategory,CommunicativeGoal,AgentiveRole,GreekLat
   — verify: `X pnpm exec tsx --test …/anchor.spec.ts` on synthetic fixtures (exact, multi-line prefixes, off-by-one, re-edited, handshift, missing lines)
 - [x] 7a.2 Read-only anchor report over all selections. — verify: the counts sum to `count(*) text_selection`; figures in Log
 - [x] 7a.3 Extend `R/annotatedText/repository.ts` findOne: per annotation, return the kind, its edit resource and id, anchor, context lines, revision status, and generic attribute chips built from the Prisma DMMF relations. — verify: `curl localhost:4200/api/annotatedText/<id>` contains `context`, `anchor` and `chips`
-- [ ] 7b.1 Per-kind forms (parallel subagents allowed). Each has a read-only Selection header + Review (revision status, created/modified):
+- [x] 7b.1 Per-kind forms (parallel subagents allowed). Each has a read-only Selection header + Review (revision status, created/modified):
   - typography (sections)
   - morpho-syntax (one collapse per category, each a form/content/context grid)
   - orthography / lexis / morphology
   - language (codeswitching / bigraphism / other)
 
   — verify per kind: edit one vocab on `min(id)`, the FK changes in psql (lexis/morphology have no rows, so check the form renders only)
-- [ ] 7b.2 Annotation revision status (a string) as a select from the `revision_status` names, or an enum. — verify: psql
-- [ ] 7c.1 `F/components/AnnotationContextList.vue`:
+- [x] 7b.2 Annotation revision status (a string) as a select from the `revision_status` names, or an enum. — verify: psql
+- [x] 7c.1 `F/components/AnnotationContextList.vue`:
   - previous line / span lines / next line with line numbers
   - the span highlighted in the QAS palette (typography red, orthography orange, language blue, syntax green, lexis pink, morphology brown, hands purple)
   - chips
@@ -192,8 +192,8 @@ Files: `R/level`, `R/level{LevelCategory,CommunicativeGoal,AgentiveRole,GreekLat
   - an anchor badge with the stored vs found text
 
   — verify: every annotation shown once; an unanchored id from 7a.2 shows the badge
-- [ ] 7c.2 Edit in place: the per-kind form opens in a modal (or a page with a return link); after saving, refetch the chips; clicking a span in the viewer scrolls to its list item. — verify: edit a morpho-syntax attribute; the chip updates and psql confirms
-- [ ] 7c.3 Workbench = annotatedText view (viewer + list), reachable in one click from the Text view. — verify: navigate there
+- [x] 7c.2 Edit in place: the per-kind form opens in a modal (or a page with a return link); after saving, refetch the chips; clicking a span in the viewer scrolls to its list item. — verify: edit a morpho-syntax attribute; the chip updates and psql confirms
+- [x] 7c.3 Workbench = annotatedText view (viewer + list), reachable in one click from the Text view. — verify: navigate there
 
 ## Phase 8 — Text structure (needs 6+7)
 Files: `R/genericTextStructure(Annotation)`, `R/layoutTextStructure(Annotation)`
@@ -299,3 +299,5 @@ Files: `R/handshiftAnnotation`
 - Phase 6 Level page: ID / Text (picker) / Level number / Attested in text; groups Text type & ancient label (level category "ADMINISTRATION › Petition › Petition", Greek/Latin label), Communication (communicative goal, agentive role "Citizen (writing to official) (Subordinate …)", production stage + uncertain, objects + amount/action), People (attestations sub-table, add creates an attestation under the level), collapse Generic structure. Text page has the Levels sub-table (6.3). Level label "title · L{n}" (6.4) in all pickers/chips; level pickers search by text title. Verified on level 694: added "thanking someone" → psql row 6313; deleted → only "making a request" left. Friendly resource titles for link/concept resources (TITLES in layouts.mjs) → sub-table headings/dialogs "Communicative goal", "Text type", "Keywords", …
 - 7a Anchor locator `apps/backend/src/app/shared/anchor.ts` `locate(text, sel)` → exact | approximate | relocated | lineRange | unanchored + context lines (span ±1 line, per-line highlight). Statuses: exact (stored offsets reproduce the string, with or without "N." prefixes), relocated (exact string within ±5 chars, or found in prefix-stripped / raw / separator-joined text, nearest to stored line+offset), approximate (string at stored offsets ≥ 0.75 Levenshtein-similar: editorial normalisation like "-___?-" vs "-ca.?-", underdots vs spaces), lineRange (empty text: handshifts), unanchored. 11 unit tests on synthetic fixtures pass (`npx tsx --test apps/backend/src/app/shared/anchor.spec.ts`). Report (`tools/sql/anchor-export.sql` + `tools/anchor-report.ts`, read-only) over all 1531 selections: exact 861, approximate 171, relocated 214, lineRange 21, unanchored 264 (213 of them in text 55063, re-edited after annotation). Added status `approximate` to the plan.
 - 7a.3 `annotatedText` findOne now returns `annotationList.items[]` {key, kind, resource, recordId, status, storedText, found, lineStart/End, lines (context), chips, revisionStatus}; chips built generically from the Prisma DMMF many-to-one relations of each annotation kind (e.g. "Case Form: Dative", "Case Content: Recipient/addressee"); viewer highlights now use the located span. /api/annotatedText/60: 122 items, 174 kB, 0.29 s.
+- 7c `AnnotationContextList.vue` (+ shared `lib/annotation-layers.ts`: QAS palette, layer toggles shared with the viewer, selected key): one card per annotation with layer colour, #id, line range, anchor badge (approximate/relocated/lineRange/unanchored with stored-vs-found tooltip), revision badge, the span lines (max 4, "… n more lines") plus 1 line before/after with the span highlighted, attribute chips, Edit. Filters: revision, anchor status. Clicking an annotation in the viewer scrolls to its card. Edit = `useEditModal()` (85% modal) → after save the card reloads. Verified on text 60: orthography #152969 Prescription licensed → unlicensed: chip updated without page reload, psql 1→2, reverted → 1. Mounted on the workbench (annotatedText page; read-only form layout) AND embedded on the Text page as collapse "Annotations (in context)" (`TextAnnotations.vue`, reads ?id) → 122 cards on text 60.
+- 7b Per-kind annotation forms generated from the columns (`annotationForm()` in layouts.mjs): syntax grouped Coherence/Complementation/Subordination/Relativisation/Modality/Aspect/Case/Clitic/Type (form/content/context side by side), language Codeswitching/Bigraphism/Other, typography/orthography/lexis/morphology attributes grid, handshift hand number + scribe; Review group (revision status, created/modified read-only); modal xl (1060 px). Revision status = select over the values in use (in progress / done / ? (delete)); the revision_status table holds unrelated junk. Verified on syntax #22205: set "done" → psql 'done' + badge; cleared → psql NULL (edit modal now sends null for cleared fields), other fields intact.

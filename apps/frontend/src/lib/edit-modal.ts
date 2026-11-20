@@ -30,7 +30,11 @@ export const useEditModal = () => {
         if (res && res.valid) {
           // send only the fields the form owns (the loaded record also carries relations/aliases)
           const allowed = Object.keys(def.schemas.form.data?.properties ?? {});
-          const body = Object.fromEntries(Object.entries(res.data ?? {}).filter(([k]) => allowed.includes(k)));
+          const data = res.data ?? {};
+          // a cleared field comes back undefined (dropped by JSON); send null so the DB value is cleared too
+          const body = Object.fromEntries(allowed
+            .filter((k) => k in data || (record?.[k] != null))
+            .map((k) => [k, data[k] === undefined ? null : data[k]]));
           try {
             resolve((await api.patch(`${route}/${id}`, body)).data);
           } catch (e) {

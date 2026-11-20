@@ -338,8 +338,29 @@
     },
     "revisionStatus": {
       "fieldInput": {
-        "type": "string"
-      }
+        "type": "select",
+        "options": {
+          "labelKey": "label",
+          "valueKey": "value",
+          "storeValue": true,
+          "clearable": true,
+          "options": [
+            {
+              "label": "in progress",
+              "value": "in progress"
+            },
+            {
+              "label": "done",
+              "value": "done"
+            },
+            {
+              "label": "? (delete)",
+              "value": "? (delete)"
+            }
+          ]
+        }
+      },
+      "label": "Revision status"
     },
     "annotationBigraphismComments": {
       "hiddenInForm": true,
@@ -505,6 +526,290 @@
         "foreignKey": "annotationOtherTypeId",
         "displayKey": "name"
       }
+    }
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "group",
+          "title": "Codeswitching",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationCodeswitchingCommentsId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCodeswitchingDomainId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCodeswitchingFormulaicityId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCodeswitchingRankId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCodeswitchingTypeId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Bigraphism",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationBigraphismCommentsId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationBigraphismDomainId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationBigraphismFormulaicityId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationBigraphismRankId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationBigraphismTypeId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Other",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationOtherCommentsId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationOtherDomainId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationOtherFormulaicityId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationOtherRankId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationOtherTypeId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Review",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "revisionStatus",
+                  "colspan": 4
+                },
+                {
+                  "id": "created",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "createdBy",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modified",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modifiedBy",
+                  "readonly": true,
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "textSelection",
+              "colspan": 12,
+              "label": "Selected text"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Codeswitching",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationCodeswitchingCommentsId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCodeswitchingDomainId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCodeswitchingFormulaicityId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCodeswitchingRankId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCodeswitchingTypeId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Bigraphism",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationBigraphismCommentsId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationBigraphismDomainId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationBigraphismFormulaicityId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationBigraphismRankId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationBigraphismTypeId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Other",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationOtherCommentsId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationOtherDomainId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationOtherFormulaicityId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationOtherRankId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationOtherTypeId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Review",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "revisionStatus",
+                  "colspan": 4
+                },
+                {
+                  "id": "created",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "createdBy",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modified",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modifiedBy",
+                  "readonly": true,
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   }
 }

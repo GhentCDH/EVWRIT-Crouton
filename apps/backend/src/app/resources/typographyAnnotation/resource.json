@@ -428,8 +428,29 @@
     },
     "revisionStatus": {
       "fieldInput": {
-        "type": "string"
-      }
+        "type": "select",
+        "options": {
+          "labelKey": "label",
+          "valueKey": "value",
+          "storeValue": true,
+          "clearable": true,
+          "options": [
+            {
+              "label": "in progress",
+              "value": "in progress"
+            },
+            {
+              "label": "done",
+              "value": "done"
+            },
+            {
+              "label": "? (delete)",
+              "value": "? (delete)"
+            }
+          ]
+        }
+      },
+      "label": "Revision status"
     },
     "annotationAbbreviation": {
       "hiddenInForm": true,
@@ -650,6 +671,304 @@
         "foreignKey": "annotationWordSplittingId",
         "displayKey": "name"
       }
+    }
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "group",
+          "title": "Attributes",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationAbbreviationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationAccentuationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationAccronymId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationInsertionId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationExpansionId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationConnectivityId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCorrectionId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCurvatureId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationDeletionId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationOrientationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationVacatId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationWeightId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationSymbolId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationWordSplittingId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationWordClassId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationPunctuationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationPositionInTextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationRegularityId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationSlopeId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationScriptTypeId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "comment",
+              "colspan": 12
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Review",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "revisionStatus",
+                  "colspan": 4
+                },
+                {
+                  "id": "created",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "createdBy",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modified",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modifiedBy",
+                  "readonly": true,
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "textSelection",
+              "colspan": 12,
+              "label": "Selected text"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Attributes",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationAbbreviationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationAccentuationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationAccronymId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationInsertionId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationExpansionId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationConnectivityId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCorrectionId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationCurvatureId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationDeletionId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationOrientationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationVacatId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationWeightId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationSymbolId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationWordSplittingId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationWordClassId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationPunctuationId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationPositionInTextId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationRegularityId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationSlopeId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationScriptTypeId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "comment",
+              "colspan": 12
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Review",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "revisionStatus",
+                  "colspan": 4
+                },
+                {
+                  "id": "created",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "createdBy",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modified",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modifiedBy",
+                  "readonly": true,
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   }
 }

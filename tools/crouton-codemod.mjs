@@ -231,7 +231,7 @@ const layouts = () => {
   let changed = 0;
   for (const f of resources()) {
     const j = readJson(f);
-    const L = LAYOUTS[j.name];
+    const L = typeof LAYOUTS[j.name] === 'function' ? LAYOUTS[j.name](j) : LAYOUTS[j.name];
     const labels = COLUMN_LABELS[j.name];
     const props = COLUMN_PROPS[j.name];
     if (!L && !labels && !props && !TITLES[j.name]) continue;

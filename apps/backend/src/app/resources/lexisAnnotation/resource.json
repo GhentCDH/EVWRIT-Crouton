@@ -236,8 +236,29 @@
     },
     "revisionStatus": {
       "fieldInput": {
-        "type": "string"
-      }
+        "type": "select",
+        "options": {
+          "labelKey": "label",
+          "valueKey": "value",
+          "storeValue": true,
+          "clearable": true,
+          "options": [
+            {
+              "label": "in progress",
+              "value": "in progress"
+            },
+            {
+              "label": "done",
+              "value": "done"
+            },
+            {
+              "label": "? (delete)",
+              "value": "? (delete)"
+            }
+          ]
+        }
+      },
+      "label": "Revision status"
     },
     "annotationFormulaicityLexis": {
       "hiddenInForm": true,
@@ -337,6 +358,198 @@
         "foreignKey": "annotationWordclassLexisId",
         "displayKey": "name"
       }
+    }
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "group",
+          "title": "Attributes",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationStandardFormLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationTypeLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationSubtypeLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationWordclassLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationFormulaicityLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationPrescriptionLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationProscriptionLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationPositionInWordLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationIdentifierLexisId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Review",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "revisionStatus",
+                  "colspan": 4
+                },
+                {
+                  "id": "created",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "createdBy",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modified",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modifiedBy",
+                  "readonly": true,
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "textSelection",
+              "colspan": 12,
+              "label": "Selected text"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Attributes",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationStandardFormLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationTypeLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationSubtypeLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationWordclassLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationFormulaicityLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationPrescriptionLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationProscriptionLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationPositionInWordLexisId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationIdentifierLexisId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Review",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "revisionStatus",
+                  "colspan": 4
+                },
+                {
+                  "id": "created",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "createdBy",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modified",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modifiedBy",
+                  "readonly": true,
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   }
 }

@@ -236,8 +236,29 @@
     },
     "revisionStatus": {
       "fieldInput": {
-        "type": "string"
-      }
+        "type": "select",
+        "options": {
+          "labelKey": "label",
+          "valueKey": "value",
+          "storeValue": true,
+          "clearable": true,
+          "options": [
+            {
+              "label": "in progress",
+              "value": "in progress"
+            },
+            {
+              "label": "done",
+              "value": "done"
+            },
+            {
+              "label": "? (delete)",
+              "value": "? (delete)"
+            }
+          ]
+        }
+      },
+      "label": "Revision status"
     },
     "annotationFormulaicityMorphology": {
       "hiddenInForm": true,
@@ -337,6 +358,198 @@
         "foreignKey": "annotationWordclassMorphologyId",
         "displayKey": "name"
       }
+    }
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "group",
+          "title": "Attributes",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationStandardFormMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationTypeMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationSubtypeMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationWordclassMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationFormulaicityMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationPrescriptionMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationProscriptionMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationPositionInWordMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationIdentifierMorphologyId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Review",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "revisionStatus",
+                  "colspan": 4
+                },
+                {
+                  "id": "created",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "createdBy",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modified",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modifiedBy",
+                  "readonly": true,
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "textSelection",
+              "colspan": 12,
+              "label": "Selected text"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Attributes",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "annotationStandardFormMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationTypeMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationSubtypeMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationWordclassMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationFormulaicityMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationPrescriptionMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationProscriptionMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationPositionInWordMorphologyId",
+                  "colspan": 4
+                },
+                {
+                  "id": "annotationIdentifierMorphologyId",
+                  "colspan": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Review",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "revisionStatus",
+                  "colspan": 4
+                },
+                {
+                  "id": "created",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "createdBy",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modified",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "modifiedBy",
+                  "readonly": true,
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   }
 }

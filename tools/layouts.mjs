@@ -19,7 +19,14 @@ const linkTable = (...ids) => ({ table: { density: 'compact', items: ids.map((id
 const group = (title, ...items) => ({ type: 'group', title, items });
 
 // Extra column properties merged by --layouts (data rules the layout can't express).
+// annotation revision status is free text in the DB; the revision_status table holds unrelated junk ("| Levels"),
+// so offer the values actually in use (tools/sql: select revision_status, count(*) … ) as a select
+const REVISION_VALUES = ['in progress', 'done', '? (delete)'];
+const REVISION = { label: 'Revision status', fieldInput: { type: 'select', options: { resource: undefined, options: REVISION_VALUES.map((v) => ({ label: v, value: v })), labelKey: 'label', valueKey: 'value', storeValue: true, clearable: true } } };
+const ANN_KINDS = ['typographyAnnotation', 'orthographyAnnotation', 'lexisAnnotation', 'morphologyAnnotation', 'morphoSyntacticalAnnotation', 'languageAnnotation', 'handshiftAnnotation'];
+
 export const COLUMN_PROPS = {
+  ...Object.fromEntries(ANN_KINDS.map((k) => [k, { revisionStatus: REVISION }])),
   text: {
     // the edition text anchors all annotation offsets: editable when creating, locked afterwards
     text: { fieldInput: { type: 'textarea', options: { disabledWhen: { field: 'textId', exists: true } } } },
@@ -28,6 +35,35 @@ export const COLUMN_PROPS = {
     textEdited: { required: false, fieldInput: { defaultValue: ' ' } }, apparatus: { required: false, fieldInput: { defaultValue: ' ' } },
   },
 };
+
+// ---- annotation forms, generated from the resource's own columns ----
+const fkCols = (j) => Object.keys(j.columns ?? {}).filter((k) => /^annotation[A-Z].*Id$/.test(k));
+const human = (k) => k.replace(/^annotation/, '').replace(/Id$/, '');
+const catOf = (k, cats) => cats.find((c) => human(k).startsWith(c));
+const review = (j) => group('Review', grid(...['revisionStatus', 'created', 'createdBy', 'modified', 'modifiedBy'].filter((c) => j.columns?.[c])
+  .map((col) => (col === 'revisionStatus' ? c(col, 4) : ro(col, 2)))));
+const selectionHeader = (j) => grid({ id: 'textSelection', colspan: 12, label: 'Selected text' });
+/** categories → one group per category with its form/content/context (or other) fields in a row */
+const annotationForm = (cats, extraTop = []) => (j) => {
+  const fks = fkCols(j);
+  const groups = cats.map((cat) => ({ cat, items: fks.filter((k) => catOf(k, cats) === cat) })).filter((g) => g.items.length);
+  const rest = fks.filter((k) => !catOf(k, cats));
+  const span = (n) => (n >= 3 ? 4 : n === 2 ? 6 : 12);
+  const body = [
+    ...(extraTop.length ? [grid(...extraTop.filter((x) => j.columns?.[x.id ?? x]))] : []),
+    ...groups.map((g) => group(g.cat.replace(/([A-Z])/g, ' $1').trim(), grid(...g.items.map((k) => c(k, span(g.items.length)))))),
+    ...(rest.length ? [group('Attributes', grid(...rest.map((k) => c(k, 4))))] : []),
+    ...(j.columns?.comment ? [grid(c('comment', 12))] : []),
+    review(j),
+  ];
+  // relation columns don't render in forms (crouton drops them from the form data schema), so the
+  // "Selected text" header is view-only; the in-context list shows the text around it anyway
+  return { form: { container: { mode: 'modal', size: 'xl' }, items: body }, view: { container: { mode: 'modal', size: 'xl' }, items: [selectionHeader(j), ...body] } };
+};
+const TYPO_CATS = ['Correction', 'Insertion', 'Deletion', 'Abbreviation', 'Accronym', 'Symbol', 'Vacat', 'Punctuation', 'Accentuation', 'WordSplitting', 'WordClass', 'PositionInText'];
+const HAND_CATS = ['ScriptType', 'DegreeOfFormality', 'Expansion', 'Slope', 'Curvature', 'Connectivity', 'Orientation', 'Regularity', 'Lineation', 'Weight'];
+const SYNTAX_CATS = ['Coherence', 'Complementation', 'Subordination', 'Relativisation', 'Modality', 'Aspect', 'Case', 'Clitic', 'Type'];
+const LANG_CATS = ['Codeswitching', 'Bigraphism', 'Other'];
 
 // Resource titles (shown as sub-table headings and dialog titles).
 export const TITLES = {
@@ -142,6 +178,13 @@ export const LAYOUTS = {
       table: table([s('textId', 'xs'), s('tmId', 'xs'), sort('title'), { id: 'era', width: 'md' }, s('yearBegin', 'xs'), s('yearEnd', 'xs')]),
     };
   })(),
+  typographyAnnotation: annotationForm([]),
+  orthographyAnnotation: annotationForm([]),
+  lexisAnnotation: annotationForm([]),
+  morphologyAnnotation: annotationForm([]),
+  morphoSyntacticalAnnotation: annotationForm(SYNTAX_CATS),
+  languageAnnotation: annotationForm(LANG_CATS),
+  handshiftAnnotation: annotationForm([], [c('internalHandNum', 2), c('attestationId', 10)]),
   annotatedText: {
     form: { container: page, items: [grid(ro('title', 8), ro('tmId', 2), ro('annotationCount', 2), { id: 'annotatedText', colspan: 12, hideLabel: true }, { id: 'annotationList', colspan: 12, hideLabel: true })] },
   },
