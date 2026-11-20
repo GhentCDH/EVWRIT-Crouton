@@ -77,7 +77,7 @@
   - verify: the sidebar at localhost:4200; `jq -r .sidebar.group R/*/resource.json | sort | uniq -c`
 - [x] 0.13 Spike: full-width layout + 85% modals. Core concepts use `layout.view/form.container.mode:"page"`; check the page uses the full content width, otherwise add a scoped override in `F/styles` (daisyUI `.modal-box`/page container: `max-width: 85vw; width: 85vw` for modals, `max-width: none` for pages). Tables: `layout.table` with `density`, `pageSizes`, sensible column `width`s so no horizontal scrolling of key columns. — verify: screenshots at 1440 and 1920 px of a table, a view page, an edit page and a modal; the modal measures ~85% of the window width
 - [x] 0.14 Spike: related concepts under view/edit with links. Confirm that a oneToMany relation column (sub-table) and a manyToOne relation (RelationButton/link) render on both the view and the edit page, and that a row/chip links (or opens) the related concept's view page. Fallback: a small `RelatedLinks` layout component. — verify: on a Location view, its texts list links to /crouton/text view; on a Text edit page, the era/archive show as links
-- [ ] 0.12 `.claude/skills/crouton/project.md`: relation pattern, select/autocomplete threshold of 200, regeneration rule, id hook, sidebar rule. — verify: the file exists and each item links to its Log entry
+- [x] 0.12 `.claude/skills/crouton/project.md`: relation pattern, select/autocomplete threshold of 200, regeneration rule, id hook, sidebar rule. — verify: the file exists and each item links to its Log entry
 
 ## Phase 1 — Vocabularies and lookup wiring (codemod)
 - [ ] 1.1 `--lookups`: on the 141 id+name lookups, set `lookup.labels:["name"]`, a title, search on name, and sort by name. — verify: `jq` count is 141
@@ -268,3 +268,4 @@ Files: `R/handshiftAnnotation`
   - a related record shown as a chip (RecordCell, e.g. "ERC (main corpus)" in the Projects sub-table, Era/Archive in tables) opens that concept's view modal with an Edit button = the "link to the concept".
   - NOT possible: linking to a concept's own page by URL — `/crouton/<res>?id=&event=view|update` never opens a record (fresh load or in-app pushState; CROUTON-ISSUES #15), and in page mode the table "View" button opens the edit page (`event=update`; #20). So related links open modals; the edit page doubles as the view page for page-mode concepts.
   - Fallback if the user wants real page links: a `RelatedLinks` layout component (route id → fetch → chips that open view modals / push routes). Not built yet.
+- 0.12 `.claude/skills/crouton/project.md` written (regeneration, lookup + sub-table recipes, ids, layout, sidebar, checks), each rule pointing to its spike entry. Phase 0 complete.
