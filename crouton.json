@@ -48,5 +48,6 @@
       "label": "Admin · Records",
       "position": 61
     }
-  }
+  },
+  "autoSave": false
 }
