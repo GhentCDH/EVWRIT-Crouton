@@ -5,9 +5,11 @@ import { router } from './router';
 import App from './App.vue';
 import { useApi } from './api';
 import { customComponents } from './custom-components';
+import { installSaveTracking } from './lib/workflow-safety';
 
 loadRuntimeConfig().then(() => {
   const api = useApi();
+  installSaveTracking(api);
   const app = createApp(App);
 
   app.use(
