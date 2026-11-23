@@ -352,3 +352,78 @@ Gaps:
   Widths (CDP emulation): 1440 px → content column 1158, table 1109, form 1077, modal 1224 (85%); 1920 px → column 1638, table 1589, form 1557, modal 1632 (85%) — after lifting crouton's 1280px page wrapper (before: table 1246 / form 1214 at 1920; CROUTON-ISSUES #33).
 - Done-means status (2026-11-20): sidebar concept groups ✓ (0.11); FK wiring 0 unwired ✓ (1.3); layouts for all concepts ✓; Text related lists ✓ (5.x, 11.3/11.4); annotation-in-context list + edit refresh ✓ (7c); anchor locator + tests + report ✓ (7a); creation with max+1 ✓ (0.8, 2.2, 5.8, 11.7 level); validate/typecheck/lint ✓ + regeneration drill ✓ (10.0–10.2); project.md ✓; screen real estate ✓ (above); related concepts ✓ — open in modals (user decision 2026-11-20, crouton can't deep-link #15).
 - QAS dump restored (2026-11-23): `evwrit` in evwrit-pg is now the full QAS `public` schema (323,533 texts, 1.94 M text_selection, 1.0 GB); the 17-text test DB is kept as `evwrit_test` (rollback: swap names back). The 2026-11-20 dump broke off (SSL EOF) after 177 tables → 19 tables (`text_structure_*` lookups, text_translation, typography_annotation, url, writing_direction) re-dumped data-only on 2026-11-23 and restored in between data and post-data; all 218 FKs + 360 PK/UQ created, so consistent. Re-added `annotation_override_annotation_id_idx` (initdb/021), sync-sequences (170), ANALYZE. Smoke: 197 resources, 0 failures, 7 s. QAS server DB is 5.2 GB only because it holds 4 `prev_*` backup schemas (≈1 GB each) next to `public`. No FK indexes on QAS: text_selection by text_id = 26 ms seq scan, typical workbench 63 ms; outlier p.sorb.2.69 (6,957 selections) → annotatedText 21.7 MB / 7.3 s (payload, not DB).
+
+
+## Researcher UX implementation handoff — 2026-11-23
+
+Status: implementation work rounded off at the user's request; remaining verification and known issues below are intentionally open. This section supersedes older notes above about autosave, editable View pages, immediate measurement copying, and annotation lists embedded in the Text page. Branch: `ux/researcher-workflows`. Changes are local and uncommitted; nothing published or deployed.
+
+### Scope and decisions
+
+- User asked to start and use the UI, consult `background-info` for FileMaker concepts/UI, implement the approved researcher workflow plan, and apply Modern Web Guidance (https://developer.chrome.com/docs/modern-web-guidance?hl=nl).
+- User explicitly requested maximum reuse of Crouton save/lookup functionality and autonomous execution without questions. Crouton remains responsible for forms, lookups, validation, uniqueness checks, transport, and normal buttons. No dependency patches or DB schema changes.
+- Consulted the Crouton/project, BrowserOS neo, and Modern Web Guidance skills; guidance reviewed for forms, accessibility, and validation after interaction. Browser walkthroughs used BrowserOS neo.
+- Preserve scholarly records, annotation offsets and the locked edition. Current session made no saved changes to research records. An unsaved comment on text 34 was discarded through the UI. Disposable-record save verification has not been performed.
+- Development services remain running: UI http://localhost:4200, backend http://localhost:3000, PostgreSQL localhost:5433 (`evwrit-crouton-dev-1`, `evwrit-pg`). Full corpus is in `evwrit`; prior small dataset remains `evwrit_test`.
+
+### Implemented
+
+- [x] Set `crouton.json` `autoSave:false` for explicit record saves.
+- [x] Native readonly View uses Crouton modal presentation to avoid its page View/edit bug. Readonly child lists and materiality hide mutation controls.
+- [x] Workbench title search uses `ctx.q` and combines it with existing title filters; list and count share filtering. Added `annotatedText/search.ts` and `search.spec.ts`.
+- [x] Native sidebar admin sections initially collapse and remember expansion; skip link, search labels, native field legend associations, responsive shell, and narrow-screen native sidebar collapse added in `App.vue`/`style.css`.
+- [x] Text/workbench headings retain title, IDs and revision context, provide section jumps and links between text and workbench. Readonly modal closes before workbench navigation. Keyed router view fixes cross-resource component reuse.
+- [x] Readable selectable edition with lock explanation; replace large embedded annotation list on Text with workbench navigation.
+- [x] Annotation cards show context, paginate at 20 and provide keyboard jump navigation. Filters distinguish all revisions from no revision; no matches offers reset. Editors show text identity, passage, lines and anchor status.
+- [x] Shared annotation refresh updates cards, viewer and count; selection scoped by text; reduced-motion scrolling and labelled controls.
+- [x] Measurement copying opens native Crouton fields for explicit review/save. Parent form baseline updates after saved measurements; dirty parent prevents conflicting separate editor. Image controls support keyboard pan/zoom and accessible names.
+- [x] `RecordSafety.vue` and `workflow-safety.ts` add dirty status, navigation/cancel/unload guards, field-error review and pending/error state around native forms.
+- [x] `ReliableFormModal.vue` retains Crouton's FormModal and resourceApi, waiting for successful save before dismissal. Native JsonFormModalService closes without awaiting async save; this thin wrapper addresses that limitation. Failed saves retain form values; pending forms become inert. Filtered measurement forms retain RecordSafety.
+- [x] Maintained layouts and readonly component registrations live in `tools/layouts.mjs` and `custom-components.ts`; generated resource JSON updated. No database pull or migrations performed.
+
+### Verification completed
+
+- Backend anchor/search tests: 14 passed (includes 3 search cases).
+- Backend typecheck and workspace lint passed; frontend/backend builds passed, including after regeneration. Existing build warnings about chunk size/Zod annotations remain.
+- Crouton validation: 197 resource files, 0 issues. Read-only resource smoke: 197 resources, 0 failures.
+- Search verified: `bgu.1.199r` returns text 34 and count 1; combined filter and no-results cases work.
+- Browser: native readonly View, edit form, unsaved Cancel dismissal retaining draft, accepted Cancel discarding draft, text section navigation, text/workbench return navigation, annotation edit context (#708409), and seven-field measurement review checked without saving research data.
+- Browser: workbench aggregate Save/Cancel hidden; readonly View → workbench dismisses dialog and preserves return context. At 390px sidebar auto-collapse makes header/form readable; workbench horizontal overflow remains open below.
+- Regeneration run: `pnpm exec crouton update resources --skip-pull --yes`, then `node tools/crouton-codemod.mjs --all`. It applied latest text/workbench layouts and restored sidebar labels from generator constants. `autoSave:false` survived. Post-run lint/build and validation passed. This was NOT a final no-change regeneration proof.
+
+### Remaining work / known issues (not completed)
+
+- [x] (2026-11-23) Add a capturing native dialog `cancel` event guard as well as keydown guards. Escape while dialog is inert may bypass wrapper keydown; native modal closes before emitting cancellation. Prevent close while pending and retain dirty-draft confirmation.
+- [x] (2026-11-23) In ReliableFormModal failed-save recovery, clear pending/inert before `nextTick` and focusing the alert; current catch attempts focus while dialog is still inert.
+- [x] (2026-11-23) Run browser save/failure/retry/duplicate-submit checks on disposable records through app forms, then delete those fixtures. Verify measurement save and annotation refresh end-to-end; current session only reviewed/canceled these dialogs.
+- [x] (2026-11-23) Fix horizontal workbench overflow at 390px caused by annotation text, then repeat narrow layout and keyboard checks. Desktop sticky-header overflow-wrapper fix is applied, but its final visual retest is also outstanding.
+- [x] (documented, not fixable here — CROUTON-ISSUES #15, project.md) Cold native deep links such as `/crouton/text?id=34&event=update` still show the table (existing Crouton limitation). Keying the router view fixes cross-resource navigation only; do not claim cold deep-link support.
+- [x] (2026-11-23, no change needed) Decide whether to keep generated sidebar labels or update `SIDEBAR_GROUPS` in `tools/crouton-codemod.mjs`; it currently restores older labels during regeneration. Do not fix only generated `crouton.json`.
+- [x] (2026-11-23) Repeat regeneration with before/after hashes once sources are settled and confirm no unintended changes. Validate and run relevant checks after remaining fixes.
+- [x] (2026-11-23) Remove trailing blank line at EOF in `apps/frontend/src/lib/annotation-layers.ts`; latest `git diff --check` reported it.
+- [x] (2026-11-23) Update `.claude/skills/crouton/project.md` / `CROUTON-ISSUES.md` with native modal async-close behavior and the final adopted workarounds when closing these follow-ups.
+
+### Files and continuation
+
+- Backend: `apps/backend/src/app/resources/annotatedText/{repository.ts,search.ts,search.spec.ts}` and 23 maintained resource layouts.
+- New frontend components: `EditionHelp.vue`, `WorkspaceHeader.vue`, `WorkspaceSection.vue`, `RecordSafety.vue`, `ReliableFormModal.vue`.
+- Existing frontend changes: App/style/main/custom-components, annotation viewer/context/list and refresh utilities, ChildList, TextPapyrus/PapyrusImage, TextAnnotations, edit-modal helper; new `lib/workflow-safety.ts`.
+- Generation sources: `tools/layouts.mjs`; global setting: `crouton.json`. No edits to installed Crouton packages.
+- This section is the authoritative current-session record; `TASKS-researcher-ux.md` points here. Preserve prior TASKS history as historical evidence, not the current behavior specification.
+
+### Follow-up closure — 2026-11-23 (second session)
+
+- Escape guard: `ReliableFormModal.vue` now also listens to the native `<dialog>` `cancel` event in the capture phase (blocked while pending; dirty → confirm once per Escape, shared with the keydown guard). Failed save clears pending/inert before `nextTick` + alert focus.
+- 390px: workbench overflow was the annotation pager (`Next annotations` button, nav now `flex-wrap`) and the papyrus image source/copyright line (`[overflow-wrap:anywhere]`). After the fix: document 390/390, form 292/292; 1440px 1327/1327; workspace header stays sticky (top 0 after scrolling 2000px). Measurement table scrolls inside its own `overflow-x-auto` (intended). Found: annotated-text does not re-layout on viewport resize (CROUTON-ISSUES #35).
+- Sidebar labels: `crouton.json` `sidebarGroups` equals `SIDEBAR_GROUPS` in the codemod (App.vue collapse relies on the "Admin" prefix) → nothing to change; the codemod stays the source.
+- Browser save checks (BrowserOS neo, text 2 "P.Heid.Arab. I 02", Levels child list, fetch/XHR hook in the page to fail or delay the request):
+  1. dirty Escape → "Discard unsaved changes to this record?", dismiss keeps the dialog;
+  2. simulated 500 → alert "Could not save. Your changes are still here…", focused, values kept, dialog not inert;
+  3. retry with a 3 s delay: inert + "Saving changes…", second Save click → still 1 request, Escape while pending → stays open, closes after save; psql exactly 1 new level (#323688);
+  4. edit via Edit Levels → PATCH saved (psql);
+  5. Delete → confirm "Delete this level (#323688)?" → row gone; level counts back to baseline (text 2: 1, total 323631).
+  6. annotation refresh: syntax #1794324 on text 60 revision → done via card modal, card shows "done" without reload, psql done → reverted to NULL (API).
+  7. measurements: text 65190 "Review measurements" → Save, parent form shows ML 2.05 / MR 0 / interlinear 0.39, not dirty; psql confirmed → reverted (ML 0, MR 2.05, interlinear NULL).
+- Regeneration proof: shasum of 667 tracked+new files under apps/, crouton.json, prisma/, tools/ before and after `crouton update resources --skip-pull --yes` + `node tools/crouton-codemod.mjs --all` → identical.
+- Checks: backend tests 14/14, typecheck, lint, build exit 0, `crouton validate` 197/0, smoke 197/0, `git diff --check` clean.
+
