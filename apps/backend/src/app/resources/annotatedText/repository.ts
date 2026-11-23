@@ -2,6 +2,7 @@ import type { CustomRepository } from '@ghentcdh/crouton-api';
 import { Prisma, type PrismaClient } from '@crouton/generated-default-client';
 import { locate, type AnchorStatus, type ContextLine } from '../../shared/anchor';
 import { loadPapyrus, type Papyrus } from '../../shared/papyrus';
+import { titleSearchWhere } from './search';
 
 /**
  * Read-only view of an EVWRIT text together with all annotations anchored on it.
@@ -96,19 +97,6 @@ const TABLES = [
 
 const SORTABLE: Record<string, string> = { id: 'textId', title: 'title', tmId: 'tmId' };
 
-/** Pull the search term out of crouton's raw `field:value:operator` filter strings. */
-const titleFilter = (filter: unknown): string | undefined => {
-  const raw = (Array.isArray(filter) ? filter : filter ? [filter] : []) as string[];
-  for (const f of raw) {
-    const [field, ...rest] = String(f).split(':');
-    if (field === 'title' && rest.length) {
-      const value = rest.length > 1 ? rest.slice(0, -1).join(':') : rest[0];
-      if (value) return decodeURIComponent(value);
-    }
-  }
-  return undefined;
-};
-
 const countAnnotations = async (prisma: PrismaClient, textIds: number[]): Promise<Map<number, number>> => {
   if (!textIds.length) return new Map();
   const union = TABLES.map((t) => `select text_selection_id from public.${t}`).join(' union all ');
@@ -124,8 +112,8 @@ const countAnnotations = async (prisma: PrismaClient, textIds: number[]): Promis
 const repository: CustomRepository<AnnotatedTextRow, PrismaClient> = {
   findAll: async (params, ctx) => {
     const prisma = ctx.prisma as PrismaClient;
-    const search = titleFilter(params.filter);
-    const where = search ? { title: { contains: search, mode: 'insensitive' as const } } : {};
+    // Crouton forwards free-text search through the context, separately from filters.
+    const where = titleSearchWhere(ctx.q, params.filter);
     const sortField = SORTABLE[params.sort as string] ?? 'title';
     const [texts, count] = await Promise.all([
       prisma.text.findMany({
