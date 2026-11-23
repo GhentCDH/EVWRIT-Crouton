@@ -632,6 +632,11 @@
       "rowClick": "edit",
       "items": [
         {
+          "id": "attestationId",
+          "sortable": true,
+          "width": "xs"
+        },
+        {
           "id": "ancientPerson"
         },
         {

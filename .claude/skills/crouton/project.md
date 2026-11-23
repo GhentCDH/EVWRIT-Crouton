@@ -49,6 +49,8 @@ Read this before changing any resource. Evidence for every rule is in `TASKS.md`
 ## Select vs autocomplete
 - Every lookup uses autocomplete (server-side search), whatever its size, because select doesn't work on integer FKs.
 
+- **Every table needs one non-relation column** (CROUTON-ISSUES #36): with only relation columns crouton renders rows without columns. `tools/crouton-codemod.mjs --layouts` (`ensureScalarTableColumn`) puts the primary key first in such tables, also in sub-tables (ID column). Check: every `GET /api/<r>/schemas` has `.schemas.table.ui.elements | length > 0`.
+
 ## Sidebar [0.11]
 - `tools/sidebar-map.json` is the single source (resource → group/position/label), applied by `crouton-codemod.mjs --sidebar`.
 - Concept groups are at positions 1–6. Admin groups are at position 50 and up.

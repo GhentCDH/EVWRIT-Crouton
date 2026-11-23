@@ -73,7 +73,8 @@
       "idField": true,
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "label": "ID"
     },
     "layoutTextStructureId": {
       "hiddenInTable": true,
@@ -522,6 +523,52 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "layoutTextStructureAnnotationId",
+          "sortable": true,
+          "width": "xs"
+        },
+        {
+          "id": "textSelection"
+        },
+        {
+          "id": "layoutTextStructure"
+        },
+        {
+          "id": "textStructureAlignment"
+        },
+        {
+          "id": "textStructureAnnotationSubtype"
+        },
+        {
+          "id": "textStructureAnnotationType"
+        },
+        {
+          "id": "textStructureIndentation"
+        },
+        {
+          "id": "textStructureLectionalSigns"
+        },
+        {
+          "id": "textStructureLineation"
+        },
+        {
+          "id": "textStructureOrientation"
+        },
+        {
+          "id": "textStructurePagination"
+        },
+        {
+          "id": "textStructureSeparation"
+        },
+        {
+          "id": "textStructureSpacing"
         }
       ]
     }

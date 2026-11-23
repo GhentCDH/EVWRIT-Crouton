@@ -41,7 +41,8 @@
       "idField": true,
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "label": "ID"
     },
     "greekLatinId": {
       "hiddenInTable": true,
@@ -89,6 +90,11 @@
     "table": {
       "density": "compact",
       "items": [
+        {
+          "id": "levelGreekLatinId",
+          "sortable": true,
+          "width": "xs"
+        },
         {
           "id": "greekLatin"
         }

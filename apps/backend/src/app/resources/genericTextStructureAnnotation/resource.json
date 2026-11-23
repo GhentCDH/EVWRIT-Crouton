@@ -67,7 +67,8 @@
       "idField": true,
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "label": "ID"
     },
     "genericTextStructureId": {
       "hiddenInTable": true,
@@ -414,6 +415,43 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    "table": {
+      "density": "compact",
+      "items": [
+        {
+          "id": "genericTextStructureAnnotationId",
+          "sortable": true,
+          "width": "xs"
+        },
+        {
+          "id": "textSelection"
+        },
+        {
+          "id": "genericTextStructure"
+        },
+        {
+          "id": "textStructureAnnotationSubtype"
+        },
+        {
+          "id": "textStructureAnnotationType"
+        },
+        {
+          "id": "textStructureAttachedTo"
+        },
+        {
+          "id": "textStructureAttachmentType"
+        },
+        {
+          "id": "textStructureInformationStatus"
+        },
+        {
+          "id": "textStructureSpeechAct"
+        },
+        {
+          "id": "textStructureStandardForm"
         }
       ]
     }

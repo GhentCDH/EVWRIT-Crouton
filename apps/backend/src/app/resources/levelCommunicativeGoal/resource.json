@@ -41,7 +41,8 @@
       "idField": true,
       "hiddenInTable": true,
       "hiddenInForm": true,
-      "hiddenInView": true
+      "hiddenInView": true,
+      "label": "ID"
     },
     "communicativeGoalId": {
       "hiddenInTable": true,
@@ -89,6 +90,11 @@
     "table": {
       "density": "compact",
       "items": [
+        {
+          "id": "levelCommunicativeGoalId",
+          "sortable": true,
+          "width": "xs"
+        },
         {
           "id": "communicativeGoal"
         }

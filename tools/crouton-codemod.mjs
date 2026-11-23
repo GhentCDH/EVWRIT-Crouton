@@ -232,6 +232,21 @@ const hooks = (models, byModel, sidebarMap) => {
   console.log(`hooks: ${changed} file(s) written; hand-written kept: ${kept.join(', ')}`);
 };
 
+// crouton-core 0.1.0 builds the table's data schema from its non-relation columns only; a table whose
+// columns are all relations gets an empty schema and falls back to a table with NO columns
+// (buildView → emptyTableView, CROUTON-ISSUES #36). Put the primary key first in such tables
+// (explicit layout items override hiddenInTable). Idempotent: once the PK is listed, nothing changes.
+const ensureScalarTableColumn = (j) => {
+  const cols = j.columns ?? {};
+  const pk = Object.keys(cols).find((k) => cols[k].idField);
+  if (!pk) return;
+  const items = j.layout?.table?.items
+    ?? Object.keys(cols).filter((k) => !cols[k].hiddenInTable).map((id) => ({ id }));
+  if (!items.length || !items.every((i) => cols[i.id]?.relation)) return;
+  j.layout = { ...(j.layout ?? {}), table: { ...(j.layout?.table ?? { density: 'compact' }), items: [{ id: pk, sortable: true, width: 'xs' }, ...items] } };
+  cols[pk].label ??= 'ID';
+};
+
 const layouts = () => {
   let changed = 0;
   for (const f of resources()) {
@@ -239,7 +254,11 @@ const layouts = () => {
     const L = typeof LAYOUTS[j.name] === 'function' ? LAYOUTS[j.name](j) : LAYOUTS[j.name];
     const labels = COLUMN_LABELS[j.name];
     const props = COLUMN_PROPS[j.name];
-    if (!L && !labels && !props && !TITLES[j.name]) continue;
+    if (!L && !labels && !props && !TITLES[j.name]) {
+      ensureScalarTableColumn(j);
+      if (writeJson(f, j)) changed++;
+      continue;
+    }
     if (TITLES[j.name]) j.title = TITLES[j.name];
     for (const [col, extra] of Object.entries(props ?? {})) {
       if (!j.columns?.[col]) continue;
@@ -248,6 +267,7 @@ const layouts = () => {
     }
     if (L) j.layout = { ...(j.layout ?? {}), ...L };
     for (const [col, label] of Object.entries(labels ?? {})) if (j.columns?.[col]) j.columns[col].label = label;
+    ensureScalarTableColumn(j);
     if (writeJson(f, j)) changed++;
   }
   console.log(`layouts: ${changed} file(s) changed`);
