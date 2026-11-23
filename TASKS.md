@@ -24,7 +24,7 @@
 **Out of scope / constraints:**
 - Published crouton 0.1.0 only, never the local crouton source.
 - No DB writes outside the app's forms. Verify with read-only `docker exec evwrit-pg psql -U postgres -d evwrit -c "select …"`. Delete test rows through the app.
-- No hardcoded text or lookup ids, and nothing that depends on the 17 test texts. Pick ids with SQL. A full QAS dump comes later.
+- No hardcoded text or lookup ids, and nothing that depends on the 17 test texts. Pick ids with SQL. (Full QAS dump restored 2026-11-23, see Log.)
 - Vocabulary clean-up: report only.
 - No QAS-style faceted search.
 - No offset rewriting, no create-from-selection (deferred).
@@ -351,3 +351,4 @@ Gaps:
   6. annotations: syntax #83206 revision status → "done" via card modal (badge + psql) → null; context header in the modal.
   Widths (CDP emulation): 1440 px → content column 1158, table 1109, form 1077, modal 1224 (85%); 1920 px → column 1638, table 1589, form 1557, modal 1632 (85%) — after lifting crouton's 1280px page wrapper (before: table 1246 / form 1214 at 1920; CROUTON-ISSUES #33).
 - Done-means status (2026-11-20): sidebar concept groups ✓ (0.11); FK wiring 0 unwired ✓ (1.3); layouts for all concepts ✓; Text related lists ✓ (5.x, 11.3/11.4); annotation-in-context list + edit refresh ✓ (7c); anchor locator + tests + report ✓ (7a); creation with max+1 ✓ (0.8, 2.2, 5.8, 11.7 level); validate/typecheck/lint ✓ + regeneration drill ✓ (10.0–10.2); project.md ✓; screen real estate ✓ (above); related concepts ✓ — open in modals (user decision 2026-11-20, crouton can't deep-link #15).
+- QAS dump restored (2026-11-23): `evwrit` in evwrit-pg is now the full QAS `public` schema (323,533 texts, 1.94 M text_selection, 1.0 GB); the 17-text test DB is kept as `evwrit_test` (rollback: swap names back). The 2026-11-20 dump broke off (SSL EOF) after 177 tables → 19 tables (`text_structure_*` lookups, text_translation, typography_annotation, url, writing_direction) re-dumped data-only on 2026-11-23 and restored in between data and post-data; all 218 FKs + 360 PK/UQ created, so consistent. Re-added `annotation_override_annotation_id_idx` (initdb/021), sync-sequences (170), ANALYZE. Smoke: 197 resources, 0 failures, 7 s. QAS server DB is 5.2 GB only because it holds 4 `prev_*` backup schemas (≈1 GB each) next to `public`. No FK indexes on QAS: text_selection by text_id = 26 ms seq scan, typical workbench 63 ms; outlier p.sorb.2.69 (6,957 selections) → annotatedText 21.7 MB / 7.3 s (payload, not DB).
