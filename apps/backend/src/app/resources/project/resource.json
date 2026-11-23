@@ -79,6 +79,9 @@
       },
       "items": [
         {
+          "component": "RecordSafety"
+        },
+        {
           "type": "grid",
           "items": [
             {
@@ -103,7 +106,8 @@
     },
     "view": {
       "container": {
-        "mode": "page"
+        "mode": "modal",
+        "size": "xl"
       },
       "items": [
         {

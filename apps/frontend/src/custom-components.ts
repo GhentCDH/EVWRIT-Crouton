@@ -9,6 +9,10 @@ import ExternalLinks from './components/ExternalLinks.vue';
 import PapyrusImage from './components/PapyrusImage.vue';
 import TextAnnotations from './components/TextAnnotations.vue';
 import TextPapyrus from './components/TextPapyrus.vue';
+import WorkspaceHeader from './components/WorkspaceHeader.vue';
+import WorkspaceSection from './components/WorkspaceSection.vue';
+import EditionHelp from './components/EditionHelp.vue';
+import RecordSafety from './components/RecordSafety.vue';
 
 type ChildListConfig = {
   title: string; parent: string; child: string; childId: string; foreignKey: string;
@@ -61,7 +65,25 @@ const CHILD_LISTS: Record<string, ChildListConfig> = {
   },
 };
 
+const TEXT_SECTIONS = {
+  TextMetadataSection: { section: 'metadata', title: 'Text and metadata' },
+  TextMaterialitySection: { section: 'materiality', title: 'Materiality' },
+  TextPeopleSection: { section: 'people', title: 'Levels and people' },
+  TextPlacesSection: { section: 'places', title: 'Places and classification' },
+  TextReferencesSection: { section: 'references', title: 'Translations and references' },
+};
+
 export const customComponents: CustomComponentEntry[] = [
+  { tester: customComponentIs('RecordSafety', 10), renderer: markRaw(RecordSafety) },
+  { tester: customComponentIs('TextPapyrusReadOnly', 10), renderer: markRaw(defineComponent({ setup: () => () => h(TextPapyrus, { readonly: true }) })) },
+  { tester: customComponentIs('TextWorkspaceHeader', 10), renderer: markRaw(WorkspaceHeader) },
+  { tester: customComponentIs('TextWorkspaceHeaderReadOnly', 10), renderer: markRaw(defineComponent({ setup: () => () => h(WorkspaceHeader, { readonly: true }) })) },
+  { tester: customComponentIs('WorkbenchHeader', 10), renderer: markRaw(defineComponent({ setup: () => () => h(WorkspaceHeader, { workbench: true }) })) },
+  { tester: customComponentIs('EditionHelp', 10), renderer: markRaw(EditionHelp) },
+  ...Object.entries(TEXT_SECTIONS).map(([name, props]) => ({
+    tester: customComponentIs(name, 10),
+    renderer: markRaw(defineComponent({ name, setup: () => () => h(WorkspaceSection, props) })),
+  })),
   {
     tester: customComponentIs('AnnotatedTextViewer', 10),
     renderer: markRaw(AnnotatedTextViewer),
@@ -80,6 +102,10 @@ export const customComponents: CustomComponentEntry[] = [
   { tester: customComponentIs('PlaceLinks', 10), renderer: markRaw(links('PlaceLinks', 'place')) },
   { tester: customComponentIs('PapyrusImage', 10), renderer: markRaw(PapyrusImage) },
   { tester: customComponentIs('TextPapyrus', 10), renderer: markRaw(TextPapyrus) },
+  ...Object.entries(CHILD_LISTS).map(([name, cfg]) => ({
+    tester: customComponentIs(`${name}ReadOnly`, 10),
+    renderer: markRaw(childList(`${name}ReadOnly`, { ...cfg, readonly: true, canAdd: false, canDelete: false })),
+  })),
   ...Object.entries(CHILD_LISTS).map(([name, cfg]) => ({
     tester: customComponentIs(name, 10),
     renderer: markRaw(childList(name, cfg)),

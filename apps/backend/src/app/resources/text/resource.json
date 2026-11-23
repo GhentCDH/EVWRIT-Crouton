@@ -1173,6 +1173,15 @@
       },
       "items": [
         {
+          "component": "RecordSafety"
+        },
+        {
+          "component": "TextWorkspaceHeader"
+        },
+        {
+          "component": "TextMetadataSection"
+        },
+        {
           "type": "group",
           "title": "Identification",
           "items": [
@@ -1251,6 +1260,9 @@
           "title": "Content",
           "items": [
             {
+              "component": "EditionHelp"
+            },
+            {
               "type": "grid",
               "items": [
                 {
@@ -1297,6 +1309,9 @@
               ]
             }
           ]
+        },
+        {
+          "component": "TextMaterialitySection"
         },
         {
           "type": "collapse",
@@ -1550,6 +1565,9 @@
           ]
         },
         {
+          "component": "TextPeopleSection"
+        },
+        {
           "type": "group",
           "title": "Levels & people",
           "items": [
@@ -1560,6 +1578,9 @@
               "component": "TextPeople"
             }
           ]
+        },
+        {
+          "component": "TextPlacesSection"
         },
         {
           "type": "group",
@@ -1591,6 +1612,9 @@
           ]
         },
         {
+          "component": "TextReferencesSection"
+        },
+        {
           "type": "collapse",
           "title": "Images & links",
           "items": [
@@ -1605,23 +1629,21 @@
             "textTranslation",
             "textFlags"
           ]
-        },
-        {
-          "type": "collapse",
-          "title": "Annotations (in context)",
-          "items": [
-            {
-              "component": "TextAnnotations"
-            }
-          ]
         }
       ]
     },
     "view": {
       "container": {
-        "mode": "page"
+        "mode": "modal",
+        "size": "xl"
       },
       "items": [
+        {
+          "component": "TextWorkspaceHeaderReadOnly"
+        },
+        {
+          "component": "TextMetadataSection"
+        },
         {
           "type": "group",
           "title": "Identification",
@@ -1700,6 +1722,9 @@
           "title": "Content",
           "items": [
             {
+              "component": "EditionHelp"
+            },
+            {
               "type": "grid",
               "items": [
                 {
@@ -1748,11 +1773,14 @@
           ]
         },
         {
+          "component": "TextMaterialitySection"
+        },
+        {
           "type": "collapse",
           "title": "Materiality",
           "items": [
             {
-              "component": "TextPapyrus"
+              "component": "TextPapyrusReadOnly"
             },
             {
               "type": "grid",
@@ -1999,16 +2027,22 @@
           ]
         },
         {
+          "component": "TextPeopleSection"
+        },
+        {
           "type": "group",
           "title": "Levels & people",
           "items": [
             {
-              "component": "TextLevels"
+              "component": "TextLevelsReadOnly"
             },
             {
-              "component": "TextPeople"
+              "component": "TextPeopleReadOnly"
             }
           ]
+        },
+        {
+          "component": "TextPlacesSection"
         },
         {
           "type": "group",
@@ -2040,6 +2074,9 @@
           ]
         },
         {
+          "component": "TextReferencesSection"
+        },
+        {
           "type": "collapse",
           "title": "Images & links",
           "items": [
@@ -2053,15 +2090,6 @@
           "items": [
             "textTranslation",
             "textFlags"
-          ]
-        },
-        {
-          "type": "collapse",
-          "title": "Annotations (in context)",
-          "items": [
-            {
-              "component": "TextAnnotations"
-            }
           ]
         }
       ]

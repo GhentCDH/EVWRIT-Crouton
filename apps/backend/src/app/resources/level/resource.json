@@ -232,6 +232,9 @@
       },
       "items": [
         {
+          "component": "RecordSafety"
+        },
+        {
           "type": "grid",
           "items": [
             {
@@ -293,7 +296,8 @@
     },
     "view": {
       "container": {
-        "mode": "page"
+        "mode": "modal",
+        "size": "xl"
       },
       "items": [
         {
@@ -340,7 +344,7 @@
           "title": "People",
           "items": [
             {
-              "component": "LevelAttestations"
+              "component": "LevelAttestationsReadOnly"
             }
           ]
         },
@@ -349,7 +353,7 @@
           "title": "Generic structure",
           "items": [
             {
-              "component": "LevelStructures"
+              "component": "LevelStructuresReadOnly"
             }
           ]
         }

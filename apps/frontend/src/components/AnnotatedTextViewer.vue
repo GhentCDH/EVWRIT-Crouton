@@ -1,16 +1,17 @@
 <template>
   <div class="annotated-text-viewer flex flex-col gap-3">
-    <div v-if="!modelValue" class="text-sm opacity-60">No text loaded.</div>
+    <div v-if="!value" class="text-sm opacity-60">No text loaded.</div>
 
     <template v-else>
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Annotation types">
+      <div class="annotation-layer-controls flex flex-wrap gap-2" role="group" aria-label="Annotation types">
         <label
           v-for="type in types"
           :key="type.label"
+          :for="`${containerId}-${type.label}`"
           class="flex cursor-pointer items-center gap-2 rounded border border-base-300 px-2 py-1 text-sm"
           :class="{ 'opacity-40': !visible[type.label] }"
         >
-          <input v-model="visible[type.label]" type="checkbox" class="checkbox checkbox-xs" />
+          <input :id="`${containerId}-${type.label}`" v-model="visible[type.label]" type="checkbox" class="checkbox checkbox-xs" />
           <span class="inline-block h-3 w-3 rounded-sm" :style="{ background: colorOf(type.label) }" />
           <span>{{ nameOf(type.label) }}</span>
           <span class="opacity-60">{{ type.count }}</span>
@@ -39,10 +40,15 @@ import {
 } from '@ghentcdh/annotated-text';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
-import { annotationLayers, layerColor, layerName } from '../lib/annotation-layers';
+import { annotationLayers, annotationRefresh, scopeAnnotationSelection, layerColor, layerName } from '../lib/annotation-layers';
+import { useRecordId } from '../lib/record-id';
 import { AnnotatedTextViewerProperties, type ViewerAnnotation } from './AnnotatedTextViewer.properties';
 
 const props = defineProps(AnnotatedTextViewerProperties);
+const textId = useRecordId();
+watch(textId, scopeAnnotationSelection, { immediate: true });
+const value = computed(() => annotationRefresh.textId === textId.value && annotationRefresh.viewer
+  ? annotationRefresh.viewer : props.modelValue);
 
 // palette + layer visibility shared with AnnotationContextList
 const colorOf = layerColor;
@@ -54,12 +60,12 @@ const selected = ref<ViewerAnnotation | null>(null);
 
 const types = computed(() => {
   const counts = new Map<string, number>();
-  for (const a of props.modelValue?.annotations ?? []) counts.set(a.label, (counts.get(a.label) ?? 0) + 1);
+  for (const a of value.value?.annotations ?? []) counts.set(a.label, (counts.get(a.label) ?? 0) + 1);
   return [...counts].map(([label, count]) => ({ label, count }));
 });
 
 const visibleAnnotations = computed(() =>
-  (props.modelValue?.annotations ?? []).filter((a) => visible[a.label] !== false),
+  (value.value?.annotations ?? []).filter((a) => visible[a.label] !== false),
 );
 
 const styleFor = (a: ViewerAnnotation) => {
@@ -78,16 +84,16 @@ const destroy = () => {
 
 const render = async () => {
   destroy();
-  if (!props.modelValue) return;
+  if (!value.value) return;
   await nextTick();
-  if (!document.getElementById(containerId)) return;
+  if (!value.value || !document.getElementById(containerId)) return;
 
   instance = createAnnotatedText<ViewerAnnotation>(containerId, { textAdapter: TextLineAdapter() })
     // EVWRIT offsets are 1-based; the repository sends an inclusive end.
     .setAnnotationAdapterParams({ startOffset: 1 })
     .setRenderParams({ renderFn: (a: ViewerAnnotation) => a.target } as never)
     .setStyleParams({ styleFn: styleFor } as never)
-    .setText(props.modelValue.text)
+    .setText(value.value.text)
     .setAnnotations(visibleAnnotations.value);
 
   instance.on('click', (event: unknown) => {
@@ -98,16 +104,24 @@ const render = async () => {
 };
 
 watch(
-  () => props.modelValue,
+  value,
   (value) => {
     for (const t of types.value) if (!(t.label in visible)) visible[t.label] = true;
-    selected.value = null;
+    selected.value = value?.annotations.find((a) => a.id === annotationLayers.selectedKey) ?? null;
     if (value) render();
   },
   { immediate: true },
 );
 
 watch(visibleAnnotations, (annotations) => instance?.setAnnotations(annotations));
+watch(() => annotationLayers.selectedKey, (key) => {
+  selected.value = value.value?.annotations.find((a) => a.id === key) ?? null;
+});
 
 onBeforeUnmount(destroy);
 </script>
+
+<style scoped>
+.annotation-layer-controls { position: sticky; inset-block-start: 0; z-index: 2; background: var(--color-base-100, white); padding-block: .5rem; }
+.annotation-layer-controls label { min-block-size: 2.5rem; }
+</style>

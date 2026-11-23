@@ -1,4 +1,5 @@
 import { reactive } from 'vue';
+import type { AnnotatedTextValue } from '../components/AnnotatedTextViewer.properties';
 
 /** Layer colours: QAS palette (typography red, orthography orange, language blue, syntax green,
  *  lexis pink, morphology brown, hands purple) + structure layers. */
@@ -42,3 +43,33 @@ export const annotationLayers = reactive({
 });
 
 export const isLayerVisible = (kind: string) => annotationLayers.visible[kind] !== false;
+
+/** A refresh replaces the complete read model, so cards and highlights cannot diverge. */
+export const annotationRefresh = reactive({
+  textId: '',
+  version: 0,
+  viewer: null as AnnotatedTextValue | null,
+});
+
+export const publishAnnotationRefresh = (textId: string, viewer: AnnotatedTextValue) => {
+  annotationRefresh.textId = textId;
+  annotationRefresh.viewer = viewer;
+  annotationRefresh.version++;
+};
+
+/** Selection belongs to a text; layer preferences intentionally survive navigation. */
+let selectedTextId: string | undefined;
+export const scopeAnnotationSelection = (textId: string | undefined) => {
+  if (selectedTextId === textId) return;
+  selectedTextId = textId;
+  annotationLayers.selectedKey = null;
+  annotationRefresh.textId = '';
+  annotationRefresh.viewer = null;
+};
+
+export type ContextLine = { index: number; label: string | null; content: string; highlight?: [number, number] | null; role: 'before' | 'span' | 'after' };
+export type AnnotationItem = {
+  key: string; kind: string; resource: string; recordId: number; status: string;
+  storedText: string; found: string | null; lineStart: number | null; lineEnd: number | null;
+  lines: ContextLine[]; chips: { attr: string; value: string }[]; revisionStatus: string | null;
+};

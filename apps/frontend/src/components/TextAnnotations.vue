@@ -17,25 +17,30 @@ import { ref, watch } from 'vue';
 
 import AnnotatedTextViewer from './AnnotatedTextViewer.vue';
 import AnnotationContextList from './AnnotationContextList.vue';
+import type { AnnotationItem } from '../lib/annotation-layers';
 import { useRecordId } from '../lib/record-id';
 
 const textId = useRecordId();
 const api = useApi();
-const data = ref<any>(null);
+type AnnotationData = { annotatedText: import('./AnnotatedTextViewer.properties').AnnotatedTextValue; annotationList: { items: AnnotationItem[] } };
+const data = ref<AnnotationData | null>(null);
 const loading = ref(false);
 const error = ref<string | null>(null);
 
-watch(textId, async (id) => {
+watch(textId, async (id, _old, onCleanup) => {
+  let current = true;
+  onCleanup(() => { current = false; });
   data.value = null;
   error.value = null;
   if (!id) return;
   loading.value = true;
   try {
-    data.value = (await api.get(`/annotatedText/${id}`)).data;
+    const response = await api.get(`/annotatedText/${id}`);
+    if (current) data.value = response.data;
   } catch (e) {
-    error.value = `Could not load annotations: ${String(e)}`;
+    if (current) error.value = `Could not load annotations: ${String(e)}`;
   } finally {
-    loading.value = false;
+    if (current) loading.value = false;
   }
 }, { immediate: true });
 </script>

@@ -2,16 +2,17 @@
   <div class="child-list my-2">
     <div class="mb-2 flex items-center justify-between">
       <h3 class="text-base font-semibold">{{ title }}</h3>
-      <button v-if="parentId && canAdd" type="button" class="btn btn-primary btn-sm" @click="add">+ Add</button>
-      <span v-else-if="parentId && hint" class="text-xs opacity-60">{{ hint }}</span>
+      <button v-if="!readonly && parentId && canAdd" type="button" class="btn btn-primary btn-sm" @click="add">+ Add</button>
+      <span v-else-if="!readonly && parentId && hint" class="text-xs opacity-60">{{ hint }}</span>
     </div>
     <div v-if="!parentId" class="text-sm italic opacity-60">Save the record first to add {{ title.toLowerCase() }}.</div>
     <div v-else-if="error" class="alert alert-error text-sm">{{ error }}</div>
     <table v-else class="table table-sm w-full">
+      <caption class="sr-only">{{ title }}</caption>
       <thead>
         <tr>
-          <th v-for="c in columns" :key="c.field">{{ c.label }}</th>
-          <th class="w-24" />
+          <th v-for="c in columns" :key="c.field" scope="col">{{ c.label }}</th>
+          <th class="w-24" scope="col"><span class="sr-only">Actions</span></th>
         </tr>
       </thead>
       <tbody>
@@ -23,8 +24,9 @@
             <span v-else>{{ show(r, c.field) }}</span>
           </td>
           <td class="whitespace-nowrap text-right">
-            <button type="button" class="btn btn-ghost btn-xs" title="Edit" @click="edit(r)">Edit</button>
-            <button v-if="canDelete" type="button" class="btn btn-ghost btn-xs text-error" title="Delete" @click="remove(r)">Delete</button>
+            <button v-if="readonly" type="button" class="btn btn-ghost btn-xs" :aria-label="`View ${title} ${rowId(r)}`" @click="view(props.child, rowId(r))">View</button>
+            <button v-else type="button" class="btn btn-ghost btn-xs" :aria-label="`Edit ${title} ${rowId(r)}`" @click="edit(r)">Edit</button>
+            <button v-if="!readonly && canDelete" type="button" class="btn btn-ghost btn-xs text-error" title="Delete" @click="remove(r)">Delete</button>
           </td>
         </tr>
       </tbody>
@@ -40,7 +42,7 @@
 // every depth, so inner sub-tables replay the outer event (open a create form, or the record with the
 // same id in another table) — CROUTON-ISSUES #31. The edit modal uses the child's own top-level form,
 // whose sub-tables are correctly scoped.
-import { useApi } from '@ghentcdh/crouton-vue';
+import { JsonFormModalService, useApi, useCrouton } from '@ghentcdh/crouton-vue';
 import { ref, watch, type PropType } from 'vue';
 
 import { useCreateModal, useEditModal } from '../lib/edit-modal';
@@ -67,9 +69,11 @@ const props = defineProps({
   canAdd: { type: Boolean, default: true },
   canDelete: { type: Boolean, default: true },
   hint: { type: String, default: '' },
+  readonly: { type: Boolean, default: false },
 });
 
 const api = useApi();
+const crouton = useCrouton();
 const openEdit = useEditModal();
 const openCreate = useCreateModal();
 const parentId = useRecordId();
@@ -121,21 +125,40 @@ const errMsg = (e: unknown) => {
 };
 
 const edit = async (r: Record<string, unknown>) => {
+  if (props.readonly) return;
   message.value = '';
   const saved = (await openEdit(props.child, rowId(r))) as { error?: string } | null;
   if (saved?.error) message.value = saved.error;
   else if (saved) await reload();
 };
 
+const view = async (resource: string, id: string) => {
+  message.value = '';
+  try {
+    const def = await crouton.getFormDefById(resource);
+    const schema = def.schemas?.view;
+    if (!schema) throw new Error('This record has no view layout.');
+    const data = (await api.get(`${String(def.route ?? `/${resource}`).replace(/\/+$/, '')}/${id}`)).data;
+    JsonFormModalService.openViewModal({
+      data, schema: schema.data, uiSchema: schema.ui, http: api,
+      modalTitle: def.title ?? 'Related record', modalSize: 'xl',
+    });
+  } catch (e) {
+    message.value = errMsg(e);
+  }
+};
+
 const openRelated = async (o: { resource: string; idField: string }, r: Record<string, unknown>) => {
   const id = get(r, o.idField);
   if (id == null) return;
+  if (props.readonly) { await view(o.resource, String(id)); return; }
   const saved = (await openEdit(o.resource, String(id))) as { error?: string } | null;
   if (saved?.error) message.value = saved.error;
   else if (saved) await reload();
 };
 
 const add = async () => {
+  if (props.readonly) return;
   message.value = '';
   const pid = Number(parentId.value);
   const created = (await openCreate(props.child, { [props.foreignKey]: Number.isNaN(pid) ? parentId.value : pid })) as { error?: string } | null;
@@ -144,6 +167,7 @@ const add = async () => {
 };
 
 const remove = async (r: Record<string, unknown>) => {
+  if (props.readonly) return;
   message.value = '';
   if (!window.confirm(`Delete this ${props.title.toLowerCase().replace(/s$/, '')} (#${rowId(r)})?`)) return;
   try {

@@ -1,7 +1,9 @@
 <template>
+  <p v-if="error" role="status" class="text-sm">{{ error }}</p>
   <div v-if="ctx" class="mb-2 rounded border border-base-300 bg-base-200 p-2 text-sm">
     <div class="flex flex-wrap gap-x-3">
       <span class="font-semibold">{{ ctx.title }}</span>
+      <span>EVWRIT {{ ctx.textId }}</span>
       <span v-if="ctx.tmId" class="opacity-70">TM {{ ctx.tmId }}</span>
       <span v-if="ctx.era">{{ ctx.era }}</span>
       <span v-if="years">{{ years }}</span>
@@ -30,19 +32,24 @@ type Ctx = {
 const api = useApi();
 const selectionId = useRecordId('textSelectionId');
 const ctx = ref<Ctx | null>(null);
+const error = ref('');
 const years = computed(() => {
   const c = ctx.value;
   if (!c || c.yearBegin == null) return '';
   return c.yearEnd != null && c.yearEnd !== c.yearBegin ? `${c.yearBegin}–${c.yearEnd}` : String(c.yearBegin);
 });
 
-watch(selectionId, async (id) => {
+watch(selectionId, async (id, _old, onCleanup) => {
+  let current = true;
+  onCleanup(() => { current = false; });
+  error.value = '';
   ctx.value = null;
   if (!id) return;
   try {
-    ctx.value = (await api.get(`/evwrit/selection/${id}/context`)).data;
+    const response = await api.get(`/evwrit/selection/${id}/context`);
+    if (current) ctx.value = response.data;
   } catch {
-    ctx.value = null;
+    if (current) error.value = 'Text context could not be loaded. Close and reopen the editor to retry.';
   }
 }, { immediate: true });
 </script>

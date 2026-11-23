@@ -141,6 +141,9 @@
       },
       "items": [
         {
+          "component": "WorkbenchHeader"
+        },
+        {
           "type": "grid",
           "items": [
             {

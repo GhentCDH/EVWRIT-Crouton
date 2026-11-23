@@ -377,6 +377,9 @@
       },
       "items": [
         {
+          "component": "RecordSafety"
+        },
+        {
           "component": "AnnotationContextHeader"
         },
         {

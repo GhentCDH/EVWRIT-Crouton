@@ -157,12 +157,15 @@ export const LAYOUTS = {
   text: (() => {
     const col = (title, ...items) => ({ type: 'collapse', title, items });
     const sections = (fk) => [
+      { component: 'TextWorkspaceHeader' },
+      { component: 'TextMetadataSection' },
       group('Identification', grid(fk ? ro('textId') : c('textId', 2), c('title', 4), c('tmId', 2), c(fk ? 'archiveId' : 'archive', 4),
         c(fk ? 'revisionStatusId' : 'revisionStatusRef', 3), c(fk ? 'textFormatId' : 'textFormat', 3), c('textFormatUncertain', 2), c('noKnownTranslation', 2)),
         { component: 'TextLinks' }),
       group('Date', grid(c('yearBegin', 3), c('yearEnd', 3), c(fk ? 'eraId' : 'era', 4), c('dateUncertain', 2))),
-      group('Content', grid({ id: 'text', colspan: 12, type: 'textarea' }, { id: 'apparatus', colspan: 6, type: 'textarea' }, { id: 'summary', colspan: 6, type: 'textarea' },
+      group('Content', { component: 'EditionHelp' }, grid({ id: 'text', colspan: 12, type: 'textarea' }, { id: 'apparatus', colspan: 6, type: 'textarea' }, { id: 'summary', colspan: 6, type: 'textarea' },
         { id: 'content', colspan: 6, type: 'textarea' }, { id: 'remark', colspan: 6, type: 'textarea' }, c('comment', 4), c('note', 4), c('inventory', 4), c('archeologicalContext', 12))),
+      { component: 'TextMaterialitySection' },
       col('Materiality', { component: 'TextPapyrus' }, grid(
         c('isRecto', 2), c('isVerso', 2), c('isTransversaCharta', 2), c('rectoVersoUncertain', 3), c('writingDirectionUncertain', 3),
         c('width', 2), c(fk ? 'preservationStatusWId' : 'preservationStatusW', 4), c('height', 2), c(fk ? 'preservationStatusHId' : 'preservationStatusH', 4),
@@ -176,13 +179,15 @@ export const LAYOUTS = {
         ro('greekRelative'), ro('latinRelative'), ro('copticRelative'), ro('arabicRelative'),
         ro('greekAbsolute'), ro('latinAbsolute'), ro('copticAbsolute'), ro('arabicAbsolute'),
         { id: 'textLemmas', readonly: true, colspan: 12, type: 'textarea' }, { id: 'textEdited', readonly: true, colspan: 12, type: 'textarea' }, { id: 'textScrubbed', readonly: true, colspan: 12, type: 'textarea' })),
+      { component: 'TextPeopleSection' },
       group('Levels & people', { component: 'TextLevels' }, { component: 'TextPeople' }),
+      { component: 'TextPlacesSection' },
       group('Places', 'textLocation'),
       col('Classification', 'textKeyword', 'textProject', 'textLanguage', 'textScript', 'textSocialDistance', 'textCollaborator'),
       col('Materiality (lists)', 'textMaterial', 'textForm', 'textWritingDirection', 'textPreservationState'),
+      { component: 'TextReferencesSection' },
       col('Images & links', 'textImage', 'textUrl'),
       col('Translation & flags', 'textTranslation', 'textFlags'),
-      col('Annotations (in context)', { component: 'TextAnnotations' }),
     ];
     return {
       form: { container: page, items: sections(true) },
@@ -203,7 +208,7 @@ export const LAYOUTS = {
   layoutTextStructure: annotationForm([], [c('layoutTextStructurePartId', 4), c('layoutTextStructurePartNumber', 2), c('preservationStatus', 6), c('comment', 12)], ['layoutTextStructureAnnotation']),
   layoutTextStructureAnnotation: annotationForm([], [c('layoutTextStructureId', 12)]),
   annotatedText: {
-    form: { container: page, items: [grid(ro('title', 8), ro('tmId', 2), ro('annotationCount', 2), { id: 'annotatedText', colspan: 7, hideLabel: true }, { id: 'papyrus', colspan: 5, hideLabel: true }, { id: 'annotationList', colspan: 12, hideLabel: true })] },
+    form: { container: page, items: [{ component: 'WorkbenchHeader' }, grid(ro('title', 8), ro('tmId', 2), ro('annotationCount', 2), { id: 'annotatedText', colspan: 7, hideLabel: true }, { id: 'papyrus', colspan: 5, hideLabel: true }, { id: 'annotationList', colspan: 12, hideLabel: true })] },
   },
   level: {
     form: { container: page, items: [
@@ -231,3 +236,25 @@ export const LAYOUTS = {
   textTranslation: { table: { density: 'compact', items: [{ id: 'isoLanguageId', width: 'xs' }, { id: 'text' }] } },
   textFlags: { table: { density: 'compact', items: [{ id: 'needsAttention' }, { id: 'reviewDone' }] } },
 };
+
+// Keep Crouton's native view modal: page-mode View incorrectly mounts an edit form in 0.1.0.
+// These wrappers use the same components with mutations disabled for the read-only context.
+const readOnlyComponents = new Set(['TextLevels', 'TextPeople', 'LevelAttestations', 'LevelStructures', 'PersonAttestations', 'ArchiveTexts', 'TextPapyrus', 'TextWorkspaceHeader']);
+const readOnlyItems = (items) => items?.map((item) => {
+  if (!item || typeof item !== 'object') return item;
+  return { ...item,
+    ...(item.component && readOnlyComponents.has(item.component) ? { component: `${item.component}ReadOnly` } : {}),
+    ...(item.items ? { items: readOnlyItems(item.items) } : {}),
+  };
+});
+const enhanceLayout = (layout, name) => ({
+  ...layout,
+  ...(layout.form ? { form: { ...layout.form, items: [...(name === 'annotatedText' ? [] : [{ component: 'RecordSafety' }]), ...(layout.form.items ?? [])] } } : {}),
+  ...(layout.view ? { view: { ...layout.view,
+    container: { ...layout.view.container, mode: 'modal', size: 'xl' },
+    items: readOnlyItems(layout.view.items),
+  } } : {}),
+});
+for (const [name, layout] of Object.entries(LAYOUTS)) {
+  LAYOUTS[name] = typeof layout === 'function' ? (resource) => enhanceLayout(layout(resource), name) : enhanceLayout(layout, name);
+}
