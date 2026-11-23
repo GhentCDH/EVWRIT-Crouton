@@ -6,3 +6,4 @@ generated
 *.tsbuildinfo
 var/
 .nx/
+.env.prod

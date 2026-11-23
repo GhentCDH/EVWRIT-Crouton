@@ -1,0 +1,17 @@
+**/node_modules
+**/dist
+dist
+generated
+.nx
+.git
+.env
+.env.*
+!.env.example
+**/*.tsbuildinfo
+.claude
+.cursor
+.vscode
+.crouton
+var
+db
+tools/sql/*.out.txt

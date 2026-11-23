@@ -1,0 +1,23 @@
+# EVWRIT crouton admin on a docker host: one container (Caddy :8080 → Vue build + /api → NestJS).
+# The PostgreSQL database is external (DATABASE_URL). See DEPLOY.md.
+#
+#   cp .env.prod.example .env.prod   # fill in DATABASE_URL, EVWRIT_MEDIA_SECRET, ...
+#   docker compose -f compose.prod.yml up -d --build      # build on the host from this checkout
+#   docker compose -f compose.prod.yml up -d --no-build   # or run an image loaded with docker load
+name: evwrit-crouton
+
+services:
+  app:
+    image: evwrit-crouton:${TAG:-latest}
+    build:
+      context: .
+      args:
+        VERSION: ${TAG:-latest}
+        BUILD_SHA: ${BUILD_SHA:-unknown}
+    env_file: .env.prod
+    ports:
+      - "${HOST_BIND:-127.0.0.1}:${HOST_PORT:-8080}:8080"
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
