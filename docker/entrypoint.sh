@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts the NestJS backend (tsx, from source) and Caddy; exits when either stops so Docker restarts the container.
+# Starts the compiled NestJS backend and Caddy (PID 1 is tini); exits when either stops so Docker restarts the container.
 set -euo pipefail
 
 : "${DATABASE_URL:?DATABASE_URL is required}"
@@ -23,8 +23,8 @@ else
   echo "[entrypoint] basic auth disabled: restrict access at the proxy / network level"
 fi
 
-cd /app/apps/backend
-NODE_PATH=/app/node_modules /app/node_modules/.bin/tsx --tsconfig tsconfig.json src/main.ts &
+cd /app
+node dist/apps/backend/main.js &
 backend=$!
 caddy run --config /etc/caddy/Caddyfile --adapter caddyfile &
 web=$!

@@ -1,0 +1,42 @@
+# Production image ghcr.io/ghentcdh/evwrit-crouton (Dockerfile, stage `runtime`), built and published
+# with the GhentCDH shared workflow (org policy): https://github.com/GhentCDH/.github/blob/main/WORKFLOWS.md
+#
+#   tag vX.Y.Z        -> X.Y.Z, X.Y, X, latest (no latest for pre-releases)
+#   push to main      -> main
+#   pull request      -> build check only (no push)
+#
+# linux/amd64 only (the docker hosts); add linux/arm64 to `platforms` if an arm64 host needs it.
+# The repository is private, so the package is private: hosts pull with `docker login ghcr.io` and a
+# classic PAT with read:packages. If the push fails with 403, grant this repository Write access under
+# the package settings (Manage Actions access).
+name: Image
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # cancel superseded branch / PR builds, never a release
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  image:
+    permissions:
+      contents: read
+      packages: write # a called workflow cannot raise its own permissions (also needed to read the build cache)
+    uses: GhentCDH/.github/.github/workflows/ghcr-publish.yaml@v1
+    with:
+      image: ghentcdh/evwrit-crouton
+      target: runtime
+      platforms: linux/amd64
+      build-args: |
+        VERSION=${{ github.ref_name }}
+        BUILD_SHA=${{ github.sha }}
+      push: ${{ github.event_name != 'pull_request' }}

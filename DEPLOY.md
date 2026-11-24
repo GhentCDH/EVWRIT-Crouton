@@ -1,50 +1,69 @@
 # Deploying the EVWRIT crouton admin
 
-The admin ships as **one Docker image**, `evwrit-crouton`:
+The admin ships as **one Docker image**, `ghcr.io/ghentcdh/evwrit-crouton`, built from the `runtime` stage of `Dockerfile`. It is about 450 MB.
 
 | Inside the container | Port | Notes |
 |---|---|---|
 | Caddy | 8080 (exposed) | Serves the Vue build from `/srv` and proxies `/api/*` (with the `/api` prefix stripped) to the backend. Optional basic auth. |
-| NestJS backend (crouton-api) | 3000 (internal) | Runs from source with `tsx`, as in dev, because crouton loads each resource's `hooks.ts` / `repository.ts` at runtime. |
+| NestJS backend (crouton-api) | 3000 (internal) | Compiled JS: `node dist/apps/backend/main.js`. |
+| tini | PID 1 | Forwards signals. If node or Caddy exits, the container stops, and `restart: unless-stopped` restarts it. |
 
-PostgreSQL is **not** part of the image. Point `DATABASE_URL` at a database that holds the EVWRIT schema. The app runs no migrations.
+PostgreSQL is **not** in the image. Point `DATABASE_URL` at a database that holds the EVWRIT schema. The app runs no migrations.
 
-Files: `Dockerfile`, `docker/Caddyfile`, `docker/entrypoint.sh`, `compose.prod.yml`, `.env.prod.example`.
+## How the image is built
+
+The Dockerfile has two stages, the same layout as the BantuLex admin:
+
+- **`build`** uses the full workspace:
+  1. `pnpm install`, then `crouton update resources --skip-pull`, which generates the Prisma client and zod types from `prisma/default/schema.prisma` without a database.
+  2. Vite builds the frontend.
+  3. `tsup` builds the backend (`apps/backend/tsup.config.ts`).
+     - Every backend source file is compiled to its **own** `.js` file, keeping the `src/` layout, and the `resource.json` files are copied next to them. Crouton loads each resource's `hooks` / `repository` / `schema` module at runtime, trying `.ts` first and then `.js`.
+     - Relative imports stay `require('./x.js')`, so each module is loaded once, as in dev.
+     - The generated zod types are compiled once, to `generated-types.js`.
+     - The data-source `index.js` exports the Prisma client directly. Crouton loads data sources with `import()`, which would otherwise wrap a CommonJS module in `{ default: … }`.
+  4. `pnpm deploy --prod` collects the backend's runtime dependencies. The Prisma CLI and its toolchain arrive as an optional peer of `@prisma/client` (Studio, PGlite, TypeScript, schema engines) and are removed, along with the query compilers for other databases.
+- **`runtime`** contains only node, tini, the Caddy binary, `dist/`, the pruned `node_modules`, `crouton.json` / `crouton.enums.json` and the frontend build.
+
+Local build, for testing (it produces your machine's architecture; CI builds amd64):
+```sh
+docker build -t evwrit-crouton:local .
+```
+
+## Publishing (GitHub Actions)
+
+`.github/workflows/image.yml` calls the org's shared workflow `GhentCDH/.github/.github/workflows/ghcr-publish.yaml@v1` with `target: runtime` and `platforms: linux/amd64`:
+
+| Trigger | Image tags |
+|---|---|
+| tag `v1.2.3` | `1.2.3`, `1.2`, `1`, `latest` (no `latest` for pre-releases) |
+| push to `main` | `main` |
+| pull request | build only, no push |
+
+To make a release: `git tag v1.0.0 && git push origin v1.0.0`.
+
+The repository is private, so the GHCR package is private too:
+- **Pulling:** a host needs `docker login ghcr.io -u <user>` with a classic personal access token that has `read:packages`. GHCR does not accept fine-grained tokens.
+- **If a push fails with 403:** in the package settings (GitHub → GhentCDH → Packages → evwrit-crouton → Manage Actions access), give this repository Write access.
 
 ## Security: there is no login
 
 Anyone who can reach the app can create, edit and delete EVWRIT records. Protect it with at least one of these:
 - the load balancer or proxy in front of it (IP allowlist, VPN, SSO forward-auth), or
 - the built-in basic auth: set `BASIC_AUTH_USER` and `BASIC_AUTH_HASH`.
-  - Generate the hash with `docker run --rm --entrypoint caddy evwrit-crouton:latest hash-password --plaintext '…'`.
+  - Generate the hash with `docker run --rm --entrypoint caddy ghcr.io/ghentcdh/evwrit-crouton:latest hash-password --plaintext '…'`.
   - In `.env.prod`, write every `$` in the hash as `$$`, because docker compose interpolates env files.
   - `/health` stays public.
 
 `compose.prod.yml` binds to `127.0.0.1` by default (`HOST_BIND`). Change that only when the proxy runs on another machine.
 
-## Build
-
-```sh
-docker build -t evwrit-crouton:$(git describe --always) -t evwrit-crouton:latest \
-  --build-arg VERSION=$(git describe --always) --build-arg BUILD_SHA=$(git rev-parse HEAD) .
-```
-
-The build needs no database. It generates the Prisma client and zod types from `prisma/default/schema.prisma` with `crouton update resources --skip-pull` and builds the frontend with Vite. The image is about 1.1 GB, because the backend runs from source with its full `node_modules`.
-
 ## Run on a docker host
 
-Option A: build on the host from a checkout.
 ```sh
-git clone git@github.com:GhentCDH/EVWRIT-Crouton.git && cd EVWRIT-Crouton
+# next to compose.prod.yml:
 cp .env.prod.example .env.prod && $EDITOR .env.prod
-docker compose -f compose.prod.yml up -d --build
-```
-
-Option B: copy an image you built locally.
-```sh
-docker save evwrit-crouton:latest | gzip | ssh <host> 'gunzip | docker load'
-# on the host, next to compose.prod.yml and .env.prod:
-docker compose -f compose.prod.yml up -d --no-build
+docker login ghcr.io
+TAG=1.0.0 docker compose -f compose.prod.yml up -d          # or TAG=main for the latest main build
 ```
 
 Variables (in `.env.prod`, or set for compose):
@@ -56,14 +75,13 @@ Variables (in `.env.prod`, or set for compose):
 | `EVWRIT_PUBLIC_URL` | no | Base URL for the "public page" links. Default: `https://qas.data.evwrit.ugent.be`. |
 | `BASIC_AUTH_USER`, `BASIC_AUTH_HASH` | no | Enable basic auth (see above). |
 | `ENVIRONMENT` | no | Label shown in `/health.json` and `/config.json`. |
-| `HOST_PORT`, `HOST_BIND`, `TAG` | no (compose) | Host port (default 8080), bind address (default 127.0.0.1) and image tag. |
+| `TAG`, `HOST_PORT`, `HOST_BIND` | no (compose) | Image tag (default `latest`), host port (default 8080), bind address (default 127.0.0.1). |
 
 ## Health and operations
 
 - `GET /health`: Caddy is up. It is public and returns version and build SHA.
 - The Docker `HEALTHCHECK` checks both the backend (`/crouton/status.json` on port 3000) and Caddy.
-- `docker compose -f compose.prod.yml logs -f`: the Nest and Caddy logs are on stdout.
-- If either process inside the container exits, the container stops and `restart: unless-stopped` restarts it.
+- `docker compose -f compose.prod.yml logs -f`: the Nest and Caddy logs are on stdout. Source maps are enabled for stack traces.
 - API docs (Swagger) are at `/api/docs`.
 
 ## After a database restore

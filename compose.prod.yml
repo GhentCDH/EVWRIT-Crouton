@@ -2,15 +2,17 @@
 # The PostgreSQL database is external (DATABASE_URL). See DEPLOY.md.
 #
 #   cp .env.prod.example .env.prod   # fill in DATABASE_URL, EVWRIT_MEDIA_SECRET, ...
-#   docker compose -f compose.prod.yml up -d --build      # build on the host from this checkout
-#   docker compose -f compose.prod.yml up -d --no-build   # or run an image loaded with docker load
+#   docker login ghcr.io             # classic PAT with read:packages (private package)
+#   TAG=1.0.0 docker compose -f compose.prod.yml up -d    # pull + run a published release
+#   docker compose -f compose.prod.yml up -d --build      # or build locally from this checkout
 name: evwrit-crouton
 
 services:
   app:
-    image: evwrit-crouton:${TAG:-latest}
+    image: ghcr.io/ghentcdh/evwrit-crouton:${TAG:-latest}
     build:
       context: .
+      target: runtime
       args:
         VERSION: ${TAG:-latest}
         BUILD_SHA: ${BUILD_SHA:-unknown}
