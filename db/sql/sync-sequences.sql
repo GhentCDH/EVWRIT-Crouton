@@ -9,14 +9,16 @@ begin
   for r in
     select s.relname seq, t.relname tbl, a.attname col
     from pg_class s
+    join pg_namespace ns on ns.oid = s.relnamespace
     join pg_depend d on d.objid = s.oid and d.deptype in ('a','i')
     join pg_class t on t.oid = d.refobjid
     join pg_attribute a on a.attrelid = t.oid and a.attnum = d.refobjsubid
-    where s.relkind = 'S'
+    -- public only: the QAS database also holds prev_* backup schemas with the same table names
+    where s.relkind = 'S' and ns.nspname = 'public'
   loop
-    execute format('select max(%I) from %I', r.col, r.tbl) into mx;
+    execute format('select max(%I) from public.%I', r.col, r.tbl) into mx;
     if mx is not null then
-      perform setval(r.seq::regclass, greatest(mx, (select last_value from pg_sequences where sequencename = r.seq)), true);
+      perform setval(format('public.%I', r.seq)::regclass, greatest(mx, (select last_value from pg_sequences where schemaname = 'public' and sequencename = r.seq)), true);
       n := n + 1;
     end if;
   end loop;

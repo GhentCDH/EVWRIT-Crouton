@@ -87,3 +87,23 @@ Variables (in `.env.prod`, or set for compose):
 ## After a database restore
 
 Run `db/sql/sync-sequences.sql` against the database. Otherwise inserts with a default id fail.
+
+## QAS deployment (gcdhdockqas1)
+
+| | |
+|---|---|
+| URL | https://qas.evwrit-admin.ghentcdh.be (basic auth, realm `evwrit`, user `evwrit`) |
+| DNS | `qas.evwrit-admin.ghentcdh.be` CNAME `gcdhdockqas1.ugent.be.` (Hetzner, zone ghentcdh.be) |
+| Caddy | caddy-config `hosts/dockqas1/sites-available/be.ghentcdh.evwrit-admin.qas.caddy` → `127.0.0.1:8195` |
+| Service | `/etc/docker/compose/evwrit_admin_qas/` (`compose.yml`, root-only `.env`), systemd `evwrit_admin_qas.service` |
+| Image | `ghcr.io/ghentcdh/evwrit-crouton:0.1.0` (host is logged in to ghcr.io as root) |
+| Database | `evwrit_qas` on gcdhpsqlqas1 (the shared QAS database: edits are live on QAS) |
+
+Upgrade to a new release:
+```
+sudo sed -i 's#evwrit-crouton:.*#evwrit-crouton:<version>#' /etc/docker/compose/evwrit_admin_qas/compose.yml
+cd /etc/docker/compose/evwrit_admin_qas && sudo docker compose pull
+sudo systemctl restart evwrit_admin_qas.service
+```
+
+The QAS sequences were synced with `db/sql/sync-sequences.sql` on 2026-11-24 (168 of 180 were behind `max(id)`). Re-run it after any restore of the QAS database.
