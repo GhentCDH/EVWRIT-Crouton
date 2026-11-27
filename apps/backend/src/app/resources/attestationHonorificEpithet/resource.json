@@ -99,6 +99,24 @@
           "id": "honorificEpithet"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "attestation",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "label"
+          }
+        },
+        {
+          "id": "honorificEpithet",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        }
+      ]
     }
   }
 }

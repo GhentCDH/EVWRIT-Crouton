@@ -227,7 +227,11 @@
             {
               "id": "textSelection",
               "colspan": 12,
-              "label": "Selected text"
+              "label": "Selected text",
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "text"
+              }
             }
           ]
         },
@@ -267,7 +271,13 @@
           "type": "group",
           "title": "Related",
           "items": [
-            "genericTextStructureAnnotation"
+            {
+              "id": "genericTextStructureAnnotation",
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "name"
+              }
+            }
           ]
         }
       ]

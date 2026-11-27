@@ -9,6 +9,7 @@ import ExternalLinks from './components/ExternalLinks.vue';
 import PapyrusImage from './components/PapyrusImage.vue';
 import TextAnnotations from './components/TextAnnotations.vue';
 import TextPapyrus from './components/TextPapyrus.vue';
+import RelationLabels from './components/RelationLabels.vue';
 import WorkspaceHeader from './components/WorkspaceHeader.vue';
 import EditionHelp from './components/EditionHelp.vue';
 import RecordSafety from './components/RecordSafety.vue';
@@ -65,6 +66,7 @@ const CHILD_LISTS: Record<string, ChildListConfig> = {
 };
 
 export const customComponents: CustomComponentEntry[] = [
+  { tester: customComponentIs('RelationLabels', 10), renderer: markRaw(RelationLabels) },
   { tester: customComponentIs('RecordSafety', 10), renderer: markRaw(RecordSafety) },
   { tester: customComponentIs('TextPapyrusReadOnly', 10), renderer: markRaw(defineComponent({ setup: () => () => h(TextPapyrus, { readonly: true }) })) },
   { tester: customComponentIs('TextWorkspaceHeader', 10), renderer: markRaw(WorkspaceHeader) },

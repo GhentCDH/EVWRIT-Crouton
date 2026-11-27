@@ -99,6 +99,24 @@
           "id": "preservationState"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "preservationState",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        },
+        {
+          "id": "text",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        }
+      ]
     }
   }
 }

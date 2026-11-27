@@ -102,6 +102,24 @@
           "id": "project"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "project",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        },
+        {
+          "id": "text",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        }
+      ]
     }
   }
 }

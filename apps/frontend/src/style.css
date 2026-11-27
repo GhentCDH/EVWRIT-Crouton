@@ -65,6 +65,9 @@ aside a, aside summary, [role="complementary"] a, [role="complementary"] summary
 .workspace-save-note { font-size: .8rem; color: #525d6b; margin-block-start: .5rem; }
 /* crouton tabs: the tab label already names the panel; hide the panel group's own heading */
 [role="tabpanel"] > div > h3:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* RelationLabels chips: show the whole name (crouton's RelationButton caps itself at 200px inline) */
+.relation-labels button { max-width: 100% !important; }
+.relation-labels button .truncate { white-space: normal; }
 .edition-help { color: #384352; font-size: .9rem; margin-block: .5rem; }
 .edition-help summary { cursor: pointer; padding-block: .5rem; color: #164d9b; }
 .edition-reading { white-space: pre-wrap; overflow-wrap: anywhere; font: 1.1rem/1.8 Georgia, serif; max-block-size: 28rem; overflow: auto; padding: 1rem; background: #f7f8fa; color: #17202c; }

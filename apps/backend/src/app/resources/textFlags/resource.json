@@ -94,6 +94,19 @@
           "id": "reviewDone"
         }
       ]
+    },
+    "view": {
+      "items": [
+        "needsAttention",
+        "reviewDone",
+        {
+          "id": "text",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        }
+      ]
     }
   }
 }

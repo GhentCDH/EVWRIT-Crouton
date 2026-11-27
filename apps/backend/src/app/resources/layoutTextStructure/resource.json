@@ -453,7 +453,11 @@
             {
               "id": "textSelection",
               "colspan": 12,
-              "label": "Selected text"
+              "label": "Selected text",
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "text"
+              }
             }
           ]
         },
@@ -528,7 +532,13 @@
           "type": "group",
           "title": "Related",
           "items": [
-            "layoutTextStructureAnnotation"
+            {
+              "id": "layoutTextStructureAnnotation",
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "name"
+              }
+            }
           ]
         }
       ]

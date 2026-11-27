@@ -164,5 +164,35 @@
     "labels": [
       "category"
     ]
+  },
+  "layout": {
+    "view": {
+      "items": [
+        "category",
+        "subcategory",
+        "hypercategory",
+        {
+          "id": "levelCategoryCategory",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        },
+        {
+          "id": "levelCategoryHypercategory",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        },
+        {
+          "id": "levelCategorySubcategory",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        }
+      ]
+    }
   }
 }

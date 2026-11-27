@@ -142,7 +142,13 @@
           "type": "group",
           "title": "Related",
           "items": [
-            "textUrl"
+            {
+              "id": "textUrl",
+              "options": {
+                "customComponent": "RelationLabels",
+                "summary": true
+              }
+            }
           ]
         }
       ]

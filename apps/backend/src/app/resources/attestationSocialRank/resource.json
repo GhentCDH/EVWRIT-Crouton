@@ -99,6 +99,24 @@
           "id": "socialRank"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "attestation",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "label"
+          }
+        },
+        {
+          "id": "socialRank",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        }
+      ]
     }
   }
 }

@@ -102,6 +102,24 @@
           "id": "region"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "location",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "label"
+          }
+        },
+        {
+          "id": "region",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        }
+      ]
     }
   }
 }

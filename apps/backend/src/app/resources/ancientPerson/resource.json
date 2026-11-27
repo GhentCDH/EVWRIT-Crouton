@@ -228,7 +228,11 @@
                     },
                     {
                       "id": "gender",
-                      "colspan": 3
+                      "colspan": 3,
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "name"
+                      }
                     }
                   ]
                 },

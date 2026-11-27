@@ -99,6 +99,24 @@
           "id": "levelCategory"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "levelCategory",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "label"
+          }
+        },
+        {
+          "id": "level",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "label"
+          }
+        }
+      ]
     }
   }
 }

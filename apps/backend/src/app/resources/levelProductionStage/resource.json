@@ -104,6 +104,25 @@
           "id": "isUncertain"
         }
       ]
+    },
+    "view": {
+      "items": [
+        "isUncertain",
+        {
+          "id": "level",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "label"
+          }
+        },
+        {
+          "id": "productionStage",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        }
+      ]
     }
   }
 }

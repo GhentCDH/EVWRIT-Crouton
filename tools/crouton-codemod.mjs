@@ -246,8 +246,85 @@ const ensureScalarTableColumn = (j) => {
   cols[pk].label ??= 'ID';
 };
 
+// Read-only views: crouton 0.2's relation chips are labelled with options.displayKey, which the view schema never
+// carries, so they fall back to `id` (absent here) and are empty; a null relation still gets an empty chip.
+// Every visible relation item in layout.view gets the RelationLabels component (apps/frontend/src/components)
+// with a labelPath. Resources without a hand-made view get one generated from their visible columns (rebuilt on
+// every run, so new columns appear). One-to-many link rows hold only ids: on the owning side (text → textLocation)
+// findOne includes the other side; on the back side (location → textLocation, tens of thousands of texts) the
+// view shows a count instead (a nested include made GET /location/2058 87 MB).
+const RELATION_VIEW = 'RelationLabels';
+const viewRelations = (j, byName, sidebarMap) => {
+  const cols = j.columns ?? {};
+  const targetOf = (rel) => byName[path.basename(path.dirname(rel.resource))];
+  const modelOf = (t) => { const m = t?.source?.model ?? t?.name ?? ''; return m ? m[0].toUpperCase() + m.slice(1) : ''; };
+  const hooksSrc = (() => { try { return fs.readFileSync(path.join(RES, j.name, 'hooks.ts'), 'utf8'); } catch { return ''; } })();
+  // a plain column of the target that names it: the computed 'label' only exists where a hook adds it
+  const plainName = (t) => {
+    const L = labelOf(modelOf(t));
+    const own = [L.display, ...(L.search ?? []), 'name', 'title'].find((k) => k && k !== 'label' && t?.columns?.[k]);
+    return own ?? 'name';
+  };
+  const isLink = (col) => sidebarMap[targetOf(cols[col].relation)?.name]?.group === 'links';
+  const backSide = (col) => cols[col].relation.type !== 'manyToOne' && isLink(col) && !targetOf(cols[col].relation).name.startsWith(j.name);
+  const labelPath = (col) => {
+    const c = cols[col];
+    const t = targetOf(c.relation);
+    if (!t || backSide(col)) return undefined;
+    if (c.relation.type === 'manyToOne') {
+      const d = c.relation.displayKey ?? c.displayKey;
+      const included = hooksSrc.includes(`"rel":"${col}"`);
+      return d && (d !== 'label' || included) ? d : plainName(t);
+    }
+    if (isLink(col)) {
+      const other = Object.entries(t.columns ?? {}).find(([, oc]) => oc.relation?.type === 'manyToOne' && oc.relation.foreignKey !== c.relation.foreignKey);
+      if (other) return `${other[0]}.${plainName(targetOf(other[1].relation))}`;
+    }
+    return plainName(t);
+  };
+  const visible = (col) => cols[col]?.relation && !cols[col].hiddenInView;
+  const decorate = (item) => {
+    const id = typeof item === 'string' ? item : item?.id;
+    if (id && visible(id)) {
+      const base = typeof item === 'string' ? { id } : item;
+      const lp = labelPath(id);
+      const { labelPath: _lp, summary: _s, ...keep } = base.options ?? {};
+      return { ...base, options: { ...keep, customComponent: RELATION_VIEW, ...(lp ? { labelPath: lp } : {}), ...(backSide(id) ? { summary: true } : {}) } };
+    }
+    return item && typeof item === 'object' && Array.isArray(item.items) ? { ...item, items: item.items.map(decorate) } : item;
+  };
+  // a view this pass generated: a flat list of column ids (with only our options), no container
+  const looksGenerated = (v) => !v || (!v.container && (v.items ?? []).every((it) => typeof it === 'string' || (it && Object.keys(it).every((k) => k === 'id' || k === 'options'))));
+  const fromLayouts = typeof LAYOUTS[j.name] === 'function' || !!LAYOUTS[j.name]?.view;
+  if (!fromLayouts && looksGenerated(j.layout?.view)) {
+    const rels = Object.keys(cols).filter(visible);
+    if (!rels.length) {
+      if (j.layout?.view) { delete j.layout.view; if (!Object.keys(j.layout).length) delete j.layout; }
+      return;
+    }
+    j.layout ??= {};
+    j.layout.view = { items: Object.keys(cols).filter((k) => !cols[k].hiddenInView).map((k) => k) };
+  }
+  if (!j.layout?.view) return;
+  j.layout.view = { ...j.layout.view, items: j.layout.view.items.map(decorate) };
+  // link rows: include the other side so its name is available (e.g. textLocation.location)
+  const nested = Object.keys(cols).filter((k) => visible(k) && cols[k].relation.type !== 'manyToOne' && labelPath(k)?.includes('.'))
+    .map((k) => `${k}.${labelPath(k).split('.')[0]}`);
+  // drop nested link includes from earlier runs, then add the current ones
+  const isOld = (x) => typeof x === 'string' && x.includes('.') && cols[x.split('.')[0]]?.relation && cols[x.split('.')[0]].relation.type !== 'manyToOne' && isLink(x.split('.')[0]);
+  const cur = j.operations?.findOne?.include;
+  if (nested.length || cur?.some(isOld)) {
+    j.operations ??= {};
+    const o = opObj(j.operations.findOne ?? j.operations.findAll);
+    o.include = uniq([...(o.include ?? []).filter((x) => !isOld(x)), ...nested]);
+    j.operations.findOne = o;
+  }
+};
+
 const layouts = () => {
   let changed = 0;
+  const byName = Object.fromEntries(resources().map((f) => { const j = readJson(f); return [j.name, j]; }));
+  const sidebarMap = readJson('tools/sidebar-map.json');
   for (const f of resources()) {
     const j = readJson(f);
     const L = typeof LAYOUTS[j.name] === 'function' ? LAYOUTS[j.name](j) : LAYOUTS[j.name];
@@ -255,6 +332,7 @@ const layouts = () => {
     const props = COLUMN_PROPS[j.name];
     if (!L && !labels && !props && !TITLES[j.name]) {
       ensureScalarTableColumn(j);
+      viewRelations(j, byName, sidebarMap);
       if (writeJson(f, j)) changed++;
       continue;
     }
@@ -267,6 +345,7 @@ const layouts = () => {
     if (L) j.layout = { ...(j.layout ?? {}), ...L };
     for (const [col, label] of Object.entries(labels ?? {})) if (j.columns?.[col]) j.columns[col].label = label;
     ensureScalarTableColumn(j);
+    viewRelations(j, byName, sidebarMap);
     if (writeJson(f, j)) changed++;
   }
   console.log(`layouts: ${changed} file(s) changed`);

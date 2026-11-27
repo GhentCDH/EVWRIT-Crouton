@@ -99,6 +99,24 @@
           "id": "socialDistance"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "socialDistance",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        },
+        {
+          "id": "text",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        }
+      ]
     }
   }
 }

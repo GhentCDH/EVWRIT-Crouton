@@ -99,6 +99,24 @@
           "id": "image"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "image",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "filename"
+          }
+        },
+        {
+          "id": "text",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        }
+      ]
     }
   }
 }

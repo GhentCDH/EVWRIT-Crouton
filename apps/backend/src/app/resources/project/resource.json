@@ -127,7 +127,13 @@
           "type": "group",
           "title": "Related",
           "items": [
-            "textProject"
+            {
+              "id": "textProject",
+              "options": {
+                "customComponent": "RelationLabels",
+                "summary": true
+              }
+            }
           ]
         }
       ]

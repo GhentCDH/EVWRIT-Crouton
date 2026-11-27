@@ -52,7 +52,11 @@
         "education",
         "graphType",
         "level",
-        "locationType"
+        "locationType",
+        "attestationHonorificEpithet.honorificEpithet",
+        "attestationOccupation.occupation",
+        "attestationRole.role",
+        "attestationSocialRank.socialRank"
       ]
     },
     "create": true,
@@ -544,15 +548,27 @@
                 },
                 {
                   "id": "ancientPerson",
-                  "colspan": 5
+                  "colspan": 5,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "label"
+                  }
                 },
                 {
                   "id": "level",
-                  "colspan": 3
+                  "colspan": 3,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "label"
+                  }
                 },
                 {
                   "id": "attestationHypertype",
-                  "colspan": 2
+                  "colspan": 2,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }
@@ -574,23 +590,43 @@
                       "items": [
                         {
                           "id": "education",
-                          "colspan": 3
+                          "colspan": 3,
+                          "options": {
+                            "customComponent": "RelationLabels",
+                            "labelPath": "name"
+                          }
                         },
                         {
                           "id": "age",
-                          "colspan": 3
+                          "colspan": 3,
+                          "options": {
+                            "customComponent": "RelationLabels",
+                            "labelPath": "name"
+                          }
                         },
                         {
                           "id": "graphType",
-                          "colspan": 3
+                          "colspan": 3,
+                          "options": {
+                            "customComponent": "RelationLabels",
+                            "labelPath": "name"
+                          }
                         },
                         {
                           "id": "domicile",
-                          "colspan": 3
+                          "colspan": 3,
+                          "options": {
+                            "customComponent": "RelationLabels",
+                            "labelPath": "name"
+                          }
                         },
                         {
                           "id": "locationType",
-                          "colspan": 3
+                          "colspan": 3,
+                          "options": {
+                            "customComponent": "RelationLabels",
+                            "labelPath": "name"
+                          }
                         },
                         {
                           "id": "occupationIsOvert",
@@ -633,10 +669,34 @@
               "type": "group",
               "title": "Roles & occupations",
               "items": [
-                "attestationRole",
-                "attestationOccupation",
-                "attestationSocialRank",
-                "attestationHonorificEpithet"
+                {
+                  "id": "attestationRole",
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "role.name"
+                  }
+                },
+                {
+                  "id": "attestationOccupation",
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "occupation.nameGr"
+                  }
+                },
+                {
+                  "id": "attestationSocialRank",
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "socialRank.name"
+                  }
+                },
+                {
+                  "id": "attestationHonorificEpithet",
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "honorificEpithet.name"
+                  }
+                }
               ]
             }
           ]

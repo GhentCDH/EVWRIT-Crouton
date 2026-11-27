@@ -99,6 +99,24 @@
           "id": "form"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "form",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        },
+        {
+          "id": "text",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        }
+      ]
     }
   }
 }

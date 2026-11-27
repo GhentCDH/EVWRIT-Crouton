@@ -65,7 +65,20 @@
         "preservationStatusW",
         "revisionStatusRef",
         "textFormat",
-        "archive"
+        "archive",
+        "textCollaborator.collaborator",
+        "textForm.form",
+        "textImage.image",
+        "textKeyword.keyword",
+        "textLanguage.language",
+        "textLocation.location",
+        "textMaterial.material",
+        "textPreservationState.preservationState",
+        "textScript.script",
+        "textSocialDistance.socialDistance",
+        "textUrl.url",
+        "textWritingDirection.writingDirection",
+        "textProject.project"
       ]
     },
     "create": true,
@@ -1683,15 +1696,27 @@
                         },
                         {
                           "id": "archive",
-                          "colspan": 4
+                          "colspan": 4,
+                          "options": {
+                            "customComponent": "RelationLabels",
+                            "labelPath": "name"
+                          }
                         },
                         {
                           "id": "revisionStatusRef",
-                          "colspan": 3
+                          "colspan": 3,
+                          "options": {
+                            "customComponent": "RelationLabels",
+                            "labelPath": "name"
+                          }
                         },
                         {
                           "id": "textFormat",
-                          "colspan": 3
+                          "colspan": 3,
+                          "options": {
+                            "customComponent": "RelationLabels",
+                            "labelPath": "name"
+                          }
                         },
                         {
                           "id": "textFormatUncertain",
@@ -1725,7 +1750,11 @@
                         },
                         {
                           "id": "era",
-                          "colspan": 4
+                          "colspan": 4,
+                          "options": {
+                            "customComponent": "RelationLabels",
+                            "labelPath": "name"
+                          }
                         },
                         {
                           "id": "dateUncertain",
@@ -1926,7 +1955,11 @@
                         },
                         {
                           "id": "preservationStatusW",
-                          "colspan": 4
+                          "colspan": 4,
+                          "options": {
+                            "customComponent": "RelationLabels",
+                            "labelPath": "name"
+                          }
                         },
                         {
                           "id": "height",
@@ -1934,7 +1967,11 @@
                         },
                         {
                           "id": "preservationStatusH",
-                          "colspan": 4
+                          "colspan": 4,
+                          "options": {
+                            "customComponent": "RelationLabels",
+                            "labelPath": "name"
+                          }
                         },
                         {
                           "id": "isMeasurable",
@@ -2010,15 +2047,27 @@
                         },
                         {
                           "id": "marginFiller",
-                          "colspan": 4
+                          "colspan": 4,
+                          "options": {
+                            "customComponent": "RelationLabels",
+                            "labelPath": "name"
+                          }
                         },
                         {
                           "id": "marginWriting",
-                          "colspan": 4
+                          "colspan": 4,
+                          "options": {
+                            "customComponent": "RelationLabels",
+                            "labelPath": "name"
+                          }
                         },
                         {
                           "id": "drawing",
-                          "colspan": 4
+                          "colspan": 4,
+                          "options": {
+                            "customComponent": "RelationLabels",
+                            "labelPath": "name"
+                          }
                         },
                         {
                           "id": "imageStatus",
@@ -2051,10 +2100,34 @@
                   "type": "group",
                   "title": "Materiality (lists)",
                   "items": [
-                    "textMaterial",
-                    "textForm",
-                    "textWritingDirection",
-                    "textPreservationState"
+                    {
+                      "id": "textMaterial",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "material.name"
+                      }
+                    },
+                    {
+                      "id": "textForm",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "form.name"
+                      }
+                    },
+                    {
+                      "id": "textWritingDirection",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "writingDirection.name"
+                      }
+                    },
+                    {
+                      "id": "textPreservationState",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "preservationState.name"
+                      }
+                    }
                   ]
                 }
               ]
@@ -2079,19 +2152,61 @@
                   "type": "group",
                   "title": "Places",
                   "items": [
-                    "textLocation"
+                    {
+                      "id": "textLocation",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "location.name"
+                      }
+                    }
                   ]
                 },
                 {
                   "type": "group",
                   "title": "Classification",
                   "items": [
-                    "textKeyword",
-                    "textProject",
-                    "textLanguage",
-                    "textScript",
-                    "textSocialDistance",
-                    "textCollaborator"
+                    {
+                      "id": "textKeyword",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "keyword.name"
+                      }
+                    },
+                    {
+                      "id": "textProject",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "project.name"
+                      }
+                    },
+                    {
+                      "id": "textLanguage",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "language.name"
+                      }
+                    },
+                    {
+                      "id": "textScript",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "script.name"
+                      }
+                    },
+                    {
+                      "id": "textSocialDistance",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "socialDistance.name"
+                      }
+                    },
+                    {
+                      "id": "textCollaborator",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "collaborator.name"
+                      }
+                    }
                   ]
                 }
               ]
@@ -2104,16 +2219,40 @@
                   "type": "group",
                   "title": "Translation & flags",
                   "items": [
-                    "textTranslation",
-                    "textFlags"
+                    {
+                      "id": "textTranslation",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "name"
+                      }
+                    },
+                    {
+                      "id": "textFlags",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "name"
+                      }
+                    }
                   ]
                 },
                 {
                   "type": "group",
                   "title": "Images & links",
                   "items": [
-                    "textImage",
-                    "textUrl"
+                    {
+                      "id": "textImage",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "image.filename"
+                      }
+                    },
+                    {
+                      "id": "textUrl",
+                      "options": {
+                        "customComponent": "RelationLabels",
+                        "labelPath": "url.title"
+                      }
+                    }
                   ]
                 }
               ]

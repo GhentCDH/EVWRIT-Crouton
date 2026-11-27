@@ -99,6 +99,24 @@
           "id": "script"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "script",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        },
+        {
+          "id": "text",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        }
+      ]
     }
   }
 }

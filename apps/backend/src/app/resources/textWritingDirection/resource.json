@@ -99,6 +99,24 @@
           "id": "writingDirection"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "text",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        },
+        {
+          "id": "writingDirection",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        }
+      ]
     }
   }
 }

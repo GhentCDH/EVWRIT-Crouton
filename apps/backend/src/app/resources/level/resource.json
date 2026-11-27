@@ -44,7 +44,13 @@
         "levelLevelCategory",
         "levelObject",
         "levelProductionStage",
-        "text"
+        "text",
+        "levelAgentiveRole.agentiveRole",
+        "levelCommunicativeGoal.communicativeGoal",
+        "levelGreekLatin.greekLatin",
+        "levelLevelCategory.levelCategory",
+        "levelObject.object",
+        "levelProductionStage.productionStage"
       ]
     },
     "create": true,
@@ -314,7 +320,11 @@
             },
             {
               "id": "text",
-              "colspan": 5
+              "colspan": 5,
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "title"
+              }
             },
             {
               "id": "number",
@@ -333,18 +343,54 @@
               "type": "group",
               "title": "Text type & ancient label",
               "items": [
-                "levelLevelCategory",
-                "levelGreekLatin"
+                {
+                  "id": "levelLevelCategory",
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "levelCategory.category"
+                  }
+                },
+                {
+                  "id": "levelGreekLatin",
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "greekLatin.english"
+                  }
+                }
               ]
             },
             {
               "type": "group",
               "title": "Communication",
               "items": [
-                "levelCommunicativeGoal",
-                "levelAgentiveRole",
-                "levelProductionStage",
-                "levelObject"
+                {
+                  "id": "levelCommunicativeGoal",
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "communicativeGoal.type"
+                  }
+                },
+                {
+                  "id": "levelAgentiveRole",
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "agentiveRole.name"
+                  }
+                },
+                {
+                  "id": "levelProductionStage",
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "productionStage.name"
+                  }
+                },
+                {
+                  "id": "levelObject",
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "object.name"
+                  }
+                }
               ]
             },
             {
