@@ -1,9 +1,8 @@
 import { ConflictException } from '@nestjs/common';
 import type { ResourceHooks } from '@ghentcdh/crouton-api';
-import { fixEqFilters } from './lookup-hooks';
 
 /**
- * Workaround for crouton 0.1.0: the frontend relation controls (sub-tables) read the
+ * Workaround for crouton (still needed in 0.2.0-rc.6): the frontend relation controls (sub-tables) read the
  * parent record id from `formValues.id` and build `/<route>/{id}/<child>` from it.
  * EVWRIT tables use `<table>_id` primary keys (textId, levelId, …), so without an `id`
  * field every sub-table shows "Create first the main object…".
@@ -11,10 +10,6 @@ import { fixEqFilters } from './lookup-hooks';
  */
 export const withIdAlias = (idField: string, extra: ResourceHooks = {}): ResourceHooks => ({
   ...extra,
-  beforeFindAll: async (params, ctx) => {
-    const fixed = fixEqFilters(params);
-    return extra.beforeFindAll ? extra.beforeFindAll(fixed, ctx) : fixed;
-  },
   afterRead: async (row, ctx) => {
     const r = extra.afterRead ? await extra.afterRead(row, ctx) : row;
     if (!r || typeof r !== 'object' || !(idField in r)) return r;
