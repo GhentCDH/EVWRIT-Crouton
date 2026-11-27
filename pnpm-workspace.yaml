@@ -1,6 +1,7 @@
 packages:
   - apps/*
   - generated/**
+  - '!generated/*/client'
   - libs/*
 
 allowBuilds:
