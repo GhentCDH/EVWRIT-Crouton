@@ -441,75 +441,86 @@
           ]
         },
         {
-          "type": "group",
-          "title": "Social profile",
+          "type": "tabs",
           "items": [
             {
-              "type": "grid",
+              "type": "group",
+              "title": "Social profile",
               "items": [
                 {
-                  "id": "educationId",
-                  "colspan": 3
+                  "type": "group",
+                  "title": "Social profile",
+                  "items": [
+                    {
+                      "type": "grid",
+                      "items": [
+                        {
+                          "id": "educationId",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "ageId",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "graphTypeId",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "domicileId",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "locationTypeId",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "occupationIsOvert",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "occupationIsFormer",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "occupationIsCollective",
+                          "colspan": 3
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "id": "ageId",
-                  "colspan": 3
-                },
-                {
-                  "id": "graphTypeId",
-                  "colspan": 3
-                },
-                {
-                  "id": "domicileId",
-                  "colspan": 3
-                },
-                {
-                  "id": "locationTypeId",
-                  "colspan": 3
-                },
-                {
-                  "id": "occupationIsOvert",
-                  "colspan": 3
-                },
-                {
-                  "id": "occupationIsFormer",
-                  "colspan": 3
-                },
-                {
-                  "id": "occupationIsCollective",
-                  "colspan": 3
+                  "type": "group",
+                  "title": "Remarks",
+                  "items": [
+                    {
+                      "type": "grid",
+                      "items": [
+                        {
+                          "id": "remarkSocialBackground",
+                          "colspan": 6
+                        },
+                        {
+                          "id": "comment",
+                          "colspan": 6
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "title": "Remarks",
-          "items": [
+            },
             {
-              "type": "grid",
+              "type": "group",
+              "title": "Roles & occupations",
               "items": [
-                {
-                  "id": "remarkSocialBackground",
-                  "colspan": 6
-                },
-                {
-                  "id": "comment",
-                  "colspan": 6
-                }
+                "attestationRole",
+                "attestationOccupation",
+                "attestationSocialRank",
+                "attestationHonorificEpithet"
               ]
             }
-          ]
-        },
-        {
-          "type": "group",
-          "title": "Related",
-          "items": [
-            "attestationRole",
-            "attestationOccupation",
-            "attestationSocialRank",
-            "attestationHonorificEpithet"
           ]
         }
       ]
@@ -548,75 +559,86 @@
           ]
         },
         {
-          "type": "group",
-          "title": "Social profile",
+          "type": "tabs",
           "items": [
             {
-              "type": "grid",
+              "type": "group",
+              "title": "Social profile",
               "items": [
                 {
-                  "id": "education",
-                  "colspan": 3
+                  "type": "group",
+                  "title": "Social profile",
+                  "items": [
+                    {
+                      "type": "grid",
+                      "items": [
+                        {
+                          "id": "education",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "age",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "graphType",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "domicile",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "locationType",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "occupationIsOvert",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "occupationIsFormer",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "occupationIsCollective",
+                          "colspan": 3
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "id": "age",
-                  "colspan": 3
-                },
-                {
-                  "id": "graphType",
-                  "colspan": 3
-                },
-                {
-                  "id": "domicile",
-                  "colspan": 3
-                },
-                {
-                  "id": "locationType",
-                  "colspan": 3
-                },
-                {
-                  "id": "occupationIsOvert",
-                  "colspan": 3
-                },
-                {
-                  "id": "occupationIsFormer",
-                  "colspan": 3
-                },
-                {
-                  "id": "occupationIsCollective",
-                  "colspan": 3
+                  "type": "group",
+                  "title": "Remarks",
+                  "items": [
+                    {
+                      "type": "grid",
+                      "items": [
+                        {
+                          "id": "remarkSocialBackground",
+                          "colspan": 6
+                        },
+                        {
+                          "id": "comment",
+                          "colspan": 6
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "title": "Remarks",
-          "items": [
+            },
             {
-              "type": "grid",
+              "type": "group",
+              "title": "Roles & occupations",
               "items": [
-                {
-                  "id": "remarkSocialBackground",
-                  "colspan": 6
-                },
-                {
-                  "id": "comment",
-                  "colspan": 6
-                }
+                "attestationRole",
+                "attestationOccupation",
+                "attestationSocialRank",
+                "attestationHonorificEpithet"
               ]
             }
-          ]
-        },
-        {
-          "type": "group",
-          "title": "Related",
-          "items": [
-            "attestationRole",
-            "attestationOccupation",
-            "attestationSocialRank",
-            "attestationHonorificEpithet"
           ]
         }
       ]

@@ -14,9 +14,6 @@
         {{ workbench ? 'Return to text' : 'Open annotation workbench' }}
       </router-link>
     </div>
-    <nav v-if="!workbench && links.length" aria-label="Text sections" class="workspace-sections">
-      <a v-for="link in links" :key="link.id" :href="`#${link.id}`" @click.prevent="jump(link.id)">{{ link.title }}</a>
-    </nav>
     <p v-if="!workbench && !readonly" class="workspace-save-note">Save changes applies to this record. Related records are saved separately in their own forms.</p>
   </header>
 </template>
@@ -33,7 +30,6 @@ const route = useRoute();
 const router = useRouter();
 const textId = useRecordId();
 const header = ref<HTMLElement>();
-const links = ref<{ id: string; title: string }[]>([]);
 const values = computed(() => (form?.values ?? {}) as Record<string, unknown>);
 const revision = computed(() => {
   const relation = values.value.revisionStatusRef as { name?: string } | undefined;
@@ -59,18 +55,8 @@ const navigate = async () => {
   await router.push(target);
 };
 
-const jump = (id: string) => {
-  const target = header.value?.closest('form')?.querySelector<HTMLElement>(`[id="${id}"]`);
-  if (!target) return;
-  target.focus({ preventScroll: true });
-  target.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-};
-
 onMounted(async () => {
   await nextTick();
-  const root = header.value?.closest('form');
-  if (!root) return;
-  links.value = [...root.querySelectorAll<HTMLElement>('[data-text-section]')].map((el) => ({ id: el.id, title: el.textContent?.trim() || '' }));
   // Crouton wraps each registered layout component in a grid cell; make that cell sticky,
   // leaving its native form, validation and save controls untouched.
   header.value?.parentElement?.classList.add('workspace-header-host');

@@ -136,44 +136,55 @@
           "component": "RecordSafety"
         },
         {
-          "type": "grid",
+          "type": "tabs",
           "items": [
             {
-              "id": "ancientPersonId",
-              "readonly": true,
-              "colspan": 2
+              "type": "group",
+              "title": "Person",
+              "items": [
+                {
+                  "type": "grid",
+                  "items": [
+                    {
+                      "id": "ancientPersonId",
+                      "readonly": true,
+                      "colspan": 2
+                    },
+                    {
+                      "id": "name",
+                      "colspan": 4
+                    },
+                    {
+                      "id": "alias",
+                      "colspan": 3
+                    },
+                    {
+                      "id": "patronymic",
+                      "colspan": 3
+                    },
+                    {
+                      "id": "tmId",
+                      "colspan": 2
+                    },
+                    {
+                      "id": "genderId",
+                      "colspan": 3
+                    }
+                  ]
+                },
+                {
+                  "component": "PersonLinks"
+                }
+              ]
             },
             {
-              "id": "name",
-              "colspan": 4
-            },
-            {
-              "id": "alias",
-              "colspan": 3
-            },
-            {
-              "id": "patronymic",
-              "colspan": 3
-            },
-            {
-              "id": "tmId",
-              "colspan": 2
-            },
-            {
-              "id": "genderId",
-              "colspan": 3
-            }
-          ]
-        },
-        {
-          "component": "PersonLinks"
-        },
-        {
-          "type": "group",
-          "title": "Related",
-          "items": [
-            {
-              "component": "PersonAttestations"
+              "type": "group",
+              "title": "Attestations",
+              "items": [
+                {
+                  "component": "PersonAttestations"
+                }
+              ]
             }
           ]
         }
@@ -186,43 +197,54 @@
       },
       "items": [
         {
-          "type": "grid",
+          "type": "tabs",
           "items": [
             {
-              "id": "ancientPersonId",
-              "colspan": 2
+              "type": "group",
+              "title": "Person",
+              "items": [
+                {
+                  "type": "grid",
+                  "items": [
+                    {
+                      "id": "ancientPersonId",
+                      "colspan": 2
+                    },
+                    {
+                      "id": "name",
+                      "colspan": 4
+                    },
+                    {
+                      "id": "alias",
+                      "colspan": 3
+                    },
+                    {
+                      "id": "patronymic",
+                      "colspan": 3
+                    },
+                    {
+                      "id": "tmId",
+                      "colspan": 2
+                    },
+                    {
+                      "id": "gender",
+                      "colspan": 3
+                    }
+                  ]
+                },
+                {
+                  "component": "PersonLinks"
+                }
+              ]
             },
             {
-              "id": "name",
-              "colspan": 4
-            },
-            {
-              "id": "alias",
-              "colspan": 3
-            },
-            {
-              "id": "patronymic",
-              "colspan": 3
-            },
-            {
-              "id": "tmId",
-              "colspan": 2
-            },
-            {
-              "id": "gender",
-              "colspan": 3
-            }
-          ]
-        },
-        {
-          "component": "PersonLinks"
-        },
-        {
-          "type": "group",
-          "title": "Related",
-          "items": [
-            {
-              "component": "PersonAttestationsReadOnly"
+              "type": "group",
+              "title": "Attestations",
+              "items": [
+                {
+                  "component": "PersonAttestationsReadOnly"
+                }
+              ]
             }
           ]
         }

@@ -1179,455 +1179,469 @@
           "component": "TextWorkspaceHeader"
         },
         {
-          "component": "TextMetadataSection"
-        },
-        {
-          "type": "group",
-          "title": "Identification",
+          "type": "tabs",
           "items": [
             {
-              "type": "grid",
+              "type": "group",
+              "title": "Text and metadata",
               "items": [
                 {
-                  "id": "textId",
-                  "readonly": true,
-                  "colspan": 2
+                  "type": "group",
+                  "title": "Identification",
+                  "items": [
+                    {
+                      "type": "grid",
+                      "items": [
+                        {
+                          "id": "textId",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "title",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "tmId",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "archiveId",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "revisionStatusId",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "textFormatId",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "textFormatUncertain",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "noKnownTranslation",
+                          "colspan": 2
+                        }
+                      ]
+                    },
+                    {
+                      "component": "TextLinks"
+                    }
+                  ]
                 },
                 {
-                  "id": "title",
-                  "colspan": 4
+                  "type": "group",
+                  "title": "Date",
+                  "items": [
+                    {
+                      "type": "grid",
+                      "items": [
+                        {
+                          "id": "yearBegin",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "yearEnd",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "eraId",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "dateUncertain",
+                          "colspan": 2
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "id": "tmId",
-                  "colspan": 2
+                  "type": "group",
+                  "title": "Content",
+                  "items": [
+                    {
+                      "component": "EditionHelp"
+                    },
+                    {
+                      "type": "grid",
+                      "items": [
+                        {
+                          "id": "text",
+                          "colspan": 12,
+                          "type": "textarea"
+                        },
+                        {
+                          "id": "apparatus",
+                          "colspan": 6,
+                          "type": "textarea"
+                        },
+                        {
+                          "id": "summary",
+                          "colspan": 6,
+                          "type": "textarea"
+                        },
+                        {
+                          "id": "content",
+                          "colspan": 6,
+                          "type": "textarea"
+                        },
+                        {
+                          "id": "remark",
+                          "colspan": 6,
+                          "type": "textarea"
+                        },
+                        {
+                          "id": "comment",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "note",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "inventory",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "archeologicalContext",
+                          "colspan": 12
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "id": "archiveId",
-                  "colspan": 4
-                },
-                {
-                  "id": "revisionStatusId",
-                  "colspan": 3
-                },
-                {
-                  "id": "textFormatId",
-                  "colspan": 3
-                },
-                {
-                  "id": "textFormatUncertain",
-                  "colspan": 2
-                },
-                {
-                  "id": "noKnownTranslation",
-                  "colspan": 2
+                  "type": "collapse",
+                  "title": "Admin & derived data",
+                  "items": [
+                    {
+                      "type": "grid",
+                      "items": [
+                        {
+                          "id": "created",
+                          "readonly": true,
+                          "colspan": 3
+                        },
+                        {
+                          "id": "createdBy",
+                          "readonly": true,
+                          "colspan": 3
+                        },
+                        {
+                          "id": "modified",
+                          "readonly": true,
+                          "colspan": 3
+                        },
+                        {
+                          "id": "modifiedBy",
+                          "readonly": true,
+                          "colspan": 3
+                        },
+                        {
+                          "id": "revisionStatus",
+                          "readonly": true,
+                          "colspan": 4
+                        },
+                        {
+                          "id": "greekRelative",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "latinRelative",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "copticRelative",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "arabicRelative",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "greekAbsolute",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "latinAbsolute",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "copticAbsolute",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "arabicAbsolute",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "textLemmas",
+                          "readonly": true,
+                          "colspan": 12,
+                          "type": "textarea"
+                        },
+                        {
+                          "id": "textEdited",
+                          "readonly": true,
+                          "colspan": 12,
+                          "type": "textarea"
+                        },
+                        {
+                          "id": "textScrubbed",
+                          "readonly": true,
+                          "colspan": 12,
+                          "type": "textarea"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
             {
-              "component": "TextLinks"
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "title": "Date",
-          "items": [
-            {
-              "type": "grid",
+              "type": "group",
+              "title": "Materiality",
               "items": [
                 {
-                  "id": "yearBegin",
-                  "colspan": 3
+                  "type": "group",
+                  "title": "Measurements & layout",
+                  "items": [
+                    {
+                      "component": "TextPapyrus"
+                    },
+                    {
+                      "type": "grid",
+                      "items": [
+                        {
+                          "id": "isRecto",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "isVerso",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "isTransversaCharta",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "rectoVersoUncertain",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "writingDirectionUncertain",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "width",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "preservationStatusWId",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "height",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "preservationStatusHId",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "isMeasurable",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "dimension",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "kollesis",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "kollesisDir",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "kollesisUncertain",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "tomosSynkollesimos",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "linesMin",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "linesMax",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "columnsMin",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "columnsMax",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "lettersPerLineMin",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "lettersPerLineMax",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "interlinearSpace",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "marginTop",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "marginBottom",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "marginLeft",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "marginRight",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "tomosSynkollesimosUncertain",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "marginFillerId",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "marginWritingId",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "drawingId",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "imageStatus",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "materialityStatus",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "countLinesAuto",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "countWords",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "lettersPerLineAuto",
+                          "readonly": true,
+                          "colspan": 2
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "id": "yearEnd",
-                  "colspan": 3
-                },
-                {
-                  "id": "eraId",
-                  "colspan": 4
-                },
-                {
-                  "id": "dateUncertain",
-                  "colspan": 2
+                  "type": "group",
+                  "title": "Materiality (lists)",
+                  "items": [
+                    "textMaterial",
+                    "textForm",
+                    "textWritingDirection",
+                    "textPreservationState"
+                  ]
                 }
               ]
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "title": "Content",
-          "items": [
-            {
-              "component": "EditionHelp"
             },
             {
-              "type": "grid",
+              "type": "group",
+              "title": "Levels and people",
               "items": [
                 {
-                  "id": "text",
-                  "colspan": 12,
-                  "type": "textarea"
+                  "component": "TextLevels"
                 },
                 {
-                  "id": "apparatus",
-                  "colspan": 6,
-                  "type": "textarea"
-                },
-                {
-                  "id": "summary",
-                  "colspan": 6,
-                  "type": "textarea"
-                },
-                {
-                  "id": "content",
-                  "colspan": 6,
-                  "type": "textarea"
-                },
-                {
-                  "id": "remark",
-                  "colspan": 6,
-                  "type": "textarea"
-                },
-                {
-                  "id": "comment",
-                  "colspan": 4
-                },
-                {
-                  "id": "note",
-                  "colspan": 4
-                },
-                {
-                  "id": "inventory",
-                  "colspan": 4
-                },
-                {
-                  "id": "archeologicalContext",
-                  "colspan": 12
+                  "component": "TextPeople"
                 }
               ]
-            }
-          ]
-        },
-        {
-          "component": "TextMaterialitySection"
-        },
-        {
-          "type": "collapse",
-          "title": "Materiality",
-          "items": [
-            {
-              "component": "TextPapyrus"
             },
             {
-              "type": "grid",
+              "type": "group",
+              "title": "Places and classification",
               "items": [
                 {
-                  "id": "isRecto",
-                  "colspan": 2
+                  "type": "group",
+                  "title": "Places",
+                  "items": [
+                    "textLocation"
+                  ]
                 },
                 {
-                  "id": "isVerso",
-                  "colspan": 2
-                },
-                {
-                  "id": "isTransversaCharta",
-                  "colspan": 2
-                },
-                {
-                  "id": "rectoVersoUncertain",
-                  "colspan": 3
-                },
-                {
-                  "id": "writingDirectionUncertain",
-                  "colspan": 3
-                },
-                {
-                  "id": "width",
-                  "colspan": 2
-                },
-                {
-                  "id": "preservationStatusWId",
-                  "colspan": 4
-                },
-                {
-                  "id": "height",
-                  "colspan": 2
-                },
-                {
-                  "id": "preservationStatusHId",
-                  "colspan": 4
-                },
-                {
-                  "id": "isMeasurable",
-                  "colspan": 2
-                },
-                {
-                  "id": "dimension",
-                  "colspan": 2
-                },
-                {
-                  "id": "kollesis",
-                  "colspan": 2
-                },
-                {
-                  "id": "kollesisDir",
-                  "colspan": 2
-                },
-                {
-                  "id": "kollesisUncertain",
-                  "colspan": 2
-                },
-                {
-                  "id": "tomosSynkollesimos",
-                  "colspan": 2
-                },
-                {
-                  "id": "linesMin",
-                  "colspan": 2
-                },
-                {
-                  "id": "linesMax",
-                  "colspan": 2
-                },
-                {
-                  "id": "columnsMin",
-                  "colspan": 2
-                },
-                {
-                  "id": "columnsMax",
-                  "colspan": 2
-                },
-                {
-                  "id": "lettersPerLineMin",
-                  "colspan": 2
-                },
-                {
-                  "id": "lettersPerLineMax",
-                  "colspan": 2
-                },
-                {
-                  "id": "interlinearSpace",
-                  "colspan": 2
-                },
-                {
-                  "id": "marginTop",
-                  "colspan": 2
-                },
-                {
-                  "id": "marginBottom",
-                  "colspan": 2
-                },
-                {
-                  "id": "marginLeft",
-                  "colspan": 2
-                },
-                {
-                  "id": "marginRight",
-                  "colspan": 2
-                },
-                {
-                  "id": "tomosSynkollesimosUncertain",
-                  "colspan": 2
-                },
-                {
-                  "id": "marginFillerId",
-                  "colspan": 4
-                },
-                {
-                  "id": "marginWritingId",
-                  "colspan": 4
-                },
-                {
-                  "id": "drawingId",
-                  "colspan": 4
-                },
-                {
-                  "id": "imageStatus",
-                  "colspan": 3
-                },
-                {
-                  "id": "materialityStatus",
-                  "colspan": 3
-                },
-                {
-                  "id": "countLinesAuto",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "countWords",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "lettersPerLineAuto",
-                  "readonly": true,
-                  "colspan": 2
+                  "type": "group",
+                  "title": "Classification",
+                  "items": [
+                    "textKeyword",
+                    "textProject",
+                    "textLanguage",
+                    "textScript",
+                    "textSocialDistance",
+                    "textCollaborator"
+                  ]
                 }
               ]
-            }
-          ]
-        },
-        {
-          "type": "collapse",
-          "title": "Admin & derived data",
-          "items": [
-            {
-              "type": "grid",
-              "items": [
-                {
-                  "id": "created",
-                  "readonly": true,
-                  "colspan": 3
-                },
-                {
-                  "id": "createdBy",
-                  "readonly": true,
-                  "colspan": 3
-                },
-                {
-                  "id": "modified",
-                  "readonly": true,
-                  "colspan": 3
-                },
-                {
-                  "id": "modifiedBy",
-                  "readonly": true,
-                  "colspan": 3
-                },
-                {
-                  "id": "revisionStatus",
-                  "readonly": true,
-                  "colspan": 4
-                },
-                {
-                  "id": "greekRelative",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "latinRelative",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "copticRelative",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "arabicRelative",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "greekAbsolute",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "latinAbsolute",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "copticAbsolute",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "arabicAbsolute",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "textLemmas",
-                  "readonly": true,
-                  "colspan": 12,
-                  "type": "textarea"
-                },
-                {
-                  "id": "textEdited",
-                  "readonly": true,
-                  "colspan": 12,
-                  "type": "textarea"
-                },
-                {
-                  "id": "textScrubbed",
-                  "readonly": true,
-                  "colspan": 12,
-                  "type": "textarea"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "component": "TextPeopleSection"
-        },
-        {
-          "type": "group",
-          "title": "Levels & people",
-          "items": [
-            {
-              "component": "TextLevels"
             },
             {
-              "component": "TextPeople"
+              "type": "group",
+              "title": "Translations and references",
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Translation & flags",
+                  "items": [
+                    "textTranslation",
+                    "textFlags"
+                  ]
+                },
+                {
+                  "type": "group",
+                  "title": "Images & links",
+                  "items": [
+                    "textImage",
+                    "textUrl"
+                  ]
+                }
+              ]
             }
-          ]
-        },
-        {
-          "component": "TextPlacesSection"
-        },
-        {
-          "type": "group",
-          "title": "Places",
-          "items": [
-            "textLocation"
-          ]
-        },
-        {
-          "type": "collapse",
-          "title": "Classification",
-          "items": [
-            "textKeyword",
-            "textProject",
-            "textLanguage",
-            "textScript",
-            "textSocialDistance",
-            "textCollaborator"
-          ]
-        },
-        {
-          "type": "collapse",
-          "title": "Materiality (lists)",
-          "items": [
-            "textMaterial",
-            "textForm",
-            "textWritingDirection",
-            "textPreservationState"
-          ]
-        },
-        {
-          "component": "TextReferencesSection"
-        },
-        {
-          "type": "collapse",
-          "title": "Images & links",
-          "items": [
-            "textImage",
-            "textUrl"
-          ]
-        },
-        {
-          "type": "collapse",
-          "title": "Translation & flags",
-          "items": [
-            "textTranslation",
-            "textFlags"
           ]
         }
       ]
@@ -1642,454 +1656,468 @@
           "component": "TextWorkspaceHeaderReadOnly"
         },
         {
-          "component": "TextMetadataSection"
-        },
-        {
-          "type": "group",
-          "title": "Identification",
+          "type": "tabs",
           "items": [
             {
-              "type": "grid",
+              "type": "group",
+              "title": "Text and metadata",
               "items": [
                 {
-                  "id": "textId",
-                  "colspan": 2
+                  "type": "group",
+                  "title": "Identification",
+                  "items": [
+                    {
+                      "type": "grid",
+                      "items": [
+                        {
+                          "id": "textId",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "title",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "tmId",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "archive",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "revisionStatusRef",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "textFormat",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "textFormatUncertain",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "noKnownTranslation",
+                          "colspan": 2
+                        }
+                      ]
+                    },
+                    {
+                      "component": "TextLinks"
+                    }
+                  ]
                 },
                 {
-                  "id": "title",
-                  "colspan": 4
+                  "type": "group",
+                  "title": "Date",
+                  "items": [
+                    {
+                      "type": "grid",
+                      "items": [
+                        {
+                          "id": "yearBegin",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "yearEnd",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "era",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "dateUncertain",
+                          "colspan": 2
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "id": "tmId",
-                  "colspan": 2
+                  "type": "group",
+                  "title": "Content",
+                  "items": [
+                    {
+                      "component": "EditionHelp"
+                    },
+                    {
+                      "type": "grid",
+                      "items": [
+                        {
+                          "id": "text",
+                          "colspan": 12,
+                          "type": "textarea"
+                        },
+                        {
+                          "id": "apparatus",
+                          "colspan": 6,
+                          "type": "textarea"
+                        },
+                        {
+                          "id": "summary",
+                          "colspan": 6,
+                          "type": "textarea"
+                        },
+                        {
+                          "id": "content",
+                          "colspan": 6,
+                          "type": "textarea"
+                        },
+                        {
+                          "id": "remark",
+                          "colspan": 6,
+                          "type": "textarea"
+                        },
+                        {
+                          "id": "comment",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "note",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "inventory",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "archeologicalContext",
+                          "colspan": 12
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "id": "archive",
-                  "colspan": 4
-                },
-                {
-                  "id": "revisionStatusRef",
-                  "colspan": 3
-                },
-                {
-                  "id": "textFormat",
-                  "colspan": 3
-                },
-                {
-                  "id": "textFormatUncertain",
-                  "colspan": 2
-                },
-                {
-                  "id": "noKnownTranslation",
-                  "colspan": 2
+                  "type": "collapse",
+                  "title": "Admin & derived data",
+                  "items": [
+                    {
+                      "type": "grid",
+                      "items": [
+                        {
+                          "id": "created",
+                          "readonly": true,
+                          "colspan": 3
+                        },
+                        {
+                          "id": "createdBy",
+                          "readonly": true,
+                          "colspan": 3
+                        },
+                        {
+                          "id": "modified",
+                          "readonly": true,
+                          "colspan": 3
+                        },
+                        {
+                          "id": "modifiedBy",
+                          "readonly": true,
+                          "colspan": 3
+                        },
+                        {
+                          "id": "revisionStatus",
+                          "readonly": true,
+                          "colspan": 4
+                        },
+                        {
+                          "id": "greekRelative",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "latinRelative",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "copticRelative",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "arabicRelative",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "greekAbsolute",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "latinAbsolute",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "copticAbsolute",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "arabicAbsolute",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "textLemmas",
+                          "readonly": true,
+                          "colspan": 12,
+                          "type": "textarea"
+                        },
+                        {
+                          "id": "textEdited",
+                          "readonly": true,
+                          "colspan": 12,
+                          "type": "textarea"
+                        },
+                        {
+                          "id": "textScrubbed",
+                          "readonly": true,
+                          "colspan": 12,
+                          "type": "textarea"
+                        }
+                      ]
+                    }
+                  ]
                 }
               ]
             },
             {
-              "component": "TextLinks"
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "title": "Date",
-          "items": [
-            {
-              "type": "grid",
+              "type": "group",
+              "title": "Materiality",
               "items": [
                 {
-                  "id": "yearBegin",
-                  "colspan": 3
+                  "type": "group",
+                  "title": "Measurements & layout",
+                  "items": [
+                    {
+                      "component": "TextPapyrusReadOnly"
+                    },
+                    {
+                      "type": "grid",
+                      "items": [
+                        {
+                          "id": "isRecto",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "isVerso",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "isTransversaCharta",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "rectoVersoUncertain",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "writingDirectionUncertain",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "width",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "preservationStatusW",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "height",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "preservationStatusH",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "isMeasurable",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "dimension",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "kollesis",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "kollesisDir",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "kollesisUncertain",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "tomosSynkollesimos",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "linesMin",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "linesMax",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "columnsMin",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "columnsMax",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "lettersPerLineMin",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "lettersPerLineMax",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "interlinearSpace",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "marginTop",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "marginBottom",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "marginLeft",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "marginRight",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "tomosSynkollesimosUncertain",
+                          "colspan": 2
+                        },
+                        {
+                          "id": "marginFiller",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "marginWriting",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "drawing",
+                          "colspan": 4
+                        },
+                        {
+                          "id": "imageStatus",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "materialityStatus",
+                          "colspan": 3
+                        },
+                        {
+                          "id": "countLinesAuto",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "countWords",
+                          "readonly": true,
+                          "colspan": 2
+                        },
+                        {
+                          "id": "lettersPerLineAuto",
+                          "readonly": true,
+                          "colspan": 2
+                        }
+                      ]
+                    }
+                  ]
                 },
                 {
-                  "id": "yearEnd",
-                  "colspan": 3
-                },
-                {
-                  "id": "era",
-                  "colspan": 4
-                },
-                {
-                  "id": "dateUncertain",
-                  "colspan": 2
+                  "type": "group",
+                  "title": "Materiality (lists)",
+                  "items": [
+                    "textMaterial",
+                    "textForm",
+                    "textWritingDirection",
+                    "textPreservationState"
+                  ]
                 }
               ]
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "title": "Content",
-          "items": [
-            {
-              "component": "EditionHelp"
             },
             {
-              "type": "grid",
+              "type": "group",
+              "title": "Levels and people",
               "items": [
                 {
-                  "id": "text",
-                  "colspan": 12,
-                  "type": "textarea"
+                  "component": "TextLevelsReadOnly"
                 },
                 {
-                  "id": "apparatus",
-                  "colspan": 6,
-                  "type": "textarea"
-                },
-                {
-                  "id": "summary",
-                  "colspan": 6,
-                  "type": "textarea"
-                },
-                {
-                  "id": "content",
-                  "colspan": 6,
-                  "type": "textarea"
-                },
-                {
-                  "id": "remark",
-                  "colspan": 6,
-                  "type": "textarea"
-                },
-                {
-                  "id": "comment",
-                  "colspan": 4
-                },
-                {
-                  "id": "note",
-                  "colspan": 4
-                },
-                {
-                  "id": "inventory",
-                  "colspan": 4
-                },
-                {
-                  "id": "archeologicalContext",
-                  "colspan": 12
+                  "component": "TextPeopleReadOnly"
                 }
               ]
-            }
-          ]
-        },
-        {
-          "component": "TextMaterialitySection"
-        },
-        {
-          "type": "collapse",
-          "title": "Materiality",
-          "items": [
-            {
-              "component": "TextPapyrusReadOnly"
             },
             {
-              "type": "grid",
+              "type": "group",
+              "title": "Places and classification",
               "items": [
                 {
-                  "id": "isRecto",
-                  "colspan": 2
+                  "type": "group",
+                  "title": "Places",
+                  "items": [
+                    "textLocation"
+                  ]
                 },
                 {
-                  "id": "isVerso",
-                  "colspan": 2
-                },
-                {
-                  "id": "isTransversaCharta",
-                  "colspan": 2
-                },
-                {
-                  "id": "rectoVersoUncertain",
-                  "colspan": 3
-                },
-                {
-                  "id": "writingDirectionUncertain",
-                  "colspan": 3
-                },
-                {
-                  "id": "width",
-                  "colspan": 2
-                },
-                {
-                  "id": "preservationStatusW",
-                  "colspan": 4
-                },
-                {
-                  "id": "height",
-                  "colspan": 2
-                },
-                {
-                  "id": "preservationStatusH",
-                  "colspan": 4
-                },
-                {
-                  "id": "isMeasurable",
-                  "colspan": 2
-                },
-                {
-                  "id": "dimension",
-                  "colspan": 2
-                },
-                {
-                  "id": "kollesis",
-                  "colspan": 2
-                },
-                {
-                  "id": "kollesisDir",
-                  "colspan": 2
-                },
-                {
-                  "id": "kollesisUncertain",
-                  "colspan": 2
-                },
-                {
-                  "id": "tomosSynkollesimos",
-                  "colspan": 2
-                },
-                {
-                  "id": "linesMin",
-                  "colspan": 2
-                },
-                {
-                  "id": "linesMax",
-                  "colspan": 2
-                },
-                {
-                  "id": "columnsMin",
-                  "colspan": 2
-                },
-                {
-                  "id": "columnsMax",
-                  "colspan": 2
-                },
-                {
-                  "id": "lettersPerLineMin",
-                  "colspan": 2
-                },
-                {
-                  "id": "lettersPerLineMax",
-                  "colspan": 2
-                },
-                {
-                  "id": "interlinearSpace",
-                  "colspan": 2
-                },
-                {
-                  "id": "marginTop",
-                  "colspan": 2
-                },
-                {
-                  "id": "marginBottom",
-                  "colspan": 2
-                },
-                {
-                  "id": "marginLeft",
-                  "colspan": 2
-                },
-                {
-                  "id": "marginRight",
-                  "colspan": 2
-                },
-                {
-                  "id": "tomosSynkollesimosUncertain",
-                  "colspan": 2
-                },
-                {
-                  "id": "marginFiller",
-                  "colspan": 4
-                },
-                {
-                  "id": "marginWriting",
-                  "colspan": 4
-                },
-                {
-                  "id": "drawing",
-                  "colspan": 4
-                },
-                {
-                  "id": "imageStatus",
-                  "colspan": 3
-                },
-                {
-                  "id": "materialityStatus",
-                  "colspan": 3
-                },
-                {
-                  "id": "countLinesAuto",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "countWords",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "lettersPerLineAuto",
-                  "readonly": true,
-                  "colspan": 2
+                  "type": "group",
+                  "title": "Classification",
+                  "items": [
+                    "textKeyword",
+                    "textProject",
+                    "textLanguage",
+                    "textScript",
+                    "textSocialDistance",
+                    "textCollaborator"
+                  ]
                 }
               ]
-            }
-          ]
-        },
-        {
-          "type": "collapse",
-          "title": "Admin & derived data",
-          "items": [
-            {
-              "type": "grid",
-              "items": [
-                {
-                  "id": "created",
-                  "readonly": true,
-                  "colspan": 3
-                },
-                {
-                  "id": "createdBy",
-                  "readonly": true,
-                  "colspan": 3
-                },
-                {
-                  "id": "modified",
-                  "readonly": true,
-                  "colspan": 3
-                },
-                {
-                  "id": "modifiedBy",
-                  "readonly": true,
-                  "colspan": 3
-                },
-                {
-                  "id": "revisionStatus",
-                  "readonly": true,
-                  "colspan": 4
-                },
-                {
-                  "id": "greekRelative",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "latinRelative",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "copticRelative",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "arabicRelative",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "greekAbsolute",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "latinAbsolute",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "copticAbsolute",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "arabicAbsolute",
-                  "readonly": true,
-                  "colspan": 2
-                },
-                {
-                  "id": "textLemmas",
-                  "readonly": true,
-                  "colspan": 12,
-                  "type": "textarea"
-                },
-                {
-                  "id": "textEdited",
-                  "readonly": true,
-                  "colspan": 12,
-                  "type": "textarea"
-                },
-                {
-                  "id": "textScrubbed",
-                  "readonly": true,
-                  "colspan": 12,
-                  "type": "textarea"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "component": "TextPeopleSection"
-        },
-        {
-          "type": "group",
-          "title": "Levels & people",
-          "items": [
-            {
-              "component": "TextLevelsReadOnly"
             },
             {
-              "component": "TextPeopleReadOnly"
+              "type": "group",
+              "title": "Translations and references",
+              "items": [
+                {
+                  "type": "group",
+                  "title": "Translation & flags",
+                  "items": [
+                    "textTranslation",
+                    "textFlags"
+                  ]
+                },
+                {
+                  "type": "group",
+                  "title": "Images & links",
+                  "items": [
+                    "textImage",
+                    "textUrl"
+                  ]
+                }
+              ]
             }
-          ]
-        },
-        {
-          "component": "TextPlacesSection"
-        },
-        {
-          "type": "group",
-          "title": "Places",
-          "items": [
-            "textLocation"
-          ]
-        },
-        {
-          "type": "collapse",
-          "title": "Classification",
-          "items": [
-            "textKeyword",
-            "textProject",
-            "textLanguage",
-            "textScript",
-            "textSocialDistance",
-            "textCollaborator"
-          ]
-        },
-        {
-          "type": "collapse",
-          "title": "Materiality (lists)",
-          "items": [
-            "textMaterial",
-            "textForm",
-            "textWritingDirection",
-            "textPreservationState"
-          ]
-        },
-        {
-          "component": "TextReferencesSection"
-        },
-        {
-          "type": "collapse",
-          "title": "Images & links",
-          "items": [
-            "textImage",
-            "textUrl"
-          ]
-        },
-        {
-          "type": "collapse",
-          "title": "Translation & flags",
-          "items": [
-            "textTranslation",
-            "textFlags"
           ]
         }
       ]

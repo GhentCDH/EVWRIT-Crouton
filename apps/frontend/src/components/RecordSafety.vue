@@ -57,8 +57,13 @@ const reviewErrors = async () => {
   // Reveal native collapses so hidden invalid controls can be reached.
   element.querySelectorAll<HTMLInputElement>('.collapse > input[type="checkbox"]').forEach((input) => { if (!input.checked) input.click(); });
   element.querySelectorAll<HTMLDetailsElement>('details').forEach((details) => { details.open = true; });
+  // Controls in an inactive tab are hidden: open the first tab that reports an error.
+  element.querySelector<HTMLButtonElement>('[role="tab"].text-error')?.click();
   await nextTick();
-  element.querySelector<HTMLElement>('[aria-invalid="true"], :user-invalid')?.focus();
+  // crouton 0.2 marks control wrappers with data-control-id="<field>"; fall back to that when no control is aria-invalid.
+  const firstError = Object.keys(form?.errors.value || {})[0];
+  const byId = firstError ? element.querySelector<HTMLElement>(`[data-control-id="${CSS.escape(firstError)}"] :is(input, textarea, select, button)`) : null;
+  (element.querySelector<HTMLElement>('[aria-invalid="true"], :user-invalid') ?? byId)?.focus();
 };
 watch(() => form?.values, () => { if (scope.value && !scope.value.saving) scope.value.saved = false; }, { deep: true });
 onMounted(() => {

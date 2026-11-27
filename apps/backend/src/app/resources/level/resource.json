@@ -257,38 +257,43 @@
           ]
         },
         {
-          "type": "group",
-          "title": "Text type & ancient label",
-          "items": [
-            "levelLevelCategory",
-            "levelGreekLatin"
-          ]
-        },
-        {
-          "type": "group",
-          "title": "Communication",
-          "items": [
-            "levelCommunicativeGoal",
-            "levelAgentiveRole",
-            "levelProductionStage",
-            "levelObject"
-          ]
-        },
-        {
-          "type": "group",
-          "title": "People",
+          "type": "tabs",
           "items": [
             {
-              "component": "LevelAttestations"
-            }
-          ]
-        },
-        {
-          "type": "collapse",
-          "title": "Generic structure",
-          "items": [
+              "type": "group",
+              "title": "Text type & ancient label",
+              "items": [
+                "levelLevelCategory",
+                "levelGreekLatin"
+              ]
+            },
             {
-              "component": "LevelStructures"
+              "type": "group",
+              "title": "Communication",
+              "items": [
+                "levelCommunicativeGoal",
+                "levelAgentiveRole",
+                "levelProductionStage",
+                "levelObject"
+              ]
+            },
+            {
+              "type": "group",
+              "title": "People",
+              "items": [
+                {
+                  "component": "LevelAttestations"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "title": "Generic structure",
+              "items": [
+                {
+                  "component": "LevelStructures"
+                }
+              ]
             }
           ]
         }
@@ -322,38 +327,43 @@
           ]
         },
         {
-          "type": "group",
-          "title": "Text type & ancient label",
-          "items": [
-            "levelLevelCategory",
-            "levelGreekLatin"
-          ]
-        },
-        {
-          "type": "group",
-          "title": "Communication",
-          "items": [
-            "levelCommunicativeGoal",
-            "levelAgentiveRole",
-            "levelProductionStage",
-            "levelObject"
-          ]
-        },
-        {
-          "type": "group",
-          "title": "People",
+          "type": "tabs",
           "items": [
             {
-              "component": "LevelAttestationsReadOnly"
-            }
-          ]
-        },
-        {
-          "type": "collapse",
-          "title": "Generic structure",
-          "items": [
+              "type": "group",
+              "title": "Text type & ancient label",
+              "items": [
+                "levelLevelCategory",
+                "levelGreekLatin"
+              ]
+            },
             {
-              "component": "LevelStructuresReadOnly"
+              "type": "group",
+              "title": "Communication",
+              "items": [
+                "levelCommunicativeGoal",
+                "levelAgentiveRole",
+                "levelProductionStage",
+                "levelObject"
+              ]
+            },
+            {
+              "type": "group",
+              "title": "People",
+              "items": [
+                {
+                  "component": "LevelAttestationsReadOnly"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "title": "Generic structure",
+              "items": [
+                {
+                  "component": "LevelStructuresReadOnly"
+                }
+              ]
             }
           ]
         }

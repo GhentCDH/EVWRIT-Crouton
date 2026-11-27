@@ -10,7 +10,6 @@ import PapyrusImage from './components/PapyrusImage.vue';
 import TextAnnotations from './components/TextAnnotations.vue';
 import TextPapyrus from './components/TextPapyrus.vue';
 import WorkspaceHeader from './components/WorkspaceHeader.vue';
-import WorkspaceSection from './components/WorkspaceSection.vue';
 import EditionHelp from './components/EditionHelp.vue';
 import RecordSafety from './components/RecordSafety.vue';
 
@@ -65,14 +64,6 @@ const CHILD_LISTS: Record<string, ChildListConfig> = {
   },
 };
 
-const TEXT_SECTIONS = {
-  TextMetadataSection: { section: 'metadata', title: 'Text and metadata' },
-  TextMaterialitySection: { section: 'materiality', title: 'Materiality' },
-  TextPeopleSection: { section: 'people', title: 'Levels and people' },
-  TextPlacesSection: { section: 'places', title: 'Places and classification' },
-  TextReferencesSection: { section: 'references', title: 'Translations and references' },
-};
-
 export const customComponents: CustomComponentEntry[] = [
   { tester: customComponentIs('RecordSafety', 10), renderer: markRaw(RecordSafety) },
   { tester: customComponentIs('TextPapyrusReadOnly', 10), renderer: markRaw(defineComponent({ setup: () => () => h(TextPapyrus, { readonly: true }) })) },
@@ -80,10 +71,6 @@ export const customComponents: CustomComponentEntry[] = [
   { tester: customComponentIs('TextWorkspaceHeaderReadOnly', 10), renderer: markRaw(defineComponent({ setup: () => () => h(WorkspaceHeader, { readonly: true }) })) },
   { tester: customComponentIs('WorkbenchHeader', 10), renderer: markRaw(defineComponent({ setup: () => () => h(WorkspaceHeader, { workbench: true }) })) },
   { tester: customComponentIs('EditionHelp', 10), renderer: markRaw(EditionHelp) },
-  ...Object.entries(TEXT_SECTIONS).map(([name, props]) => ({
-    tester: customComponentIs(name, 10),
-    renderer: markRaw(defineComponent({ name, setup: () => () => h(WorkspaceSection, props) })),
-  })),
   {
     tester: customComponentIs('AnnotatedTextViewer', 10),
     renderer: markRaw(AnnotatedTextViewer),

@@ -18,6 +18,12 @@ const concept = ({ form, view, rel = [], tbl, after = [] }) => ({
 const linkTable = (...ids) => ({ table: { density: 'compact', items: ids.map((id) => ({ id })) } });
 
 const group = (title, ...items) => ({ type: 'group', title, items });
+// crouton 0.2 tabs: one tab per child, labelled by the child's `title` (a vertical node loses it, so a group;
+// style.css hides the group's repeated heading); one form, one Save. No props.syncQuery: tabbed forms nest
+// (a level modal over the text page) and would share the one ?tab= key, and a record URL can't be reloaded
+// anyway (CROUTON-ISSUES #15).
+const tab = (title, ...items) => ({ type: 'group', title, items });
+const tabs = (...items) => ({ type: 'tabs', items });
 // Children that have sub-tables of their own (levels, attestations, texts, GTS) are shown with the
 // ChildList components (apps/frontend/src/custom-components.ts), not crouton sub-tables: crouton's inline
 // nested forms replay the shared relation_* URL params at every depth (CROUTON-ISSUES #31).
@@ -125,27 +131,33 @@ export const LAYOUTS = {
   textCollaborator: linkTable('text', 'collaborator'),
   textUrl: linkTable('text', 'url'),
   textKeyword: linkTable('text', 'keyword'),
-  ancientPerson: concept({
-    form: [ro('ancientPersonId'), c('name', 4), c('alias', 3), c('patronymic', 3), c('tmId', 2), c('genderId', 3)],
-    view: [c('ancientPersonId', 2), c('name', 4), c('alias', 3), c('patronymic', 3), c('tmId', 2), c('gender', 3)],
-    rel: [{ component: 'PersonAttestations' }],
-    after: [{ component: 'PersonLinks' }],
-    tbl: table([sort('name'), s('alias', 'md'), s('patronymic', 'md'), s('tmId', 'xs'), { id: 'gender', width: 'xs' }]),
-  }),
+  ancientPerson: {
+    form: { container: page, items: [tabs(
+      tab('Person', grid(ro('ancientPersonId'), c('name', 4), c('alias', 3), c('patronymic', 3), c('tmId', 2), c('genderId', 3)), { component: 'PersonLinks' }),
+      tab('Attestations', { component: 'PersonAttestations' }),
+    )] },
+    view: { container: page, items: [tabs(
+      tab('Person', grid(c('ancientPersonId', 2), c('name', 4), c('alias', 3), c('patronymic', 3), c('tmId', 2), c('gender', 3)), { component: 'PersonLinks' }),
+      tab('Attestations', { component: 'PersonAttestations' }),
+    )] },
+    table: table([sort('name'), s('alias', 'md'), s('patronymic', 'md'), s('tmId', 'xs'), { id: 'gender', width: 'xs' }]),
+  },
   attestation: {
     form: { container: page, items: [
       group('Who & where', grid(ro('attestationId'), c('ancientPersonId', 5), c('levelId', 3), c('attestationHypertypeId', 2))),
-      group('Social profile', grid(c('educationId', 3), c('ageId', 3), c('graphTypeId', 3), c('domicileId', 3), c('locationTypeId', 3),
-        c('occupationIsOvert', 3), c('occupationIsFormer', 3), c('occupationIsCollective', 3))),
-      group('Remarks', grid(c('remarkSocialBackground', 6), c('comment', 6))),
-      related('attestationRole', 'attestationOccupation', 'attestationSocialRank', 'attestationHonorificEpithet'),
+      tabs(tab('Social profile',
+        group('Social profile', grid(c('educationId', 3), c('ageId', 3), c('graphTypeId', 3), c('domicileId', 3), c('locationTypeId', 3),
+          c('occupationIsOvert', 3), c('occupationIsFormer', 3), c('occupationIsCollective', 3))),
+        group('Remarks', grid(c('remarkSocialBackground', 6), c('comment', 6)))),
+      tab('Roles & occupations', 'attestationRole', 'attestationOccupation', 'attestationSocialRank', 'attestationHonorificEpithet')),
     ] },
     view: { container: page, items: [
       group('Who & where', grid(c('attestationId', 2), c('ancientPerson', 5), c('level', 3), c('attestationHypertype', 2))),
-      group('Social profile', grid(c('education', 3), c('age', 3), c('graphType', 3), c('domicile', 3), c('locationType', 3),
-        c('occupationIsOvert', 3), c('occupationIsFormer', 3), c('occupationIsCollective', 3))),
-      group('Remarks', grid(c('remarkSocialBackground', 6), c('comment', 6))),
-      related('attestationRole', 'attestationOccupation', 'attestationSocialRank', 'attestationHonorificEpithet'),
+      tabs(tab('Social profile',
+        group('Social profile', grid(c('education', 3), c('age', 3), c('graphType', 3), c('domicile', 3), c('locationType', 3),
+          c('occupationIsOvert', 3), c('occupationIsFormer', 3), c('occupationIsCollective', 3))),
+        group('Remarks', grid(c('remarkSocialBackground', 6), c('comment', 6)))),
+      tab('Roles & occupations', 'attestationRole', 'attestationOccupation', 'attestationSocialRank', 'attestationHonorificEpithet')),
     ] },
     table: table([{ id: 'ancientPerson' }, { id: 'level' }, { id: 'attestationHypertype', width: 'sm' }, { id: 'education', width: 'md' }, { id: 'graphType', width: 'sm' }]),
   },
@@ -158,36 +170,37 @@ export const LAYOUTS = {
     const col = (title, ...items) => ({ type: 'collapse', title, items });
     const sections = (fk) => [
       { component: 'TextWorkspaceHeader' },
-      { component: 'TextMetadataSection' },
-      group('Identification', grid(fk ? ro('textId') : c('textId', 2), c('title', 4), c('tmId', 2), c(fk ? 'archiveId' : 'archive', 4),
-        c(fk ? 'revisionStatusId' : 'revisionStatusRef', 3), c(fk ? 'textFormatId' : 'textFormat', 3), c('textFormatUncertain', 2), c('noKnownTranslation', 2)),
-        { component: 'TextLinks' }),
-      group('Date', grid(c('yearBegin', 3), c('yearEnd', 3), c(fk ? 'eraId' : 'era', 4), c('dateUncertain', 2))),
-      group('Content', { component: 'EditionHelp' }, grid({ id: 'text', colspan: 12, type: 'textarea' }, { id: 'apparatus', colspan: 6, type: 'textarea' }, { id: 'summary', colspan: 6, type: 'textarea' },
-        { id: 'content', colspan: 6, type: 'textarea' }, { id: 'remark', colspan: 6, type: 'textarea' }, c('comment', 4), c('note', 4), c('inventory', 4), c('archeologicalContext', 12))),
-      { component: 'TextMaterialitySection' },
-      col('Materiality', { component: 'TextPapyrus' }, grid(
-        c('isRecto', 2), c('isVerso', 2), c('isTransversaCharta', 2), c('rectoVersoUncertain', 3), c('writingDirectionUncertain', 3),
-        c('width', 2), c(fk ? 'preservationStatusWId' : 'preservationStatusW', 4), c('height', 2), c(fk ? 'preservationStatusHId' : 'preservationStatusH', 4),
-        c('isMeasurable', 2), c('dimension', 2), c('kollesis', 2), c('kollesisDir', 2), c('kollesisUncertain', 2), c('tomosSynkollesimos', 2),
-        c('linesMin', 2), c('linesMax', 2), c('columnsMin', 2), c('columnsMax', 2), c('lettersPerLineMin', 2), c('lettersPerLineMax', 2),
-        c('interlinearSpace', 2), c('marginTop', 2), c('marginBottom', 2), c('marginLeft', 2), c('marginRight', 2), c('tomosSynkollesimosUncertain', 2),
-        c(fk ? 'marginFillerId' : 'marginFiller', 4), c(fk ? 'marginWritingId' : 'marginWriting', 4), c(fk ? 'drawingId' : 'drawing', 4),
-        c('imageStatus', 3), c('materialityStatus', 3),
-        ro('countLinesAuto'), ro('countWords'), ro('lettersPerLineAuto'))),
-      col('Admin & derived data', grid(ro('created', 3), ro('createdBy', 3), ro('modified', 3), ro('modifiedBy', 3), ro('revisionStatus', 4),
-        ro('greekRelative'), ro('latinRelative'), ro('copticRelative'), ro('arabicRelative'),
-        ro('greekAbsolute'), ro('latinAbsolute'), ro('copticAbsolute'), ro('arabicAbsolute'),
-        { id: 'textLemmas', readonly: true, colspan: 12, type: 'textarea' }, { id: 'textEdited', readonly: true, colspan: 12, type: 'textarea' }, { id: 'textScrubbed', readonly: true, colspan: 12, type: 'textarea' })),
-      { component: 'TextPeopleSection' },
-      group('Levels & people', { component: 'TextLevels' }, { component: 'TextPeople' }),
-      { component: 'TextPlacesSection' },
-      group('Places', 'textLocation'),
-      col('Classification', 'textKeyword', 'textProject', 'textLanguage', 'textScript', 'textSocialDistance', 'textCollaborator'),
-      col('Materiality (lists)', 'textMaterial', 'textForm', 'textWritingDirection', 'textPreservationState'),
-      { component: 'TextReferencesSection' },
-      col('Images & links', 'textImage', 'textUrl'),
-      col('Translation & flags', 'textTranslation', 'textFlags'),
+      tabs(
+        tab('Text and metadata',
+          group('Identification', grid(fk ? ro('textId') : c('textId', 2), c('title', 4), c('tmId', 2), c(fk ? 'archiveId' : 'archive', 4),
+            c(fk ? 'revisionStatusId' : 'revisionStatusRef', 3), c(fk ? 'textFormatId' : 'textFormat', 3), c('textFormatUncertain', 2), c('noKnownTranslation', 2)),
+            { component: 'TextLinks' }),
+          group('Date', grid(c('yearBegin', 3), c('yearEnd', 3), c(fk ? 'eraId' : 'era', 4), c('dateUncertain', 2))),
+          group('Content', { component: 'EditionHelp' }, grid({ id: 'text', colspan: 12, type: 'textarea' }, { id: 'apparatus', colspan: 6, type: 'textarea' }, { id: 'summary', colspan: 6, type: 'textarea' },
+            { id: 'content', colspan: 6, type: 'textarea' }, { id: 'remark', colspan: 6, type: 'textarea' }, c('comment', 4), c('note', 4), c('inventory', 4), c('archeologicalContext', 12))),
+          col('Admin & derived data', grid(ro('created', 3), ro('createdBy', 3), ro('modified', 3), ro('modifiedBy', 3), ro('revisionStatus', 4),
+            ro('greekRelative'), ro('latinRelative'), ro('copticRelative'), ro('arabicRelative'),
+            ro('greekAbsolute'), ro('latinAbsolute'), ro('copticAbsolute'), ro('arabicAbsolute'),
+            { id: 'textLemmas', readonly: true, colspan: 12, type: 'textarea' }, { id: 'textEdited', readonly: true, colspan: 12, type: 'textarea' }, { id: 'textScrubbed', readonly: true, colspan: 12, type: 'textarea' }))),
+        tab('Materiality',
+          group('Measurements & layout', { component: 'TextPapyrus' }, grid(
+            c('isRecto', 2), c('isVerso', 2), c('isTransversaCharta', 2), c('rectoVersoUncertain', 3), c('writingDirectionUncertain', 3),
+            c('width', 2), c(fk ? 'preservationStatusWId' : 'preservationStatusW', 4), c('height', 2), c(fk ? 'preservationStatusHId' : 'preservationStatusH', 4),
+            c('isMeasurable', 2), c('dimension', 2), c('kollesis', 2), c('kollesisDir', 2), c('kollesisUncertain', 2), c('tomosSynkollesimos', 2),
+            c('linesMin', 2), c('linesMax', 2), c('columnsMin', 2), c('columnsMax', 2), c('lettersPerLineMin', 2), c('lettersPerLineMax', 2),
+            c('interlinearSpace', 2), c('marginTop', 2), c('marginBottom', 2), c('marginLeft', 2), c('marginRight', 2), c('tomosSynkollesimosUncertain', 2),
+            c(fk ? 'marginFillerId' : 'marginFiller', 4), c(fk ? 'marginWritingId' : 'marginWriting', 4), c(fk ? 'drawingId' : 'drawing', 4),
+            c('imageStatus', 3), c('materialityStatus', 3),
+            ro('countLinesAuto'), ro('countWords'), ro('lettersPerLineAuto'))),
+          group('Materiality (lists)', 'textMaterial', 'textForm', 'textWritingDirection', 'textPreservationState')),
+        tab('Levels and people', { component: 'TextLevels' }, { component: 'TextPeople' }),
+        tab('Places and classification',
+          group('Places', 'textLocation'),
+          group('Classification', 'textKeyword', 'textProject', 'textLanguage', 'textScript', 'textSocialDistance', 'textCollaborator')),
+        tab('Translations and references',
+          group('Translation & flags', 'textTranslation', 'textFlags'),
+          group('Images & links', 'textImage', 'textUrl')),
+      ),
     ];
     return {
       form: { container: page, items: sections(true) },
@@ -213,17 +226,21 @@ export const LAYOUTS = {
   level: {
     form: { container: page, items: [
       grid(ro('levelId'), c('textId', 5), c('number', 2), c('attestedInText', 3)),
-      group('Text type & ancient label', 'levelLevelCategory', 'levelGreekLatin'),
-      group('Communication', 'levelCommunicativeGoal', 'levelAgentiveRole', 'levelProductionStage', 'levelObject'),
-      group('People', { component: 'LevelAttestations' }),
-      { type: 'collapse', title: 'Generic structure', items: [{ component: 'LevelStructures' }] },
+      tabs(
+        tab('Text type & ancient label', 'levelLevelCategory', 'levelGreekLatin'),
+        tab('Communication', 'levelCommunicativeGoal', 'levelAgentiveRole', 'levelProductionStage', 'levelObject'),
+        tab('People', { component: 'LevelAttestations' }),
+        tab('Generic structure', { component: 'LevelStructures' }),
+      ),
     ] },
     view: { container: page, items: [
       grid(c('levelId', 2), c('text', 5), c('number', 2), c('attestedInText', 3)),
-      group('Text type & ancient label', 'levelLevelCategory', 'levelGreekLatin'),
-      group('Communication', 'levelCommunicativeGoal', 'levelAgentiveRole', 'levelProductionStage', 'levelObject'),
-      group('People', { component: 'LevelAttestations' }),
-      { type: 'collapse', title: 'Generic structure', items: [{ component: 'LevelStructures' }] },
+      tabs(
+        tab('Text type & ancient label', 'levelLevelCategory', 'levelGreekLatin'),
+        tab('Communication', 'levelCommunicativeGoal', 'levelAgentiveRole', 'levelProductionStage', 'levelObject'),
+        tab('People', { component: 'LevelAttestations' }),
+        tab('Generic structure', { component: 'LevelStructures' }),
+      ),
     ] },
     table: table([{ id: 'text' }, s('number', 'xs'), s('attestedInText', 'md')]),
   },
