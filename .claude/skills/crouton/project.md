@@ -4,6 +4,7 @@ Read this before changing any resource. Evidence for every rule is in `TASKS.md`
 
 ## Regeneration
 - Only run `pnpm exec crouton update resources --skip-pull --yes` (in the node container). It keeps existing columns and hand edits and adds new relation columns. Review `git diff` afterwards. [0.3, 0.7]
+- To (re)generate only the Prisma client and zod types (CI, Dockerfile, after a fresh clone): `pnpm crouton generate --yes`. The generated client is not a pnpm workspace package (crouton 0.2); it resolves through the `tsconfig.base.json` path alias, and only `generated/default/types/package.json` is committed.
 - Never `db pull` without re-applying the hand-added Prisma relations marked `// EVWRIT: relation added by hand` in `prisma/default/schema.prisma` (text.archive, text.textProject, text.textTranslation, archive.text, textProject.text, textTranslation.textRef). [0.7]
 - After regeneration run `node tools/crouton-codemod.mjs --all`, then `pnpm exec crouton validate`. The codemod is idempotent. [0.11]
 - After loading a new DB dump run `db/sql/sync-sequences.sql`, because the dumps leave id sequences behind. [0.6]
@@ -11,8 +12,8 @@ Read this before changing any resource. Evidence for every rule is in `TASKS.md`
 ## Lookup (many-to-one) fields = searchable dropdown [0.4]
 - **FK column** (e.g. `eraId`): no `relation` key. Use `fieldInput: {type:"autocomplete", options:{resource:"/<target>/resource.json", labelKey:"name", valueKey:"<targetPk>", storeValue:true, clearable:true}}` with `hiddenInTable/hiddenInView`.
 - **Relation column** (e.g. `era`): `relation{manyToOne, resource:"../<target>/resource.json", foreignKey, displayKey}`, `displayKey`, `hiddenInForm`. Add it to `findAll/findOne.include`. It shows the label in tables and views.
-- **Target lookup**: needs `operations.findAll.search:["name"]` (otherwise `?q=` returns 500). Its `hooks.ts` must re-export `shared/lookup-hooks.ts` (eq-filter fix), or use `withIdAlias(...)`, which includes that fix.
-- Don't use `select` (it renders a number box) or `relation` on the FK column (the control silently doesn't render).
+- **Target lookup**: give it `operations.findAll.search:["name"]`, because the autocomplete sends `?q=` and crouton 0.2's default search may not cover the label column. No eq-filter hook is needed any more (crouton 0.2 sends `:equals`).
+- Don't use `relation` on the FK column (the control silently doesn't render). `select` renders correctly since crouton 0.2, but the lookups are wired as autocompletes and should stay that way.
 - Labels made of several fields: use `shared/computed-label.ts` (`withComputedLabel`) and set `labelKey:"label"`. Crouton `computed` columns are broken on this schema. [0.10]
 
 ## One-to-many / link tables = sub-table [0.6]
@@ -42,7 +43,7 @@ Read this before changing any resource. Evidence for every rule is in `TASKS.md`
 ## EVWRIT backend endpoints (`apps/backend/src/app/evwrit/evwrit.controller.ts`, prefix `evwrit/`)
 - `media/image/:imageId` image proxy (secret `EVWRIT_MEDIA_SECRET` in `.env`, server-side only), `papyrus/:textId`, `config` (public text URL, `EVWRIT_PUBLIC_URL`, default QAS), `text/:id/level-summary`, `text/:id/people`, `selection/:id/context`. Plain SQL in `shared/papyrus.ts` / `shared/text-context.ts`.
 - Nest DI under tsx (esbuild, no decorator metadata): inject with `@Inject(Token)`.
-- Interceptors in `app.module.ts`: schema scoping (#29) and the delete guard: `DELETE` is refused with 409 while rows still reference the record (`shared/delete-guards.generated.ts`, `crouton-codemod.mjs --delete-guards`; crouton never runs beforeWrite on delete, #30). [10.5]
+- Interceptors in `app.module.ts`: schema scoping (#29) and the delete guard: `DELETE` is refused with 409 while rows still reference the record (`shared/delete-guards.generated.ts`, `crouton-codemod.mjs --delete-guards`; since crouton 0.2 `beforeWrite` also runs on delete (`ctx.op === 'delete'`, `data` undefined), after this interceptor; every `beforeWrite` must handle `data === undefined`, #30). [10.5]
 - `main.ts` logs unhandled rejections (a disallowed `?filter=` field used to kill the process, #28).
 - Blank NOT NULL strings: wrap the resource's hooks in `withBlankStrings([...fields])` (`shared/blank-strings.ts`) or the edit form can never save (#27).
 

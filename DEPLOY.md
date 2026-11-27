@@ -15,7 +15,7 @@ PostgreSQL is **not** in the image. Point `DATABASE_URL` at a database that hold
 The Dockerfile has two stages, the same layout as the BantuLex admin:
 
 - **`build`** uses the full workspace:
-  1. `pnpm install`, then `crouton update resources --skip-pull`, which generates the Prisma client and zod types from `prisma/default/schema.prisma` without a database.
+  1. `pnpm install --frozen-lockfile`, then `crouton generate`, which generates the Prisma client and zod types from `prisma/default/schema.prisma` without a database. The client is not a workspace package, so `pnpm deploy` doesn't include it: the runtime stage copies `generated/default/client` into `node_modules/@crouton/generated-default-client`.
   2. Vite builds the frontend.
   3. `tsup` builds the backend (`apps/backend/tsup.config.ts`).
      - Every backend source file is compiled to its **own** `.js` file, keeping the `src/` layout, and the `resource.json` files are copied next to them. Crouton loads each resource's `hooks` / `repository` / `schema` module at runtime, trying `.ts` first and then `.js`.
