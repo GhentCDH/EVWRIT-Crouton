@@ -3,7 +3,7 @@
 //   node tools/crouton-codemod.mjs --sidebar     apply tools/sidebar-map.json + sidebarGroups
 //   node tools/crouton-codemod.mjs --lookups     lookup labels + search on FK targets, back-relations embed:false
 //   node tools/crouton-codemod.mjs --relations   every manyToOne FK -> autocomplete + label display
-//   node tools/crouton-codemod.mjs --hooks       generated hooks.ts (id alias, eq-filter fix, next id, computed label)
+//   node tools/crouton-codemod.mjs --hooks       generated hooks.ts (id alias, next id, computed label)
 //   node tools/crouton-codemod.mjs --layouts     tools/layouts.mjs (merged per context: form/view/table)
 //   node tools/crouton-codemod.mjs --all         everything below
 import fs from 'node:fs';
