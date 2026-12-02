@@ -16,6 +16,8 @@ x-node: &node
     npm_config_update_notifier: "false"
     pnpm_config_store_dir: /app/node_modules/.pnpm-store
     IS_DOCKER: "1"
+    # Everything comes from one IP in dev (browser, tools/smoke.sh): lift the per-IP rate limit.
+    RATE_LIMIT_PER_MINUTE: "100000"
   volumes:
     - ./:/app
     - node_modules:/app/node_modules

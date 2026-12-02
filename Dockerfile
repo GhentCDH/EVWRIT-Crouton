@@ -51,7 +51,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends tini \
  && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production NODE_OPTIONS=--enable-source-maps CROUTON_SCHEMA_EDITOR=false \
-    APP_VERSION=${VERSION} BUILD_SHA=${BUILD_SHA} BACKEND_PORT=3000 PORT=8080 \
+    APP_VERSION=${VERSION} BUILD_SHA=${BUILD_SHA} BACKEND_PORT=3000 PORT=8080 TRUST_PROXY=2 \
     XDG_DATA_HOME=/data XDG_CONFIG_HOME=/config
 WORKDIR /app
 COPY --from=caddy /usr/bin/caddy /usr/bin/caddy

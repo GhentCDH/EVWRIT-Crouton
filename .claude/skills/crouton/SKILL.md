@@ -1,7 +1,7 @@
 ---
 name: crouton
 description: Add or change crouton resources, relations, field inputs, layouts, operations and data sources (resource.json, data-source.json, crouton.json). Use for any change to these files.
-crouton-version: 0.2.0-rc.6
+crouton-version: 0.2.0
 ---
 
 > `crouton-version` is stamped when the skill is synced into a project (`crouton update resources`). If `crouton --version` differs from it, the skill may be stale — check the installed version's docs in `node_modules/@ghentcdh/crouton-cli/agent-docs/`.

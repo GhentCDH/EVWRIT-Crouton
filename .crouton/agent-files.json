@@ -1,7 +1,7 @@
 {
   ".claude/skills/crouton/SKILL.md": {
-    "version": "0.2.0-rc.6",
-    "hash": "45e5424fb676e62ee8069826b8c1c64b1804e615e4b114dc443441cfd70c3424"
+    "version": "0.2.0",
+    "hash": "2ab49643e44d10aaf25f8c3dfcc80b8362d9a6f8346de52e9ce448ec8f591a76"
   },
   ".claude/skills/crouton/references/common-mistakes.md": {
     "version": "0.2.0-rc.6",

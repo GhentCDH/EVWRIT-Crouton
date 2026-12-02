@@ -2,7 +2,7 @@ import { ConflictException } from '@nestjs/common';
 import type { ResourceHooks } from '@ghentcdh/crouton-api';
 
 /**
- * Workaround for crouton (still needed in 0.2.0-rc.6): the frontend relation controls (sub-tables) read the
+ * Workaround for crouton (still needed in 0.2.0): the frontend relation controls (sub-tables) read the
  * parent record id from `formValues.id` and build `/<route>/{id}/<child>` from it.
  * EVWRIT tables use `<table>_id` primary keys (textId, levelId, …), so without an `id`
  * field every sub-table shows "Create first the main object…".

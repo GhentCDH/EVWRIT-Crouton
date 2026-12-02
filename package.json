@@ -11,9 +11,9 @@
     "crouton": "crouton"
   },
   "devDependencies": {
-    "@ghentcdh/create-crouton": "0.2.0-rc.6",
-    "@ghentcdh/crouton-cli": "0.2.0-rc.6",
-    "@ghentcdh/crouton-prisma": "0.2.0-rc.6",
+    "@ghentcdh/create-crouton": "0.2.0",
+    "@ghentcdh/crouton-cli": "0.2.0",
+    "@ghentcdh/crouton-prisma": "0.2.0",
     "@nx/eslint": "^23.0.0",
     "@nx/eslint-plugin": "^23.0.0",
     "@nx/js": "^23.0.0",

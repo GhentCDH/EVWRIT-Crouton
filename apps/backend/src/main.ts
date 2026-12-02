@@ -1,7 +1,9 @@
 import 'dotenv/config';
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import helmet from 'helmet';
 
 import { applyResourceTagDescriptions } from '@ghentcdh/crouton-api';
 
@@ -14,8 +16,18 @@ process.on('unhandledRejection', (reason) => {
 });
 
 const bootstrap = async () => {
-  const app = await NestFactory.create(AppModule);
-  app.enableCors();
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  // Security headers (crouton 0.2.0 scaffold). CSP is left to the frontend host (Swagger UI at /docs needs
+  // inline scripts); CORP allows the frontend to embed files served by the API (papyrus images).
+  app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'cross-origin' } }));
+  // The frontend calls the API through its /api proxy (same origin), so CORS is off unless CORS_ORIGINS
+  // (comma-separated) is set.
+  const corsOrigins = (process.env.CORS_ORIGINS ?? '').split(',').map((o) => o.trim()).filter(Boolean);
+  if (corsOrigins.length) app.enableCors({ origin: corsOrigins });
+  // Behind reverse proxies, TRUST_PROXY (number of proxy hops, or an Express trust-proxy value) lets the
+  // rate limiter see client IPs. The prod image sets 2: the host's Caddy + the in-image Caddy.
+  const trustProxy = process.env.TRUST_PROXY;
+  if (trustProxy) app.set('trust proxy', /^\d+$/.test(trustProxy) ? Number(trustProxy) : trustProxy);
 
   const config = new DocumentBuilder()
     .setTitle('EVWRIT admin')

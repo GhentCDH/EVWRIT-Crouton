@@ -1,9 +1,14 @@
 # Crouton core issues found while building EVWRIT
 
 Only clear bugs or clearly missing functionality/APIs in the published packages
-(found on `@ghentcdh/crouton-*` 0.1.0; the app now runs 0.2.0-rc.6). Each entry has the
+(found on `@ghentcdh/crouton-*` 0.1.0; the app now runs 0.2.0 final). Each entry has the
 evidence and the local workaround. Before filing, check against the issues already
 filed from this project (GhentCDH/crouton #539–#549, all closed and fixed by 0.2.0-rc.1).
+
+**Status on 0.2.0 final** (2026-12-02, upgrade from rc.6): rc.7–0.2.0 add no fixes for the open entries below (release notes; 0.2.0 source still builds computed-column SQL with the Prisma `idField`, #16). The workarounds are unchanged and still work: smoke 197/0, labels in autocompletes and view chips. New in 0.2.0 and relevant here:
+- Filters are now allowlisted (PR #717): `?filter=` on a field that is not a declared column or in `operations.findAll.filter` returns 400 (e.g. `text?filter=noKnownTranslation:true:equals`). All 159 autocomplete label lookups (`<pk>:v:equals|in`) pass; filters added by our `beforeFindAll` hooks are exempt (#588). The `id` alias (#2 workaround) is **not** filterable, only the real PK column.
+- **#15**: a `?id=…&event=view` link now opens the Text view record, but `/crouton/attestation?id=1&event=update` still shows the list.
+- Per-column header menus (#720) offer sort/hide only on our relation columns, so they cannot send relation-path filters.
 
 **Status on 0.2.0-rc.6** (checked 2026-11-27 against release notes, upstream issues/PRs and the rc.6 source):
 - Fixed, workaround removed: **#1** (autocomplete sends `:equals`, PR #625; filter values coerced to the field type, PR #576). The `eq→in` rewrite in `lookup-hooks.ts` is gone.
