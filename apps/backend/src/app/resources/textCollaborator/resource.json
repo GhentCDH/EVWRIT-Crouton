@@ -102,6 +102,24 @@
           "id": "collaborator"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "collaborator",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        },
+        {
+          "id": "text",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        }
+      ]
     }
   }
 }

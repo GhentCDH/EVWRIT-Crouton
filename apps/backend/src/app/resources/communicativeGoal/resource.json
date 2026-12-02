@@ -129,5 +129,27 @@
     "labels": [
       "type"
     ]
+  },
+  "layout": {
+    "view": {
+      "items": [
+        "type",
+        "subtype",
+        {
+          "id": "communicativeGoalSubtype",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        },
+        {
+          "id": "communicativeGoalType",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        }
+      ]
+    }
   }
 }

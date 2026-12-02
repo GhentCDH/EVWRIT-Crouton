@@ -36,7 +36,8 @@
       "include": [
         "locationRegion",
         "textLocation",
-        "locationType"
+        "locationType",
+        "locationRegion.region"
       ]
     },
     "create": true,
@@ -198,7 +199,11 @@
             },
             {
               "id": "locationType",
-              "colspan": 4
+              "colspan": 4,
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "name"
+              }
             }
           ]
         },
@@ -209,8 +214,20 @@
           "type": "group",
           "title": "Related",
           "items": [
-            "locationRegion",
-            "textLocation"
+            {
+              "id": "locationRegion",
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "region.name"
+              }
+            },
+            {
+              "id": "textLocation",
+              "options": {
+                "customComponent": "RelationLabels",
+                "summary": true
+              }
+            }
           ]
         }
       ]

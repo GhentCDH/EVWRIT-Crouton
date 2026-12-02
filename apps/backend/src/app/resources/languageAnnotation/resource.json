@@ -683,7 +683,11 @@
             {
               "id": "textSelection",
               "colspan": 12,
-              "label": "Selected text"
+              "label": "Selected text",
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "text"
+              }
             }
           ]
         },

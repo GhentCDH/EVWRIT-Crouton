@@ -15,7 +15,7 @@ PostgreSQL is **not** in the image. Point `DATABASE_URL` at a database that hold
 The Dockerfile has two stages, the same layout as the BantuLex admin:
 
 - **`build`** uses the full workspace:
-  1. `pnpm install`, then `crouton update resources --skip-pull`, which generates the Prisma client and zod types from `prisma/default/schema.prisma` without a database.
+  1. `pnpm install --frozen-lockfile`, then `crouton generate`, which generates the Prisma client and zod types from `prisma/default/schema.prisma` without a database. The client is not a workspace package, so `pnpm deploy` doesn't include it: the runtime stage copies `generated/default/client` into `node_modules/@crouton/generated-default-client`.
   2. Vite builds the frontend.
   3. `tsup` builds the backend (`apps/backend/tsup.config.ts`).
      - Every backend source file is compiled to its **own** `.js` file, keeping the `src/` layout, and the `resource.json` files are copied next to them. Crouton loads each resource's `hooks` / `repository` / `schema` module at runtime, trying `.ts` first and then `.js`.
@@ -75,11 +75,14 @@ Variables (in `.env.prod`, or set for compose):
 | `EVWRIT_PUBLIC_URL` | no | Base URL for the "public page" links. Default: `https://qas.data.evwrit.ugent.be`. |
 | `BASIC_AUTH_USER`, `BASIC_AUTH_HASH` | no | Enable basic auth (see above). |
 | `ENVIRONMENT` | no | Label shown in `/health.json` and `/config.json`. |
+| `RATE_LIMIT_PER_MINUTE` | no | API requests per client IP per minute (default 600; 429 above it). |
+| `TRUST_PROXY` | no | Proxy hops in front of the backend, so the rate limit sees client IPs. The image sets `2` (host reverse proxy + in-image Caddy). Use `1` when the image is reached directly, without a reverse proxy. |
+| `CORS_ORIGINS` | no | Comma-separated origins allowed to call the API from another origin. Off by default (the frontend uses the same-origin `/api` proxy). |
 | `TAG`, `HOST_PORT`, `HOST_BIND` | no (compose) | Image tag (default `latest`), host port (default 8080), bind address (default 127.0.0.1). |
 
 ## Health and operations
 
-- `GET /health`: Caddy is up. It is public and returns version and build SHA.
+- `GET /health`: Caddy is up. The image serves it without basic auth and returns version and build SHA. On QAS the host's Caddy puts basic auth in front of the whole site, so there `/health` also needs the login.
 - The Docker `HEALTHCHECK` checks both the backend (`/crouton/status.json` on port 3000) and Caddy.
 - `docker compose -f compose.prod.yml logs -f`: the Nest and Caddy logs are on stdout. Source maps are enabled for stack traces.
 - API docs (Swagger) are at `/api/docs`.

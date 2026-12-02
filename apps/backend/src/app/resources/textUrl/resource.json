@@ -102,6 +102,24 @@
           "id": "url"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "text",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        },
+        {
+          "id": "url",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        }
+      ]
     }
   }
 }

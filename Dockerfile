@@ -18,14 +18,10 @@ WORKDIR /app
 ENV CI=true NX_DAEMON=false NX_NO_CLOUD=true COREPACK_ENABLE_DOWNLOAD_PROMPT=0 npm_config_update_notifier=false
 RUN corepack enable && corepack prepare pnpm@11.9.0 --activate
 COPY . .
-# generated/default is gitignored but part of the pnpm workspace: stub it, install, let crouton generate
-# the Prisma client + zod types from the committed schema (--skip-pull: no database), install again to link.
-RUN mkdir -p generated/default/client generated/default/types \
- && echo '{"name":"@crouton/generated-default-client","version":"0.0.1","private":true}' > generated/default/client/package.json \
- && echo '{"name":"@crouton/generated-default-types","version":"0.0.1","private":true}' > generated/default/types/package.json \
- && pnpm install --no-frozen-lockfile \
- && DATABASE_URL=postgresql://build:build@localhost:5432/build pnpm exec crouton update resources --yes --skip-pull \
- && pnpm install --no-frozen-lockfile --prefer-offline
+# The Prisma client and zod types under generated/default are not committed: generate them from the
+# committed Prisma schema (no database needed). The client is not a workspace package (tsconfig path alias).
+RUN pnpm install --frozen-lockfile \
+ && DATABASE_URL=postgresql://build:build@localhost:5432/build pnpm exec crouton generate --yes
 # Frontend → apps/frontend/dist. Backend → dist/apps/backend: every source file compiled to its own .js
 # (crouton loads resources/*/hooks|repository|schema at runtime) plus the resource.json files.
 RUN pnpm --filter @crouton/frontend build \
@@ -55,11 +51,13 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends tini \
  && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production NODE_OPTIONS=--enable-source-maps CROUTON_SCHEMA_EDITOR=false \
-    APP_VERSION=${VERSION} BUILD_SHA=${BUILD_SHA} BACKEND_PORT=3000 PORT=8080 \
+    APP_VERSION=${VERSION} BUILD_SHA=${BUILD_SHA} BACKEND_PORT=3000 PORT=8080 TRUST_PROXY=2 \
     XDG_DATA_HOME=/data XDG_CONFIG_HOME=/config
 WORKDIR /app
 COPY --from=caddy /usr/bin/caddy /usr/bin/caddy
 COPY --from=build /out/node_modules ./node_modules
+# The generated Prisma client is resolved through a tsconfig path alias at build time, not a dependency.
+COPY --from=build /app/generated/default/client ./node_modules/@crouton/generated-default-client
 COPY --from=build /app/dist/apps/backend ./dist/apps/backend
 # crouton.json (title) and crouton.enums.json are found by walking up from dist/apps/backend/app/resources.
 COPY --from=build /app/crouton.json /app/crouton.enums.json ./

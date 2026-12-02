@@ -93,6 +93,19 @@
           "id": "text"
         }
       ]
+    },
+    "view": {
+      "items": [
+        "text",
+        "isoLanguageId",
+        {
+          "id": "textRef",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        }
+      ]
     }
   }
 }

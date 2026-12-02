@@ -99,6 +99,24 @@
           "id": "role"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "attestation",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "label"
+          }
+        },
+        {
+          "id": "role",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        }
+      ]
     }
   }
 }

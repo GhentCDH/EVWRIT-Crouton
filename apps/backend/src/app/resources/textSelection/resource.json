@@ -252,5 +252,25 @@
     "labels": [
       "text"
     ]
+  },
+  "layout": {
+    "view": {
+      "items": [
+        "text",
+        "textEdited",
+        "lineNumberStart",
+        "lineNumberEnd",
+        "selectionStart",
+        "selectionLength",
+        "selectionEnd",
+        {
+          "id": "textRef",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        }
+      ]
+    }
   }
 }

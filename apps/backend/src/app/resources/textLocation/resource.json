@@ -129,6 +129,27 @@
           "id": "isUncertain"
         }
       ]
+    },
+    "view": {
+      "items": [
+        "isWritten",
+        "isFound",
+        "isUncertain",
+        {
+          "id": "location",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "label"
+          }
+        },
+        {
+          "id": "text",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        }
+      ]
     }
   }
 }

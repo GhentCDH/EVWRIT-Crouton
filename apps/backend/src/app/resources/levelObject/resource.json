@@ -109,6 +109,26 @@
           "id": "action"
         }
       ]
+    },
+    "view": {
+      "items": [
+        "amount",
+        "action",
+        {
+          "id": "level",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "label"
+          }
+        },
+        {
+          "id": "object",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        }
+      ]
     }
   }
 }

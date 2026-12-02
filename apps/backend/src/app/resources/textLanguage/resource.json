@@ -99,6 +99,24 @@
           "id": "language"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "language",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        },
+        {
+          "id": "text",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        }
+      ]
     }
   }
 }

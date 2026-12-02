@@ -99,6 +99,24 @@
           "id": "material"
         }
       ]
+    },
+    "view": {
+      "items": [
+        {
+          "id": "material",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        },
+        {
+          "id": "text",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "title"
+          }
+        }
+      ]
     }
   }
 }

@@ -78,7 +78,7 @@ Only edit `fieldInput`, `label`, `hidden`, `required`, `relation` inside each co
 ## 6. `kind: "custom"` when you need `adapter: "custom"`
 
 `kind: "custom"` = this resource has a custom `repository.ts`.
-If your data source is external (not Prisma), set `adapter: "custom"` in `datasource.json` instead.
+If your data source is external (not Prisma), set `adapter: "custom"` in `data-source.json` instead.
 
 ## 7. Typos in fieldInput type
 
@@ -95,10 +95,11 @@ Always run `crouton validate` after any change to `resource.json` or `crouton.js
 `manyToOne`: FK is on **this** resource. `oneToMany`: FK is on the **target** resource.
 Swapping them causes the relation panel to query the wrong table.
 
-## 10. `colspan`/`rowspan`/`hideLabel` on table items
+## 10. `colspan`/`rowspan`/`hideLabel` on table-node items
 
-These form-layout options have no effect on table items and are rejected with a validation error.
-Remove them from `layout.table` items — use `width`, `align`, `truncate` for table-specific display.
+These form-layout options have no effect on items of the **`type: "table"` node** and are rejected there with a
+validation error — use `width`, `align`, `truncate` for table-specific display. `colspan` is fine on items of a
+**wrapper grid** around the table (e.g. `{ "component": "CreateByIsbn", "colspan": 12 }`).
 
 ## 11. Table/column settings on the wrapper instead of the table node
 
@@ -110,3 +111,18 @@ belong on the **`type: "table"` node**, not on the outer wrapper.
 `position`, `hideLabel`, `fieldInput.position` and `fieldInput.options.{colspan,rowspan,width,hideLabel,readonly,label}`
 on a column fail validation. Put order and placement on `layout.<ctx>.items` (`{ "id": "title", "colspan": 6 }`).
 When `layout.<ctx>` exists, `hiddenIn<Ctx>` does nothing — add or remove the id in `layout.<ctx>.items` instead.
+
+## 13. `beforeWrite` that assumes `data` is set
+
+`beforeWrite` also runs before a delete, with `data === undefined` and `ctx.op === 'delete'` — throw there to block
+the delete. Guard before touching `data`:
+
+```ts
+beforeWrite: async (data, ctx) => {
+  if (ctx.op === 'delete') return data;
+  return { ...data, updatedBy: ctx.request.user.email };
+},
+```
+
+Sub-resource hooks (`hooks/<child>.ts`) run on the nested routes too, including `beforeFindAll` / `afterFindAll`
+on `GET /<parent>/:id/<child>` with `ctx.parent` set.

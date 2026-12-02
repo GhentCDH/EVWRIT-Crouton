@@ -4,7 +4,6 @@
   "kind": "custom",
   "name": "annotatedText",
   "route": "annotatedText",
-  "tag": "Annotated text",
   "title": "Annotated text",
   "source": {
     "idType": "number"
@@ -180,5 +179,8 @@
         }
       ]
     }
+  },
+  "openapi": {
+    "tag": "Annotated text"
   }
 }

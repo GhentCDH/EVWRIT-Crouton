@@ -62,10 +62,12 @@ aside a, aside summary, [role="complementary"] a, [role="complementary"] summary
 .workspace-header h1 { font-size: 1.35rem; font-weight: 650; overflow-wrap: anywhere; }
 .workspace-eyebrow { font-size: .8rem; color: #525d6b; }
 .workspace-identity { display: flex; flex-wrap: wrap; gap: .75rem; font-size: .85rem; margin-block-start: .25rem; }
-.workspace-sections { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-block-start: .75rem; }
-.workspace-sections a { color: #164d9b; text-decoration: underline; text-underline-offset: .2em; padding-block: .35rem; }
 .workspace-save-note { font-size: .8rem; color: #525d6b; margin-block-start: .5rem; }
-.workspace-section { font-size: 1.15rem; font-weight: 650; margin-block-start: 1.25rem; scroll-margin-block-start: 12rem; }
+/* crouton tabs: the tab label already names the panel; hide the panel group's own heading */
+[role="tabpanel"] > div > h3:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* RelationLabels chips: show the whole name (crouton's RelationButton caps itself at 200px inline) */
+.relation-labels button { max-width: 100% !important; }
+.relation-labels button .truncate { white-space: normal; }
 .edition-help { color: #384352; font-size: .9rem; margin-block: .5rem; }
 .edition-help summary { cursor: pointer; padding-block: .5rem; color: #164d9b; }
 .edition-reading { white-space: pre-wrap; overflow-wrap: anywhere; font: 1.1rem/1.8 Georgia, serif; max-block-size: 28rem; overflow: auto; padding: 1rem; background: #f7f8fa; color: #17202c; }
@@ -73,7 +75,6 @@ aside a, aside summary, [role="complementary"] a, [role="complementary"] summary
   .modal .modal-box:has(form) { width: 96vw; max-width: 96vw; }
   .workspace-header-host { position: static; }
   .crouton-form .grid > [class*="col-span-"] { grid-column: 1 / -1; }
-  .workspace-section { scroll-margin-block-start: 1rem; }
 }
 @media (pointer: coarse) {
   .workspace-header a, .edition-help summary { min-block-size: 48px; }

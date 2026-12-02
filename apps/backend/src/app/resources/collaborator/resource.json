@@ -127,7 +127,13 @@
           "type": "group",
           "title": "Related",
           "items": [
-            "textCollaborator"
+            {
+              "id": "textCollaborator",
+              "options": {
+                "customComponent": "RelationLabels",
+                "summary": true
+              }
+            }
           ]
         }
       ]

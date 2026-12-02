@@ -127,7 +127,13 @@
           "type": "group",
           "title": "Related",
           "items": [
-            "locationRegion"
+            {
+              "id": "locationRegion",
+              "options": {
+                "customComponent": "RelationLabels",
+                "summary": true
+              }
+            }
           ]
         }
       ]

@@ -101,5 +101,20 @@
     "labels": [
       "name"
     ]
+  },
+  "layout": {
+    "view": {
+      "items": [
+        "name",
+        "genericName",
+        {
+          "id": "genericAgentiveRole",
+          "options": {
+            "customComponent": "RelationLabels",
+            "labelPath": "name"
+          }
+        }
+      ]
+    }
   }
 }
