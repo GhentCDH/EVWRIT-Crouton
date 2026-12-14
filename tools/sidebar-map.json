@@ -14,7 +14,7 @@
   },
   "annotatedText": {
     "group": "texts",
-    "position": 2,
+    "position": 3,
     "label": "Annotation workbench"
   },
   "annotationAbbreviation": {
@@ -520,7 +520,7 @@
   },
   "level": {
     "group": "texts",
-    "position": 3,
+    "position": 4,
     "label": "Levels"
   },
   "levelAgentiveRole": {
@@ -702,6 +702,11 @@
   "textMaterial": {
     "group": "links",
     "label": "Text ↔ Material"
+  },
+  "textMateriality": {
+    "group": "texts",
+    "position": 2,
+    "label": "Materiality"
   },
   "textPreservationState": {
     "group": "links",

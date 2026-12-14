@@ -62,6 +62,9 @@ const loadResources = () => {
   for (const f of resources()) {
     const j = readJson(f);
     if (j.kind === 'custom' || !j.source?.model) continue;
+    // a second resource on the same model (textMateriality on text, #17) is a hand-made view: the model's
+    // own resource (name === model) is the one the codemod generates
+    if (byModel[j.source.model] && j.name !== j.source.model) continue;
     byModel[j.source.model] = { file: f, dir: path.dirname(f), json: j };
   }
   return byModel;
@@ -266,7 +269,7 @@ const viewRelations = (j, byName, sidebarMap) => {
     return own ?? 'name';
   };
   const isLink = (col) => sidebarMap[targetOf(cols[col].relation)?.name]?.group === 'links';
-  const backSide = (col) => cols[col].relation.type !== 'manyToOne' && isLink(col) && !targetOf(cols[col].relation).name.startsWith(j.name);
+  const backSide = (col) => cols[col].relation.type !== 'manyToOne' && isLink(col) && !targetOf(cols[col].relation).name.startsWith(j.source?.model ?? j.name);
   const labelPath = (col) => {
     const c = cols[col];
     const t = targetOf(c.relation);

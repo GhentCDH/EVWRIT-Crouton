@@ -2,7 +2,7 @@
   <header ref="header" :data-workbench="workbench ? 'true' : undefined" class="workspace-header">
     <div class="workspace-heading-row">
       <div>
-        <p class="workspace-eyebrow">{{ workbench ? 'Annotation workbench' : 'Text workspace' }}</p>
+        <p class="workspace-eyebrow">{{ workbench ? 'Annotation workbench' : materiality ? 'Materiality' : 'Text workspace' }}</p>
         <h1 tabindex="-1">{{ values.title || 'New text' }}</h1>
         <p class="workspace-identity">
           <span v-if="textId">EVWRIT {{ textId }}</span>
@@ -11,7 +11,7 @@
         </p>
       </div>
       <router-link v-if="textId" :to="destination" @click.prevent="navigate" class="btn btn-outline btn-sm">
-        {{ workbench ? 'Return to text' : 'Open annotation workbench' }}
+        {{ workbench || materiality ? 'Return to text' : 'Open annotation workbench' }}
       </router-link>
     </div>
     <p v-if="!workbench && !readonly" class="workspace-save-note">Save changes applies to this record. Related records are saved separately in their own forms.</p>
@@ -24,7 +24,8 @@ import { useFormContext } from 'vee-validate';
 import { useRoute, useRouter } from 'vue-router';
 import { useRecordId } from '../lib/record-id';
 
-const props = defineProps<{ workbench?: boolean; readonly?: boolean }>();
+// materiality: header of the Materiality page (#17), a second resource on the same text record
+const props = defineProps<{ workbench?: boolean; materiality?: boolean; readonly?: boolean }>();
 const form = useFormContext();
 const route = useRoute();
 const router = useRouter();
@@ -36,10 +37,10 @@ const revision = computed(() => {
   return relation?.name || values.value.revisionStatus || '';
 });
 const destination = computed(() => {
-  if (props.workbench) {
+  if (props.workbench || props.materiality) {
     const back = route.query.returnTo;
     if (typeof back === 'string' && back.startsWith('/crouton/text?')) return back;
-    return { path: '/crouton/text', query: { id: textId.value, event: 'view' } };
+    return { path: '/crouton/text', query: { id: textId.value, event: props.materiality && !props.readonly ? 'update' : 'view' } };
   }
   return { path: '/crouton/annotatedText', query: { id: textId.value, event: 'update', returnTo: route.fullPath } };
 });

@@ -44,6 +44,8 @@ export const COLUMN_PROPS = {
     textLemmas: { required: false, fieldInput: { defaultValue: ' ' } }, textScrubbed: { required: false, fieldInput: { defaultValue: ' ' } },
     textEdited: { required: false, fieldInput: { defaultValue: ' ' } }, apparatus: { required: false, fieldInput: { defaultValue: ' ' } },
   },
+  // identity only on the Materiality page (#17): shown read-only, never written from there
+  textMateriality: { title: { updatable: false }, tmId: { updatable: false } },
 };
 
 // ---- annotation forms, generated from the resource's own columns ----
@@ -86,7 +88,7 @@ export const TITLES = {
   levelAgentiveRole: 'Agentive role', levelProductionStage: 'Production stage', levelObject: 'Objects',
   textKeyword: 'Keywords', textProject: 'Projects', textLocation: 'Places', textLanguage: 'Languages', textScript: 'Scripts',
   textSocialDistance: 'Social distance', textCollaborator: 'Collaborators', textMaterial: 'Material', textForm: 'Form',
-  textWritingDirection: 'Writing direction', textPreservationState: 'Preservation state', textImage: 'Images', textUrl: 'Links',
+  textWritingDirection: 'Writing direction', textPreservationState: 'Preservation state', textMateriality: 'Materiality', textImage: 'Images', textUrl: 'Links',
   textTranslation: 'Translation', textFlags: 'Flags', locationRegion: 'Regions',
   attestationRole: 'Roles', attestationOccupation: 'Occupations', attestationSocialRank: 'Social rank', attestationHonorificEpithet: 'Honorific epithets',
   attestation: 'Attestations', level: 'Levels', ancientPerson: 'Ancient persons', location: 'Locations', text: 'Texts',
@@ -111,6 +113,8 @@ export const COLUMN_LABELS = {
   archive: { archiveId: 'ID' }, project: { projectId: 'ID' }, collaborator: { collaboratorId: 'ID' }, url: { urlId: 'ID', url: 'URL' },
   region: { regionId: 'ID' },
 };
+// the Materiality page (#17) shows text columns under the same labels
+COLUMN_LABELS.textMateriality = COLUMN_LABELS.text;
 
 export const LAYOUTS = {
   location: concept({
@@ -182,17 +186,10 @@ export const LAYOUTS = {
             ro('greekRelative'), ro('latinRelative'), ro('copticRelative'), ro('arabicRelative'),
             ro('greekAbsolute'), ro('latinAbsolute'), ro('copticAbsolute'), ro('arabicAbsolute'),
             { id: 'textLemmas', readonly: true, colspan: 12, type: 'textarea' }, { id: 'textEdited', readonly: true, colspan: 12, type: 'textarea' }, { id: 'textScrubbed', readonly: true, colspan: 12, type: 'textarea' }))),
-        tab('Materiality',
-          group('Measurements & layout', { component: 'TextPapyrus' }, grid(
-            c('isRecto', 2), c('isVerso', 2), c('isTransversaCharta', 2), c('rectoVersoUncertain', 3), c('writingDirectionUncertain', 3),
-            c('width', 2), c(fk ? 'preservationStatusWId' : 'preservationStatusW', 4), c('height', 2), c(fk ? 'preservationStatusHId' : 'preservationStatusH', 4),
-            c('isMeasurable', 2), c('dimension', 2), c('kollesis', 2), c('kollesisDir', 2), c('kollesisUncertain', 2), c('tomosSynkollesimos', 2),
-            c('linesMin', 2), c('linesMax', 2), c('columnsMin', 2), c('columnsMax', 2), c('lettersPerLineMin', 2), c('lettersPerLineMax', 2),
-            c('interlinearSpace', 2), c('marginTop', 2), c('marginBottom', 2), c('marginLeft', 2), c('marginRight', 2), c('tomosSynkollesimosUncertain', 2),
-            c(fk ? 'marginFillerId' : 'marginFiller', 4), c(fk ? 'marginWritingId' : 'marginWriting', 4), c(fk ? 'drawingId' : 'drawing', 4),
-            c('imageStatus', 3), c('materialityStatus', 3),
-            ro('countLinesAuto'), ro('countWords'), ro('lettersPerLineAuto'))),
-          group('Materiality (lists)', 'textMaterial', 'textForm', 'textWritingDirection', 'textPreservationState')),
+        // core fields only (FileMaker Texts screen); the rest is on the Materiality page (LAYOUTS.textMateriality, #17)
+        tab('Materiality', { component: 'MaterialityLink' },
+          grid(c('dimension', 4), c('imageStatus', 4)),
+          'textMaterial', 'textForm'),
         tab('Levels and people', { component: 'TextLevels' }, { component: 'TextPeople' }),
         tab('Places and classification',
           group('Places', 'textLocation'),
@@ -206,6 +203,32 @@ export const LAYOUTS = {
       form: { container: page, items: sections(true) },
       view: { container: page, items: sections(false) },
       table: table([s('textId', 'xs'), s('tmId', 'xs'), sort('title'), { id: 'era', width: 'md' }, s('yearBegin', 'xs'), s('yearEnd', 'xs')]),
+    };
+  })(),
+  // Materiality (#17): a second resource on the text model with only the materiality columns, roughly in the
+  // order of the FileMaker Materiality layout. Opened from the text's Materiality tab and the sidebar.
+  textMateriality: (() => {
+    const sections = (fk) => [
+      { component: 'MaterialityHeader' },
+      grid(fk ? ro('textId') : c('textId', 2), fk ? ro('title', 6) : c('title', 6), fk ? ro('tmId') : c('tmId', 2)),
+      group('Measurements', { component: 'TextPapyrus' }, grid(
+        c('width', 2), c(fk ? 'preservationStatusWId' : 'preservationStatusW', 4), c('height', 2), c(fk ? 'preservationStatusHId' : 'preservationStatusH', 4),
+        c('isMeasurable', 2), c('dimension', 4), c('interlinearSpace', 2))),
+      group('Layout', grid(
+        c('linesMin', 2), c('linesMax', 2), c('columnsMin', 2), c('columnsMax', 2), c('lettersPerLineMin', 2), c('lettersPerLineMax', 2),
+        c('marginTop', 2), c('marginBottom', 2), c('marginLeft', 2), c('marginRight', 2),
+        c(fk ? 'marginFillerId' : 'marginFiller', 4), c(fk ? 'marginWritingId' : 'marginWriting', 4), c(fk ? 'drawingId' : 'drawing', 4),
+        c('kollesis', 2), c('kollesisDir', 2), c('kollesisUncertain', 2), c('tomosSynkollesimos', 3), c('tomosSynkollesimosUncertain', 3))),
+      group('Recto / verso & writing direction', grid(
+        c('isRecto', 2), c('isVerso', 2), c('isTransversaCharta', 2), c('rectoVersoUncertain', 3), c('writingDirectionUncertain', 3)),
+        'textWritingDirection'),
+      group('Material, form & preservation', 'textMaterial', 'textForm', 'textPreservationState'),
+      group('Status', grid(c('imageStatus', 3), c('materialityStatus', 3), ro('countLinesAuto'), ro('countWords'), ro('lettersPerLineAuto'))),
+    ];
+    return {
+      form: { container: page, items: sections(true) },
+      view: { container: page, items: sections(false) },
+      table: table([s('textId', 'xs'), s('tmId', 'xs'), sort('title'), s('height', 'xs'), s('width', 'xs'), s('isMeasurable', 'xs'), s('dimension', 'sm')]),
     };
   })(),
   typographyAnnotation: annotationForm([]),
@@ -256,7 +279,7 @@ export const LAYOUTS = {
 
 // Keep Crouton's native view modal: page-mode View incorrectly mounts an edit form in 0.1.0.
 // These wrappers use the same components with mutations disabled for the read-only context.
-const readOnlyComponents = new Set(['TextLevels', 'TextPeople', 'LevelAttestations', 'LevelStructures', 'PersonAttestations', 'ArchiveTexts', 'TextPapyrus', 'TextWorkspaceHeader']);
+const readOnlyComponents = new Set(['MaterialityHeader', 'MaterialityLink', 'TextLevels', 'TextPeople', 'LevelAttestations', 'LevelStructures', 'PersonAttestations', 'ArchiveTexts', 'TextPapyrus', 'TextWorkspaceHeader']);
 const readOnlyItems = (items) => items?.map((item) => {
   if (!item || typeof item !== 'object') return item;
   return { ...item,

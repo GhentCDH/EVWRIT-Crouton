@@ -6,6 +6,7 @@ import AnnotationContextList from './components/AnnotationContextList.vue';
 import AnnotationContextHeader from './components/AnnotationContextHeader.vue';
 import ChildList, { type ChildColumn } from './components/ChildList.vue';
 import ExternalLinks from './components/ExternalLinks.vue';
+import MaterialityLink from './components/MaterialityLink.vue';
 import PapyrusImage from './components/PapyrusImage.vue';
 import TextAnnotations from './components/TextAnnotations.vue';
 import TextPapyrus from './components/TextPapyrus.vue';
@@ -71,6 +72,11 @@ export const customComponents: CustomComponentEntry[] = [
   { tester: customComponentIs('TextPapyrusReadOnly', 10), renderer: markRaw(defineComponent({ setup: () => () => h(TextPapyrus, { readonly: true }) })) },
   { tester: customComponentIs('TextWorkspaceHeader', 10), renderer: markRaw(WorkspaceHeader) },
   { tester: customComponentIs('TextWorkspaceHeaderReadOnly', 10), renderer: markRaw(defineComponent({ setup: () => () => h(WorkspaceHeader, { readonly: true }) })) },
+  // Materiality page (#17): header with "Return to text", and the link to it from the text's Materiality tab
+  { tester: customComponentIs('MaterialityHeader', 10), renderer: markRaw(defineComponent({ setup: () => () => h(WorkspaceHeader, { materiality: true }) })) },
+  { tester: customComponentIs('MaterialityHeaderReadOnly', 10), renderer: markRaw(defineComponent({ setup: () => () => h(WorkspaceHeader, { materiality: true, readonly: true }) })) },
+  { tester: customComponentIs('MaterialityLink', 10), renderer: markRaw(MaterialityLink) },
+  { tester: customComponentIs('MaterialityLinkReadOnly', 10), renderer: markRaw(defineComponent({ setup: () => () => h(MaterialityLink, { readonly: true }) })) },
   { tester: customComponentIs('WorkbenchHeader', 10), renderer: markRaw(defineComponent({ setup: () => () => h(WorkspaceHeader, { workbench: true }) })) },
   { tester: customComponentIs('EditionHelp', 10), renderer: markRaw(EditionHelp) },
   {
