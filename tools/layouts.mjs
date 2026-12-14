@@ -221,7 +221,11 @@ export const LAYOUTS = {
   layoutTextStructure: annotationForm([], [c('layoutTextStructurePartId', 4), c('layoutTextStructurePartNumber', 2), c('preservationStatus', 6), c('comment', 12)], ['layoutTextStructureAnnotation']),
   layoutTextStructureAnnotation: annotationForm([], [c('layoutTextStructureId', 12)]),
   annotatedText: {
-    form: { container: page, items: [{ component: 'WorkbenchHeader' }, grid(ro('title', 8), ro('tmId', 2), ro('annotationCount', 2), { id: 'annotatedText', colspan: 7, hideLabel: true }, { id: 'papyrus', colspan: 5, hideLabel: true }, { id: 'annotationList', colspan: 12, hideLabel: true })] },
+    // apparatus + translation: read-only, collapsed by default, right under the edition (issue #3)
+    form: { container: page, items: [{ component: 'WorkbenchHeader' }, grid(ro('title', 8), ro('tmId', 2), ro('annotationCount', 2), { id: 'annotatedText', colspan: 7, hideLabel: true }, { id: 'papyrus', colspan: 5, hideLabel: true }),
+      { type: 'collapse', title: 'Critical apparatus', items: [grid({ id: 'apparatus', type: 'textarea', readonly: true, hideLabel: true, colspan: 12 })] },
+      { type: 'collapse', title: 'Translation', items: [grid(ro('translationLanguage', 2), { id: 'translation', type: 'textarea', readonly: true, hideLabel: true, colspan: 12 })] },
+      grid({ id: 'annotationList', colspan: 12, hideLabel: true })] },
   },
   level: {
     form: { container: page, items: [

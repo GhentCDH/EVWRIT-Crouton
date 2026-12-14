@@ -53,7 +53,14 @@ export type AnnotatedTextRow = {
   annotationList?: { items: AnnotationItem[] };
   /** text images + measurements for the papyrus view next to the viewer (task 11.1) */
   papyrus?: Papyrus;
+  /** read-only, shown in collapsed sections under the text (issue #3) */
+  apparatus?: string;
+  translation?: string;
+  translationLanguage?: string;
 };
+
+/** vertical tabs separate lines in the DB; show them as newlines */
+const lines = (s: string | null | undefined) => (s ?? '').split('\u000b').join('\n').trim();
 
 // ---- attribute chips, built generically from the Prisma datamodel ----
 type DmmfField = { name: string; kind: string; type: string; isList: boolean };
@@ -141,7 +148,10 @@ const repository: CustomRepository<AnnotatedTextRow, PrismaClient> = {
     const prisma = ctx.prisma as PrismaClient;
     const text = await prisma.text.findUnique({
       where: { textId: Number(id) },
-      select: { textId: true, title: true, tmId: true, text: true },
+      select: {
+        textId: true, title: true, tmId: true, text: true, apparatus: true, noKnownTranslation: true,
+        textTranslation: { select: { text: true, isoLanguageId: true } },
+      },
     });
     if (!text) return null;
 
@@ -219,6 +229,9 @@ const repository: CustomRepository<AnnotatedTextRow, PrismaClient> = {
       annotatedText: { text: text.text.split('\u000b').join('\n'), annotations },
       annotationList: { items },
       papyrus: await loadPapyrus(prisma, text.textId),
+      apparatus: lines(text.apparatus) || 'No critical apparatus.',
+      translation: lines(text.textTranslation?.text) || (text.noKnownTranslation ? 'No known translation.' : 'No translation.'),
+      translationLanguage: text.textTranslation?.isoLanguageId ?? '',
     };
   },
 };

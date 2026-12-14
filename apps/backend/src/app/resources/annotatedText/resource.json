@@ -70,6 +70,24 @@
         }
       }
     },
+    "apparatus": {
+      "type": "string",
+      "label": "Critical apparatus",
+      "hiddenInTable": true,
+      "required": false
+    },
+    "translation": {
+      "type": "string",
+      "label": "Translation",
+      "hiddenInTable": true,
+      "required": false
+    },
+    "translationLanguage": {
+      "type": "string",
+      "label": "Language",
+      "hiddenInTable": true,
+      "required": false
+    },
     "annotationList": {
       "type": "object",
       "label": "Annotations in context",
@@ -87,30 +105,81 @@
       "container": {
         "mode": "page"
       },
-      "type": "grid",
-      "columns": 12,
       "items": [
         {
-          "id": "title",
-          "colspan": 8
+          "type": "grid",
+          "columns": 12,
+          "items": [
+            {
+              "id": "title",
+              "colspan": 8
+            },
+            {
+              "id": "tmId",
+              "colspan": 2
+            },
+            {
+              "id": "annotationCount",
+              "colspan": 2
+            },
+            {
+              "id": "annotatedText",
+              "colspan": 12,
+              "hideLabel": true
+            }
+          ]
         },
         {
-          "id": "tmId",
-          "colspan": 2
+          "type": "collapse",
+          "title": "Critical apparatus",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "apparatus",
+                  "type": "textarea",
+                  "readonly": true,
+                  "hideLabel": true,
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
         },
         {
-          "id": "annotationCount",
-          "colspan": 2
+          "type": "collapse",
+          "title": "Translation",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "translationLanguage",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "translation",
+                  "type": "textarea",
+                  "readonly": true,
+                  "hideLabel": true,
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
         },
         {
-          "id": "annotatedText",
-          "colspan": 12,
-          "hideLabel": true
-        },
-        {
-          "id": "annotationList",
-          "colspan": 12,
-          "hideLabel": true
+          "type": "grid",
+          "columns": 12,
+          "items": [
+            {
+              "id": "annotationList",
+              "colspan": 12,
+              "hideLabel": true
+            }
+          ]
         }
       ]
     },
@@ -169,7 +238,53 @@
               "id": "papyrus",
               "colspan": 5,
               "hideLabel": true
-            },
+            }
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Critical apparatus",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "apparatus",
+                  "type": "textarea",
+                  "readonly": true,
+                  "hideLabel": true,
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "collapse",
+          "title": "Translation",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "translationLanguage",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "translation",
+                  "type": "textarea",
+                  "readonly": true,
+                  "hideLabel": true,
+                  "colspan": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "items": [
             {
               "id": "annotationList",
               "colspan": 12,
