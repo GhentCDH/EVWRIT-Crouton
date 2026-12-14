@@ -488,40 +488,76 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationStandardFormMorphologyId",
-                  "colspan": 4
+                  "id": "annotationStandardFormMorphology",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationTypeMorphologyId",
-                  "colspan": 4
+                  "id": "annotationTypeMorphology",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationSubtypeMorphologyId",
-                  "colspan": 4
+                  "id": "annotationSubtypeMorphology",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationWordclassMorphologyId",
-                  "colspan": 4
+                  "id": "annotationWordclassMorphology",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationFormulaicityMorphologyId",
-                  "colspan": 4
+                  "id": "annotationFormulaicityMorphology",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationPrescriptionMorphologyId",
-                  "colspan": 4
+                  "id": "annotationPrescriptionMorphology",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationProscriptionMorphologyId",
-                  "colspan": 4
+                  "id": "annotationProscriptionMorphology",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationPositionInWordMorphologyId",
-                  "colspan": 4
+                  "id": "annotationPositionInWordMorphology",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationIdentifierMorphologyId",
-                  "colspan": 4
+                  "id": "annotationIdentifierMorphology",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }

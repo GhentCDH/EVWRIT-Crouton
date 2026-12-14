@@ -32,6 +32,15 @@ for (const m of Object.values(parsePrisma())) {
     if (okc && rel) ok++; else bad.push(`${j.name}.${f.fk}`);
   }
 }
-console.log(`FKs: ${total}; wired: ${ok}; deliberately hidden: ${hidden}; unwired: ${bad.length}`);
+// a read-only view shows an autocomplete FK as its raw id (#14): views must use the relation column
+const rawView = [];
+const walk = (j, items) => (items ?? []).forEach((it) => {
+  if (it?.items) return walk(j, it.items);
+  const id = typeof it === 'string' ? it : it?.id;
+  if (id && j.columns?.[id]?.fieldInput?.type === 'autocomplete' && !it?.options?.customComponent) rawView.push(`${j.name}.${id}`);
+});
+for (const j of Object.values(byModel)) walk(j, j.layout?.view?.items);
+console.log(`FKs: ${total}; wired: ${ok}; deliberately hidden: ${hidden}; unwired: ${bad.length}; raw FK ids in views: ${rawView.length}`);
 for (const b of bad) console.log('  ' + b);
-process.exit(bad.length ? 1 : 0);
+for (const b of rawView) console.log('  view shows raw id: ' + b);
+process.exit(bad.length || rawView.length ? 1 : 0);
