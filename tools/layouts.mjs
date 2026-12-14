@@ -32,11 +32,26 @@ const tabs = (...items) => ({ type: 'tabs', items });
 // annotation revision status is free text in the DB; the revision_status table holds unrelated junk ("| Levels"),
 // so offer the values actually in use (tools/sql: select revision_status, count(*) … ) as a select
 const REVISION_VALUES = ['in progress', 'done', '? (delete)'];
-const REVISION = { label: 'Revision status', fieldInput: { type: 'select', options: { resource: undefined, options: REVISION_VALUES.map((v) => ({ label: v, value: v })), labelKey: 'label', valueKey: 'value', storeValue: true, clearable: true } } };
+const REVISION = { label: 'Revision status', fieldInput: { type: 'select', options: { resource: undefined, options: REVISION_VALUES.map((v) => ({ label: v, value: v })), labelKey: 'label', valueKey: 'value', storeValue: true, clearable: true, values: REVISION_VALUES.map((v) => ({ label: v, value: v })) } } };
 const ANN_KINDS = ['typographyAnnotation', 'orthographyAnnotation', 'lexisAnnotation', 'morphologyAnnotation', 'morphoSyntacticalAnnotation', 'languageAnnotation', 'handshiftAnnotation'];
 // Lists whose "Selected text" table cell links to the annotation workbench (OpenInWorkbench, issue #6/#16);
 // keep in step with ANNOTATION_KINDS in apps/frontend/src/lib/workbench-link.ts.
 export const WORKBENCH_LINK = [...ANN_KINDS, 'genericTextStructure', 'layoutTextStructure', 'genericTextStructureAnnotation', 'layoutTextStructureAnnotation'];
+
+// ---- annotation list filters (issue #16) ----
+// Annotation lists get a Filters panel on their attributes: every vocabulary relation of the layer, the structure
+// part for GTS/LTS, and the revision status. Crouton builds the panel from the columns in operations.findAll.filter
+// (also the server allowlist; entries already there, e.g. lookup search, are kept). A manyToOne relation column
+// filters on its displayKey (the vocabulary name: "contains" / "equals"); the FK id column would only take a raw id,
+// crouton 0.2 has no vocabulary picker in the panel. Text-level filters (era, text type, project, title) are relation
+// paths (textSelection.text.eraId): crouton 0.2 allows them on the API but gives them no panel control (see #4).
+export const annotationFilterCols = (j) => {
+  if (!WORKBENCH_LINK.includes(j.name)) return [];
+  const cols = j.columns ?? {};
+  const fks = Object.keys(cols).filter((k) => /^(annotation|textStructure)[A-Z].*Id$/.test(k) || /TextStructurePartId$/.test(k));
+  const relOf = (fk) => Object.keys(cols).find((k) => cols[k].relation?.type === 'manyToOne' && cols[k].relation.foreignKey === fk);
+  return [...fks.map((fk) => relOf(fk)).filter(Boolean), ...(cols.revisionStatus ? ['revisionStatus'] : [])];
+};
 
 export const COLUMN_PROPS = {
   ...Object.fromEntries(ANN_KINDS.map((k) => [k, { revisionStatus: REVISION }])),

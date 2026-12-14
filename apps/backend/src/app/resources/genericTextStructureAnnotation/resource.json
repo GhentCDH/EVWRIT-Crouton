@@ -31,6 +31,15 @@
         "textStructureInformationStatus",
         "textStructureSpeechAct",
         "textStructureStandardForm"
+      ],
+      "filter": [
+        "textStructureAnnotationType",
+        "textStructureAnnotationSubtype",
+        "textStructureStandardForm",
+        "textStructureAttachedTo",
+        "textStructureAttachmentType",
+        "textStructureSpeechAct",
+        "textStructureInformationStatus"
       ]
     },
     "findOne": {

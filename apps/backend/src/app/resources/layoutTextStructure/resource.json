@@ -37,7 +37,16 @@
         "comment"
       ],
       "filter": [
-        "comment"
+        "comment",
+        "layoutTextStructurePart",
+        "textStructureSpacing",
+        "textStructureSeparation",
+        "textStructureOrientation",
+        "textStructureAlignment",
+        "textStructureIndentation",
+        "textStructureLectionalSigns",
+        "textStructureLineation",
+        "textStructurePagination"
       ]
     },
     "findOne": {

@@ -34,6 +34,18 @@
         "textStructurePagination",
         "textStructureSeparation",
         "textStructureSpacing"
+      ],
+      "filter": [
+        "textStructureAnnotationType",
+        "textStructureAnnotationSubtype",
+        "textStructureSpacing",
+        "textStructureSeparation",
+        "textStructureOrientation",
+        "textStructureAlignment",
+        "textStructureIndentation",
+        "textStructureLectionalSigns",
+        "textStructureLineation",
+        "textStructurePagination"
       ]
     },
     "findOne": {

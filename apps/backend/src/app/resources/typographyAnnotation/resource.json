@@ -43,6 +43,29 @@
         "annotationWordClass",
         "annotationWordSplitting",
         "textSelection"
+      ],
+      "filter": [
+        "annotationAbbreviation",
+        "annotationAccentuation",
+        "annotationAccronym",
+        "annotationInsertion",
+        "annotationExpansion",
+        "annotationConnectivity",
+        "annotationCorrection",
+        "annotationCurvature",
+        "annotationDeletion",
+        "annotationOrientation",
+        "annotationVacat",
+        "annotationWeight",
+        "annotationSymbol",
+        "annotationWordSplitting",
+        "annotationWordClass",
+        "annotationPunctuation",
+        "annotationPositionInText",
+        "annotationRegularity",
+        "annotationSlope",
+        "annotationScriptType",
+        "revisionStatus"
       ]
     },
     "findOne": {
@@ -435,6 +458,20 @@
           "storeValue": true,
           "clearable": true,
           "options": [
+            {
+              "label": "in progress",
+              "value": "in progress"
+            },
+            {
+              "label": "done",
+              "value": "done"
+            },
+            {
+              "label": "? (delete)",
+              "value": "? (delete)"
+            }
+          ],
+          "values": [
             {
               "label": "in progress",
               "value": "in progress"
