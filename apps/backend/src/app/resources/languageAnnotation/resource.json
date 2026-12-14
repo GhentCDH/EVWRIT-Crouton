@@ -823,6 +823,73 @@
           ]
         }
       ]
+    },
+    "table": {
+      "items": [
+        {
+          "id": "textSelection",
+          "options": {
+            "customComponent": "OpenInWorkbench"
+          }
+        },
+        {
+          "id": "createdBy"
+        },
+        {
+          "id": "modified"
+        },
+        {
+          "id": "modifiedBy"
+        },
+        {
+          "id": "revisionStatus"
+        },
+        {
+          "id": "annotationBigraphismComments"
+        },
+        {
+          "id": "annotationBigraphismDomain"
+        },
+        {
+          "id": "annotationBigraphismFormulaicity"
+        },
+        {
+          "id": "annotationBigraphismRank"
+        },
+        {
+          "id": "annotationBigraphismType"
+        },
+        {
+          "id": "annotationCodeswitchingComments"
+        },
+        {
+          "id": "annotationCodeswitchingDomain"
+        },
+        {
+          "id": "annotationCodeswitchingFormulaicity"
+        },
+        {
+          "id": "annotationCodeswitchingRank"
+        },
+        {
+          "id": "annotationCodeswitchingType"
+        },
+        {
+          "id": "annotationOtherComments"
+        },
+        {
+          "id": "annotationOtherDomain"
+        },
+        {
+          "id": "annotationOtherFormulaicity"
+        },
+        {
+          "id": "annotationOtherRank"
+        },
+        {
+          "id": "annotationOtherType"
+        }
+      ]
     }
   }
 }

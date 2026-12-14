@@ -1351,6 +1351,106 @@
           ]
         }
       ]
+    },
+    "table": {
+      "items": [
+        {
+          "id": "textSelection",
+          "options": {
+            "customComponent": "OpenInWorkbench"
+          }
+        },
+        {
+          "id": "createdBy"
+        },
+        {
+          "id": "modified"
+        },
+        {
+          "id": "modifiedBy"
+        },
+        {
+          "id": "revisionStatus"
+        },
+        {
+          "id": "annotationAspectContent"
+        },
+        {
+          "id": "annotationAspectContext"
+        },
+        {
+          "id": "annotationAspectForm"
+        },
+        {
+          "id": "annotationCaseContent"
+        },
+        {
+          "id": "annotationCaseContext"
+        },
+        {
+          "id": "annotationCaseForm"
+        },
+        {
+          "id": "annotationCliticContent"
+        },
+        {
+          "id": "annotationCliticContext"
+        },
+        {
+          "id": "annotationCliticForm"
+        },
+        {
+          "id": "annotationCoherenceContent"
+        },
+        {
+          "id": "annotationCoherenceContext"
+        },
+        {
+          "id": "annotationCoherenceForm"
+        },
+        {
+          "id": "annotationComplementationContent"
+        },
+        {
+          "id": "annotationComplementationContext"
+        },
+        {
+          "id": "annotationComplementationForm"
+        },
+        {
+          "id": "annotationModalityContent"
+        },
+        {
+          "id": "annotationModalityContext"
+        },
+        {
+          "id": "annotationModalityForm"
+        },
+        {
+          "id": "annotationRelativisationContent"
+        },
+        {
+          "id": "annotationRelativisationContext"
+        },
+        {
+          "id": "annotationRelativisationForm"
+        },
+        {
+          "id": "annotationSubordinationContent"
+        },
+        {
+          "id": "annotationSubordinationContext"
+        },
+        {
+          "id": "annotationSubordinationForm"
+        },
+        {
+          "id": "annotationTypeFormulaicity"
+        },
+        {
+          "id": "annotationTypeReconstruction"
+        }
+      ]
     }
   }
 }

@@ -1028,6 +1028,82 @@
           ]
         }
       ]
+    },
+    "table": {
+      "items": [
+        {
+          "id": "textSelection",
+          "options": {
+            "customComponent": "OpenInWorkbench"
+          }
+        },
+        {
+          "id": "internalHandNum"
+        },
+        {
+          "id": "comment"
+        },
+        {
+          "id": "status"
+        },
+        {
+          "id": "createdBy"
+        },
+        {
+          "id": "modified"
+        },
+        {
+          "id": "modifiedBy"
+        },
+        {
+          "id": "revisionStatus"
+        },
+        {
+          "id": "annotationAbbreviation"
+        },
+        {
+          "id": "annotationAccentuation"
+        },
+        {
+          "id": "annotationConnectivity"
+        },
+        {
+          "id": "annotationCorrection"
+        },
+        {
+          "id": "annotationCurvature"
+        },
+        {
+          "id": "annotationDegreeOfFormality"
+        },
+        {
+          "id": "annotationExpansion"
+        },
+        {
+          "id": "annotationLineation"
+        },
+        {
+          "id": "annotationOrientation"
+        },
+        {
+          "id": "annotationPunctuation"
+        },
+        {
+          "id": "annotationRegularity"
+        },
+        {
+          "id": "annotationScriptType"
+        },
+        {
+          "id": "annotationSlope"
+        },
+        {
+          "id": "annotationWordSplitting"
+        },
+        {
+          "id": "attestation"
+        }
+      ]
     }
   }
 }

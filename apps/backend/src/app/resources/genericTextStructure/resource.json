@@ -281,6 +281,34 @@
           ]
         }
       ]
+    },
+    "table": {
+      "items": [
+        {
+          "id": "textSelection",
+          "options": {
+            "customComponent": "OpenInWorkbench"
+          }
+        },
+        {
+          "id": "genericTextStructurePartNumber"
+        },
+        {
+          "id": "components"
+        },
+        {
+          "id": "preservationStatus"
+        },
+        {
+          "id": "comment"
+        },
+        {
+          "id": "genericTextStructurePart"
+        },
+        {
+          "id": "level"
+        }
+      ]
     }
   }
 }

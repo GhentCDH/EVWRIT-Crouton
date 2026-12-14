@@ -6,6 +6,7 @@ import AnnotationContextList from './components/AnnotationContextList.vue';
 import AnnotationContextHeader from './components/AnnotationContextHeader.vue';
 import ChildList, { type ChildColumn } from './components/ChildList.vue';
 import ExternalLinks from './components/ExternalLinks.vue';
+import OpenInWorkbench from './components/OpenInWorkbench.vue';
 import PapyrusImage from './components/PapyrusImage.vue';
 import TextAnnotations from './components/TextAnnotations.vue';
 import TextPapyrus from './components/TextPapyrus.vue';
@@ -86,6 +87,7 @@ export const customComponents: CustomComponentEntry[] = [
     renderer: markRaw(TextAnnotations),
   },
   { tester: customComponentIs('AnnotationContextHeader', 10), renderer: markRaw(AnnotationContextHeader) },
+  { tester: customComponentIs('OpenInWorkbench', 10), renderer: markRaw(OpenInWorkbench) },
   { tester: customComponentIs('TextLinks', 10), renderer: markRaw(links('TextLinks', 'text')) },
   { tester: customComponentIs('PersonLinks', 10), renderer: markRaw(links('PersonLinks', 'person')) },
   { tester: customComponentIs('PlaceLinks', 10), renderer: markRaw(links('PlaceLinks', 'place')) },

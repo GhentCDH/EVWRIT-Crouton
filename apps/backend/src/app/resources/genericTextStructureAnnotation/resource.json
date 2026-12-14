@@ -431,7 +431,10 @@
           "width": "xs"
         },
         {
-          "id": "textSelection"
+          "id": "textSelection",
+          "options": {
+            "customComponent": "OpenInWorkbench"
+          }
         },
         {
           "id": "genericTextStructure"
