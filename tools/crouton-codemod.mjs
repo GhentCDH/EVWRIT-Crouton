@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parsePrisma, scalars } from './prisma-model.mjs';
 import { LABELS, DEFAULT_LABEL, KEEP_HIDDEN_FK, SUBTABLES } from './codemod-config.mjs';
-import { LAYOUTS, COLUMN_LABELS, COLUMN_PROPS, TITLES } from './layouts.mjs';
+import { LAYOUTS, COLUMN_LABELS, COLUMN_PROPS, TITLES, WORKBENCH_LINK } from './layouts.mjs';
 
 const RES = 'apps/backend/src/app/resources';
 const args = new Set(process.argv.slice(2));
@@ -246,6 +246,22 @@ const ensureScalarTableColumn = (j) => {
   cols[pk].label ??= 'ID';
 };
 
+// Annotation lists: the "Selected text" cell gets an "Open in workbench" link (OpenInWorkbench, issue #6).
+// Crouton 0.2 only takes a cell renderer from a layout.table item, so a list without one gets the table it shows
+// today (its visible columns, in order) as an explicit layout.
+const workbenchLinkCell = (j) => {
+  const cols = j.columns ?? {};
+  if (!WORKBENCH_LINK.includes(j.name) || !cols.textSelection) return;
+  const items = j.layout?.table?.items
+    ?? Object.keys(cols).filter((k) => !cols[k].hiddenInTable).map((id) => ({ id }));
+  const cell = { customComponent: 'OpenInWorkbench' };
+  const patched = items.map((i) => {
+    const id = typeof i === 'string' ? i : i.id;
+    return id === 'textSelection' ? { ...(typeof i === 'string' ? { id } : i), options: { ...(i.options ?? {}), ...cell } } : i;
+  });
+  j.layout = { ...(j.layout ?? {}), table: { ...(j.layout?.table ?? {}), items: patched } };
+};
+
 // Read-only views: crouton 0.2's relation chips are labelled with options.displayKey, which the view schema never
 // carries, so they fall back to `id` (absent here) and are empty; a null relation still gets an empty chip.
 // Every visible relation item in layout.view gets the RelationLabels component (apps/frontend/src/components)
@@ -345,6 +361,7 @@ const layouts = () => {
     if (L) j.layout = { ...(j.layout ?? {}), ...L };
     for (const [col, label] of Object.entries(labels ?? {})) if (j.columns?.[col]) j.columns[col].label = label;
     ensureScalarTableColumn(j);
+    workbenchLinkCell(j);
     viewRelations(j, byName, sidebarMap);
     if (writeJson(f, j)) changed++;
   }

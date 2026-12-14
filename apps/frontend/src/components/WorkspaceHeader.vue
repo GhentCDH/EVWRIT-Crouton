@@ -11,7 +11,7 @@
         </p>
       </div>
       <router-link v-if="textId" :to="destination" @click.prevent="navigate" class="btn btn-outline btn-sm">
-        {{ workbench ? 'Return to text' : 'Open annotation workbench' }}
+        {{ workbench ? (back?.label ?? 'Return to text') : 'Open annotation workbench' }}
       </router-link>
     </div>
     <p v-if="!workbench && !readonly" class="workspace-save-note">Save changes applies to this record. Related records are saved separately in their own forms.</p>
@@ -23,6 +23,7 @@ import { computed, nextTick, onMounted, ref } from 'vue';
 import { useFormContext } from 'vee-validate';
 import { useRoute, useRouter } from 'vue-router';
 import { useRecordId } from '../lib/record-id';
+import { returnTarget } from '../lib/workbench-link';
 
 const props = defineProps<{ workbench?: boolean; readonly?: boolean }>();
 const form = useFormContext();
@@ -35,10 +36,11 @@ const revision = computed(() => {
   const relation = values.value.revisionStatusRef as { name?: string } | undefined;
   return relation?.name || values.value.revisionStatus || '';
 });
+// ?returnTo= the text page, or an annotation list (with its filters, sort and page) from OpenInWorkbench
+const back = computed(() => (props.workbench ? returnTarget(route.query.returnTo) : undefined));
 const destination = computed(() => {
   if (props.workbench) {
-    const back = route.query.returnTo;
-    if (typeof back === 'string' && back.startsWith('/crouton/text?')) return back;
+    if (back.value) return back.value.url;
     return { path: '/crouton/text', query: { id: textId.value, event: 'view' } };
   }
   return { path: '/crouton/annotatedText', query: { id: textId.value, event: 'update', returnTo: route.fullPath } };

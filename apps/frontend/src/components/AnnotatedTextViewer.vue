@@ -39,12 +39,14 @@ import {
   TextLineAdapter,
 } from '@ghentcdh/annotated-text';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 
 import { annotationLayers, annotationRefresh, scopeAnnotationSelection, layerColor, layerName } from '../lib/annotation-layers';
 import { useRecordId } from '../lib/record-id';
 import { AnnotatedTextViewerProperties, type ViewerAnnotation } from './AnnotatedTextViewer.properties';
 
 const props = defineProps(AnnotatedTextViewerProperties);
+const route = useRoute();
 const textId = useRecordId();
 watch(textId, scopeAnnotationSelection, { immediate: true });
 const value = computed(() => annotationRefresh.textId === textId.value && annotationRefresh.viewer
@@ -103,12 +105,30 @@ const render = async () => {
   });
 };
 
+// ?annotation=<kind>:<id> (link from an annotation list, issue #6): select that annotation once per text and
+// scroll it into view; the shared selectedKey also rings and scrolls its card in AnnotationContextList.
+let focused = '';
+const focusKey = () => {
+  const key = route.query.annotation;
+  if (typeof key !== 'string' || focused === `${textId.value}|${key}`) return undefined;
+  return value.value?.annotations.some((a) => a.id === key) ? key : undefined;
+};
+const focusAnnotation = async (key: string) => {
+  focused = `${textId.value}|${key}`;
+  annotationLayers.selectedKey = key;
+  await nextTick();
+  await new Promise(requestAnimationFrame); // after the card list scrolled, so the text span wins
+  instance?.selectAnnotations([key]).scrollToAnnotation(key);
+};
+
 watch(
   value,
   (value) => {
     for (const t of types.value) if (!(t.label in visible)) visible[t.label] = true;
     selected.value = value?.annotations.find((a) => a.id === annotationLayers.selectedKey) ?? null;
-    if (value) render();
+    const key = focusKey();
+    if (key) visible[key.split(':')[0]] = true;
+    if (value) render().then(() => key && focusAnnotation(key));
   },
   { immediate: true },
 );
@@ -116,6 +136,7 @@ watch(
 watch(visibleAnnotations, (annotations) => instance?.setAnnotations(annotations));
 watch(() => annotationLayers.selectedKey, (key) => {
   selected.value = value.value?.annotations.find((a) => a.id === key) ?? null;
+  instance?.selectAnnotations(selected.value ? [selected.value.id] : []);
 });
 
 onBeforeUnmount(destroy);

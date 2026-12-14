@@ -563,6 +563,55 @@
           ]
         }
       ]
+    },
+    "table": {
+      "items": [
+        {
+          "id": "textSelection",
+          "options": {
+            "customComponent": "OpenInWorkbench"
+          }
+        },
+        {
+          "id": "createdBy"
+        },
+        {
+          "id": "modified"
+        },
+        {
+          "id": "modifiedBy"
+        },
+        {
+          "id": "revisionStatus"
+        },
+        {
+          "id": "annotationFormulaicityLexis"
+        },
+        {
+          "id": "annotationIdentifierLexis"
+        },
+        {
+          "id": "annotationPositionInWordLexis"
+        },
+        {
+          "id": "annotationPrescriptionLexis"
+        },
+        {
+          "id": "annotationProscriptionLexis"
+        },
+        {
+          "id": "annotationStandardFormLexis"
+        },
+        {
+          "id": "annotationSubtypeLexis"
+        },
+        {
+          "id": "annotationTypeLexis"
+        },
+        {
+          "id": "annotationWordclassLexis"
+        }
+      ]
     }
   }
 }

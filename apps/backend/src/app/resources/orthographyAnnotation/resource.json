@@ -563,6 +563,55 @@
           ]
         }
       ]
+    },
+    "table": {
+      "items": [
+        {
+          "id": "textSelection",
+          "options": {
+            "customComponent": "OpenInWorkbench"
+          }
+        },
+        {
+          "id": "createdBy"
+        },
+        {
+          "id": "modified"
+        },
+        {
+          "id": "modifiedBy"
+        },
+        {
+          "id": "revisionStatus"
+        },
+        {
+          "id": "annotationFormulaicityOrthography"
+        },
+        {
+          "id": "annotationIdentifierOrthography"
+        },
+        {
+          "id": "annotationPositionInWordOrthography"
+        },
+        {
+          "id": "annotationPrescriptionOrthography"
+        },
+        {
+          "id": "annotationProscriptionOrthography"
+        },
+        {
+          "id": "annotationStandardFormOrthography"
+        },
+        {
+          "id": "annotationSubtypeOrthography"
+        },
+        {
+          "id": "annotationTypeOrthography"
+        },
+        {
+          "id": "annotationWordclassOrthography"
+        }
+      ]
     }
   }
 }

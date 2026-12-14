@@ -982,6 +982,91 @@
           ]
         }
       ]
+    },
+    "table": {
+      "items": [
+        {
+          "id": "textSelection",
+          "options": {
+            "customComponent": "OpenInWorkbench"
+          }
+        },
+        {
+          "id": "comment"
+        },
+        {
+          "id": "createdBy"
+        },
+        {
+          "id": "modified"
+        },
+        {
+          "id": "modifiedBy"
+        },
+        {
+          "id": "revisionStatus"
+        },
+        {
+          "id": "annotationAbbreviation"
+        },
+        {
+          "id": "annotationAccentuation"
+        },
+        {
+          "id": "annotationAccronym"
+        },
+        {
+          "id": "annotationConnectivity"
+        },
+        {
+          "id": "annotationCorrection"
+        },
+        {
+          "id": "annotationCurvature"
+        },
+        {
+          "id": "annotationDeletion"
+        },
+        {
+          "id": "annotationExpansion"
+        },
+        {
+          "id": "annotationInsertion"
+        },
+        {
+          "id": "annotationOrientation"
+        },
+        {
+          "id": "annotationPositionInText"
+        },
+        {
+          "id": "annotationPunctuation"
+        },
+        {
+          "id": "annotationRegularity"
+        },
+        {
+          "id": "annotationScriptType"
+        },
+        {
+          "id": "annotationSlope"
+        },
+        {
+          "id": "annotationSymbol"
+        },
+        {
+          "id": "annotationVacat"
+        },
+        {
+          "id": "annotationWeight"
+        },
+        {
+          "id": "annotationWordClass"
+        },
+        {
+          "id": "annotationWordSplitting"
+        }
+      ]
     }
   }
 }

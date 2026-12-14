@@ -542,6 +542,52 @@
           ]
         }
       ]
+    },
+    "table": {
+      "items": [
+        {
+          "id": "textSelection",
+          "options": {
+            "customComponent": "OpenInWorkbench"
+          }
+        },
+        {
+          "id": "layoutTextStructurePartNumber"
+        },
+        {
+          "id": "comment"
+        },
+        {
+          "id": "preservationStatus"
+        },
+        {
+          "id": "layoutTextStructurePart"
+        },
+        {
+          "id": "textStructureAlignment"
+        },
+        {
+          "id": "textStructureIndentation"
+        },
+        {
+          "id": "textStructureLectionalSigns"
+        },
+        {
+          "id": "textStructureLineation"
+        },
+        {
+          "id": "textStructureOrientation"
+        },
+        {
+          "id": "textStructurePagination"
+        },
+        {
+          "id": "textStructureSeparation"
+        },
+        {
+          "id": "textStructureSpacing"
+        }
+      ]
     }
   }
 }

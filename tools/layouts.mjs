@@ -34,6 +34,9 @@ const tabs = (...items) => ({ type: 'tabs', items });
 const REVISION_VALUES = ['in progress', 'done', '? (delete)'];
 const REVISION = { label: 'Revision status', fieldInput: { type: 'select', options: { resource: undefined, options: REVISION_VALUES.map((v) => ({ label: v, value: v })), labelKey: 'label', valueKey: 'value', storeValue: true, clearable: true } } };
 const ANN_KINDS = ['typographyAnnotation', 'orthographyAnnotation', 'lexisAnnotation', 'morphologyAnnotation', 'morphoSyntacticalAnnotation', 'languageAnnotation', 'handshiftAnnotation'];
+// Lists whose "Selected text" table cell links to the annotation workbench (OpenInWorkbench, issue #6/#16);
+// keep in step with ANNOTATION_KINDS in apps/frontend/src/lib/workbench-link.ts.
+export const WORKBENCH_LINK = [...ANN_KINDS, 'genericTextStructure', 'layoutTextStructure', 'genericTextStructureAnnotation', 'layoutTextStructureAnnotation'];
 
 export const COLUMN_PROPS = {
   ...Object.fromEntries(ANN_KINDS.map((k) => [k, { revisionStatus: REVISION }])),
