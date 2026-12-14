@@ -702,24 +702,44 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationCodeswitchingCommentsId",
-                  "colspan": 4
+                  "id": "annotationCodeswitchingComments",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationCodeswitchingDomainId",
-                  "colspan": 4
+                  "id": "annotationCodeswitchingDomain",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationCodeswitchingFormulaicityId",
-                  "colspan": 4
+                  "id": "annotationCodeswitchingFormulaicity",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationCodeswitchingRankId",
-                  "colspan": 4
+                  "id": "annotationCodeswitchingRank",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationCodeswitchingTypeId",
-                  "colspan": 4
+                  "id": "annotationCodeswitchingType",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }
@@ -733,24 +753,44 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationBigraphismCommentsId",
-                  "colspan": 4
+                  "id": "annotationBigraphismComments",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationBigraphismDomainId",
-                  "colspan": 4
+                  "id": "annotationBigraphismDomain",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationBigraphismFormulaicityId",
-                  "colspan": 4
+                  "id": "annotationBigraphismFormulaicity",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationBigraphismRankId",
-                  "colspan": 4
+                  "id": "annotationBigraphismRank",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationBigraphismTypeId",
-                  "colspan": 4
+                  "id": "annotationBigraphismType",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }
@@ -764,24 +804,44 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationOtherCommentsId",
-                  "colspan": 4
+                  "id": "annotationOtherComments",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationOtherDomainId",
-                  "colspan": 4
+                  "id": "annotationOtherDomain",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationOtherFormulaicityId",
-                  "colspan": 4
+                  "id": "annotationOtherFormulaicity",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationOtherRankId",
-                  "colspan": 4
+                  "id": "annotationOtherRank",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationOtherTypeId",
-                  "colspan": 4
+                  "id": "annotationOtherType",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }
