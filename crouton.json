@@ -49,5 +49,10 @@
       "position": 61
     }
   },
-  "autoSave": false
+  "autoSave": false,
+  "rules": {
+    "tableDownload": {
+      "csv": true
+    }
+  }
 }
