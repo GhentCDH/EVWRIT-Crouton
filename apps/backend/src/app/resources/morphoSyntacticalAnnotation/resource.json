@@ -49,6 +49,35 @@
         "annotationTypeFormulaicity",
         "annotationTypeReconstruction",
         "textSelection"
+      ],
+      "filter": [
+        "annotationAspectContent",
+        "annotationAspectContext",
+        "annotationAspectForm",
+        "annotationComplementationContent",
+        "annotationComplementationContext",
+        "annotationComplementationForm",
+        "annotationModalityContent",
+        "annotationModalityContext",
+        "annotationModalityForm",
+        "annotationCoherenceContent",
+        "annotationCoherenceContext",
+        "annotationCoherenceForm",
+        "annotationCliticContent",
+        "annotationCliticContext",
+        "annotationCliticForm",
+        "annotationCaseContent",
+        "annotationCaseContext",
+        "annotationCaseForm",
+        "annotationSubordinationContent",
+        "annotationSubordinationForm",
+        "annotationSubordinationContext",
+        "annotationRelativisationContent",
+        "annotationRelativisationContext",
+        "annotationRelativisationForm",
+        "annotationTypeFormulaicity",
+        "annotationTypeReconstruction",
+        "revisionStatus"
       ]
     },
     "findOne": {
@@ -532,6 +561,20 @@
           "storeValue": true,
           "clearable": true,
           "options": [
+            {
+              "label": "in progress",
+              "value": "in progress"
+            },
+            {
+              "label": "done",
+              "value": "done"
+            },
+            {
+              "label": "? (delete)",
+              "value": "? (delete)"
+            }
+          ],
+          "values": [
             {
               "label": "in progress",
               "value": "in progress"

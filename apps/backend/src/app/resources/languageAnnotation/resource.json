@@ -38,6 +38,24 @@
         "annotationOtherRank",
         "annotationOtherType",
         "textSelection"
+      ],
+      "filter": [
+        "annotationBigraphismComments",
+        "annotationBigraphismDomain",
+        "annotationBigraphismFormulaicity",
+        "annotationBigraphismRank",
+        "annotationBigraphismType",
+        "annotationCodeswitchingComments",
+        "annotationCodeswitchingDomain",
+        "annotationCodeswitchingFormulaicity",
+        "annotationCodeswitchingRank",
+        "annotationCodeswitchingType",
+        "annotationOtherComments",
+        "annotationOtherDomain",
+        "annotationOtherFormulaicity",
+        "annotationOtherRank",
+        "annotationOtherType",
+        "revisionStatus"
       ]
     },
     "findOne": {
@@ -345,6 +363,20 @@
           "storeValue": true,
           "clearable": true,
           "options": [
+            {
+              "label": "in progress",
+              "value": "in progress"
+            },
+            {
+              "label": "done",
+              "value": "done"
+            },
+            {
+              "label": "? (delete)",
+              "value": "? (delete)"
+            }
+          ],
+          "values": [
             {
               "label": "in progress",
               "value": "in progress"

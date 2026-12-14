@@ -30,7 +30,8 @@
         "components"
       ],
       "filter": [
-        "components"
+        "components",
+        "genericTextStructurePart"
       ]
     },
     "findOne": {
