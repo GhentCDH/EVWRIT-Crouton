@@ -7,10 +7,12 @@ import { KEEP_HIDDEN_FK } from './codemod-config.mjs';
 const RES = 'apps/backend/src/app/resources';
 const map = JSON.parse(fs.readFileSync('tools/sidebar-map.json', 'utf8'));
 const byModel = {};
+const allResources = [];
 for (const d of fs.readdirSync(RES)) {
   const f = path.join(RES, d, 'resource.json');
   if (!fs.existsSync(f)) continue;
   const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  allResources.push(j);
   const model = j.source?.model;
   // A secondary resource such as textMateriality only exposes a subset of the model.
   if (model && (!byModel[model] || j.name === model)) byModel[model] = j;
@@ -41,7 +43,7 @@ const walk = (j, items) => (items ?? []).forEach((it) => {
   const id = typeof it === 'string' ? it : it?.id;
   if (id && j.columns?.[id]?.fieldInput?.type === 'autocomplete' && !it?.options?.customComponent) rawView.push(`${j.name}.${id}`);
 });
-for (const j of Object.values(byModel)) walk(j, j.layout?.view?.items);
+for (const j of allResources) walk(j, j.layout?.view?.items);
 console.log(`FKs: ${total}; wired: ${ok}; deliberately hidden: ${hidden}; unwired: ${bad.length}; raw FK ids in views: ${rawView.length}`);
 for (const b of bad) console.log('  ' + b);
 for (const b of rawView) console.log('  view shows raw id: ' + b);
