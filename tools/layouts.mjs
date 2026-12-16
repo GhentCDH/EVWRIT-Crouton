@@ -56,6 +56,14 @@ const review = (j) => {
   const cols = ['revisionStatus', 'created', 'createdBy', 'modified', 'modifiedBy'].filter((col) => j.columns?.[col]);
   return cols.length ? [group('Review', grid(...cols.map((col) => (col === 'revisionStatus' ? c(col, 4) : ro(col, 2)))))] : [];
 };
+// view: swap each FK id column for its manyToOne relation column, so codemod viewRelations shows a label
+// chip instead of the raw id (crouton's read-only renderer can't resolve an autocomplete label, #14)
+const relViewItems = (j, items) => items.map((it) => {
+  if (it && typeof it === 'object' && Array.isArray(it.items)) return { ...it, items: relViewItems(j, it.items) };
+  const id = typeof it === 'string' ? it : it?.id;
+  const rel = id && Object.entries(j.columns ?? {}).find(([, col]) => col.relation?.type === 'manyToOne' && col.relation.foreignKey === id)?.[0];
+  return rel ? (typeof it === 'string' ? rel : { ...it, id: rel }) : it;
+});
 const selectionHeader = (j) => grid({ id: 'textSelection', colspan: 12, label: 'Selected text' });
 /** categories → one group per category with its form/content/context (or other) fields in a row */
 const annotationForm = (cats, extraTop = [], rel = []) => (j) => {
@@ -75,7 +83,14 @@ const annotationForm = (cats, extraTop = [], rel = []) => (j) => {
   ];
   // relation columns don't render in forms (crouton drops them from the form data schema), so the
   // "Selected text" header is view-only; the in-context list shows the text around it anyway
-  return { form: { container: { mode: 'modal', size: 'xl' }, items: body }, view: { container: { mode: 'modal', size: 'xl' }, items: [selectionHeader(j), ...body] } };
+  // crouton builds the view's data schema from its non-relation columns and drops the whole view when
+  // there are none, so a view of only relation chips also shows the record ID
+  const viewBody = relViewItems(j, body);
+  const ids = (items) => items.flatMap((it) => (it?.items ? ids(it.items) : [typeof it === 'string' ? it : it?.id]));
+  const idCol = Object.keys(j.columns ?? {}).find((k) => j.columns[k].idField);
+  const scalar = ids(viewBody).some((id) => j.columns?.[id] && !j.columns[id].relation);
+  const header = scalar || !idCol ? selectionHeader(j) : grid({ id: idCol, colspan: 2 }, { id: 'textSelection', colspan: 10, label: 'Selected text' });
+  return { form: { container: { mode: 'modal', size: 'xl' }, items: body }, view: { container: { mode: 'modal', size: 'xl' }, items: [header, ...viewBody] } };
 };
 const TYPO_CATS = ['Correction', 'Insertion', 'Deletion', 'Abbreviation', 'Accronym', 'Symbol', 'Vacat', 'Punctuation', 'Accentuation', 'WordSplitting', 'WordClass', 'PositionInText'];
 const HAND_CATS = ['ScriptType', 'DegreeOfFormality', 'Expansion', 'Slope', 'Curvature', 'Connectivity', 'Orientation', 'Regularity', 'Lineation', 'Weight'];

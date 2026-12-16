@@ -854,84 +854,164 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationAbbreviationId",
-                  "colspan": 4
+                  "id": "annotationAbbreviation",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationAccentuationId",
-                  "colspan": 4
+                  "id": "annotationAccentuation",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationAccronymId",
-                  "colspan": 4
+                  "id": "annotationAccronym",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationInsertionId",
-                  "colspan": 4
+                  "id": "annotationInsertion",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationExpansionId",
-                  "colspan": 4
+                  "id": "annotationExpansion",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationConnectivityId",
-                  "colspan": 4
+                  "id": "annotationConnectivity",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationCorrectionId",
-                  "colspan": 4
+                  "id": "annotationCorrection",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationCurvatureId",
-                  "colspan": 4
+                  "id": "annotationCurvature",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationDeletionId",
-                  "colspan": 4
+                  "id": "annotationDeletion",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationOrientationId",
-                  "colspan": 4
+                  "id": "annotationOrientation",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationVacatId",
-                  "colspan": 4
+                  "id": "annotationVacat",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationWeightId",
-                  "colspan": 4
+                  "id": "annotationWeight",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationSymbolId",
-                  "colspan": 4
+                  "id": "annotationSymbol",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationWordSplittingId",
-                  "colspan": 4
+                  "id": "annotationWordSplitting",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationWordClassId",
-                  "colspan": 4
+                  "id": "annotationWordClass",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationPunctuationId",
-                  "colspan": 4
+                  "id": "annotationPunctuation",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationPositionInTextId",
-                  "colspan": 4
+                  "id": "annotationPositionInText",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationRegularityId",
-                  "colspan": 4
+                  "id": "annotationRegularity",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationSlopeId",
-                  "colspan": 4
+                  "id": "annotationSlope",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationScriptTypeId",
-                  "colspan": 4
+                  "id": "annotationScriptType",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }

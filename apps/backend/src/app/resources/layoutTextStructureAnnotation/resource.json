@@ -455,8 +455,12 @@
           "type": "grid",
           "items": [
             {
+              "id": "layoutTextStructureAnnotationId",
+              "colspan": 2
+            },
+            {
               "id": "textSelection",
-              "colspan": 12,
+              "colspan": 10,
               "label": "Selected text",
               "options": {
                 "customComponent": "RelationLabels",
@@ -472,8 +476,12 @@
           "type": "grid",
           "items": [
             {
-              "id": "layoutTextStructureId",
-              "colspan": 12
+              "id": "layoutTextStructure",
+              "colspan": 12,
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "label"
+              }
             }
           ]
         },
@@ -485,44 +493,84 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "textStructureAnnotationTypeId",
-                  "colspan": 4
+                  "id": "textStructureAnnotationType",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureAnnotationSubtypeId",
-                  "colspan": 4
+                  "id": "textStructureAnnotationSubtype",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureSpacingId",
-                  "colspan": 4
+                  "id": "textStructureSpacing",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureSeparationId",
-                  "colspan": 4
+                  "id": "textStructureSeparation",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureOrientationId",
-                  "colspan": 4
+                  "id": "textStructureOrientation",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureAlignmentId",
-                  "colspan": 4
+                  "id": "textStructureAlignment",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureIndentationId",
-                  "colspan": 4
+                  "id": "textStructureIndentation",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureLectionalSignsId",
-                  "colspan": 4
+                  "id": "textStructureLectionalSigns",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureLineationId",
-                  "colspan": 4
+                  "id": "textStructureLineation",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructurePaginationId",
-                  "colspan": 4
+                  "id": "textStructurePagination",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }
