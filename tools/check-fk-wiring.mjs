@@ -11,7 +11,9 @@ for (const d of fs.readdirSync(RES)) {
   const f = path.join(RES, d, 'resource.json');
   if (!fs.existsSync(f)) continue;
   const j = JSON.parse(fs.readFileSync(f, 'utf8'));
-  if (j.source?.model) byModel[j.source.model] = j;
+  const model = j.source?.model;
+  // A secondary resource such as textMateriality only exposes a subset of the model.
+  if (model && (!byModel[model] || j.name === model)) byModel[model] = j;
 }
 const lc = (s) => s[0].toLowerCase() + s.slice(1);
 let total = 0, ok = 0, hidden = 0; const bad = [];
