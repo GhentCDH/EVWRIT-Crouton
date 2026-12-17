@@ -7,11 +7,15 @@ import { KEEP_HIDDEN_FK } from './codemod-config.mjs';
 const RES = 'apps/backend/src/app/resources';
 const map = JSON.parse(fs.readFileSync('tools/sidebar-map.json', 'utf8'));
 const byModel = {};
+const allResources = [];
 for (const d of fs.readdirSync(RES)) {
   const f = path.join(RES, d, 'resource.json');
   if (!fs.existsSync(f)) continue;
   const j = JSON.parse(fs.readFileSync(f, 'utf8'));
-  if (j.source?.model) byModel[j.source.model] = j;
+  allResources.push(j);
+  const model = j.source?.model;
+  // A secondary resource such as textMateriality only exposes a subset of the model.
+  if (model && (!byModel[model] || j.name === model)) byModel[model] = j;
 }
 const lc = (s) => s[0].toLowerCase() + s.slice(1);
 let total = 0, ok = 0, hidden = 0; const bad = [];
@@ -32,6 +36,15 @@ for (const m of Object.values(parsePrisma())) {
     if (okc && rel) ok++; else bad.push(`${j.name}.${f.fk}`);
   }
 }
-console.log(`FKs: ${total}; wired: ${ok}; deliberately hidden: ${hidden}; unwired: ${bad.length}`);
+// a read-only view shows an autocomplete FK as its raw id (#14): views must use the relation column
+const rawView = [];
+const walk = (j, items) => (items ?? []).forEach((it) => {
+  if (it?.items) return walk(j, it.items);
+  const id = typeof it === 'string' ? it : it?.id;
+  if (id && j.columns?.[id]?.fieldInput?.type === 'autocomplete' && !it?.options?.customComponent) rawView.push(`${j.name}.${id}`);
+});
+for (const j of allResources) walk(j, j.layout?.view?.items);
+console.log(`FKs: ${total}; wired: ${ok}; deliberately hidden: ${hidden}; unwired: ${bad.length}; raw FK ids in views: ${rawView.length}`);
 for (const b of bad) console.log('  ' + b);
-process.exit(bad.length ? 1 : 0);
+for (const b of rawView) console.log('  view shows raw id: ' + b);
+process.exit(bad.length || rawView.length ? 1 : 0);

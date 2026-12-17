@@ -359,8 +359,12 @@
           "type": "grid",
           "items": [
             {
+              "id": "genericTextStructureAnnotationId",
+              "colspan": 2
+            },
+            {
               "id": "textSelection",
-              "colspan": 12,
+              "colspan": 10,
               "label": "Selected text",
               "options": {
                 "customComponent": "RelationLabels",
@@ -376,8 +380,12 @@
           "type": "grid",
           "items": [
             {
-              "id": "genericTextStructureId",
-              "colspan": 12
+              "id": "genericTextStructure",
+              "colspan": 12,
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "label"
+              }
             }
           ]
         },
@@ -389,32 +397,60 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "textStructureAnnotationTypeId",
-                  "colspan": 4
+                  "id": "textStructureAnnotationType",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureAnnotationSubtypeId",
-                  "colspan": 4
+                  "id": "textStructureAnnotationSubtype",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureStandardFormId",
-                  "colspan": 4
+                  "id": "textStructureStandardForm",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureAttachedToId",
-                  "colspan": 4
+                  "id": "textStructureAttachedTo",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureAttachmentTypeId",
-                  "colspan": 4
+                  "id": "textStructureAttachmentType",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureSpeechActId",
-                  "colspan": 4
+                  "id": "textStructureSpeechAct",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureInformationStatusId",
-                  "colspan": 4
+                  "id": "textStructureInformationStatus",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }

@@ -1120,16 +1120,28 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationCoherenceContentId",
-                  "colspan": 4
+                  "id": "annotationCoherenceContent",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationCoherenceContextId",
-                  "colspan": 4
+                  "id": "annotationCoherenceContext",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationCoherenceFormId",
-                  "colspan": 4
+                  "id": "annotationCoherenceForm",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }
@@ -1143,16 +1155,28 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationComplementationContentId",
-                  "colspan": 4
+                  "id": "annotationComplementationContent",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationComplementationContextId",
-                  "colspan": 4
+                  "id": "annotationComplementationContext",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationComplementationFormId",
-                  "colspan": 4
+                  "id": "annotationComplementationForm",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }
@@ -1166,16 +1190,28 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationSubordinationContentId",
-                  "colspan": 4
+                  "id": "annotationSubordinationContent",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationSubordinationFormId",
-                  "colspan": 4
+                  "id": "annotationSubordinationForm",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationSubordinationContextId",
-                  "colspan": 4
+                  "id": "annotationSubordinationContext",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }
@@ -1189,16 +1225,28 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationRelativisationContentId",
-                  "colspan": 4
+                  "id": "annotationRelativisationContent",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationRelativisationContextId",
-                  "colspan": 4
+                  "id": "annotationRelativisationContext",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationRelativisationFormId",
-                  "colspan": 4
+                  "id": "annotationRelativisationForm",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }
@@ -1212,16 +1260,28 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationModalityContentId",
-                  "colspan": 4
+                  "id": "annotationModalityContent",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationModalityContextId",
-                  "colspan": 4
+                  "id": "annotationModalityContext",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationModalityForId",
-                  "colspan": 4
+                  "id": "annotationModalityForm",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }
@@ -1235,16 +1295,28 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationAspectContentId",
-                  "colspan": 4
+                  "id": "annotationAspectContent",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationAspectContextId",
-                  "colspan": 4
+                  "id": "annotationAspectContext",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationAspectFormId",
-                  "colspan": 4
+                  "id": "annotationAspectForm",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }
@@ -1258,16 +1330,28 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationCaseContentId",
-                  "colspan": 4
+                  "id": "annotationCaseContent",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationCaseContextId",
-                  "colspan": 4
+                  "id": "annotationCaseContext",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationCaseFormId",
-                  "colspan": 4
+                  "id": "annotationCaseForm",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }
@@ -1281,16 +1365,28 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationCliticContentId",
-                  "colspan": 4
+                  "id": "annotationCliticContent",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationCliticContextId",
-                  "colspan": 4
+                  "id": "annotationCliticContext",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationCliticFormId",
-                  "colspan": 4
+                  "id": "annotationCliticForm",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }
@@ -1304,12 +1400,20 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationTypeFormulaicityId",
-                  "colspan": 6
+                  "id": "annotationTypeFormulaicity",
+                  "colspan": 6,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationTypeReconstructionId",
-                  "colspan": 6
+                  "id": "annotationTypeReconstruction",
+                  "colspan": 6,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }

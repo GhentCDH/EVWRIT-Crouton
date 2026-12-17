@@ -468,8 +468,12 @@
           "type": "grid",
           "items": [
             {
-              "id": "layoutTextStructurePartId",
-              "colspan": 4
+              "id": "layoutTextStructurePart",
+              "colspan": 4,
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "name"
+              }
             },
             {
               "id": "layoutTextStructurePartNumber",
@@ -493,36 +497,68 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "textStructureSpacingId",
-                  "colspan": 4
+                  "id": "textStructureSpacing",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureSeparationId",
-                  "colspan": 4
+                  "id": "textStructureSeparation",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureOrientationId",
-                  "colspan": 4
+                  "id": "textStructureOrientation",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureAlignmentId",
-                  "colspan": 4
+                  "id": "textStructureAlignment",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureIndentationId",
-                  "colspan": 4
+                  "id": "textStructureIndentation",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureLectionalSignsId",
-                  "colspan": 4
+                  "id": "textStructureLectionalSigns",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructureLineationId",
-                  "colspan": 4
+                  "id": "textStructureLineation",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "textStructurePaginationId",
-                  "colspan": 4
+                  "id": "textStructurePagination",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }

@@ -242,16 +242,24 @@
           "type": "grid",
           "items": [
             {
-              "id": "genericTextStructurePartId",
-              "colspan": 4
+              "id": "genericTextStructurePart",
+              "colspan": 4,
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "name"
+              }
             },
             {
               "id": "genericTextStructurePartNumber",
               "colspan": 2
             },
             {
-              "id": "levelId",
-              "colspan": 6
+              "id": "level",
+              "colspan": 6,
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "label"
+              }
             },
             {
               "id": "components",

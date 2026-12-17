@@ -488,40 +488,76 @@
               "type": "grid",
               "items": [
                 {
-                  "id": "annotationStandardFormOrthographyId",
-                  "colspan": 4
+                  "id": "annotationStandardFormOrthography",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationTypeOrthographyId",
-                  "colspan": 4
+                  "id": "annotationTypeOrthography",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationSubtypeOrthographyId",
-                  "colspan": 4
+                  "id": "annotationSubtypeOrthography",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationWordclassOrthographyId",
-                  "colspan": 4
+                  "id": "annotationWordclassOrthography",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationFormulaicityOrthographyId",
-                  "colspan": 4
+                  "id": "annotationFormulaicityOrthography",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationPrescriptionOrthographyId",
-                  "colspan": 4
+                  "id": "annotationPrescriptionOrthography",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationProscriptionOrthographyId",
-                  "colspan": 4
+                  "id": "annotationProscriptionOrthography",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationPositionInWordOrthographyId",
-                  "colspan": 4
+                  "id": "annotationPositionInWordOrthography",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 },
                 {
-                  "id": "annotationIdentifierOrthographyId",
-                  "colspan": 4
+                  "id": "annotationIdentifierOrthography",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
                 }
               ]
             }

@@ -1,0 +1,1135 @@
+{
+  "$schema": "https://ghentcdh.github.io/crouton/schema/v1/resource.schema.json",
+  "schemaVersion": 1,
+  "name": "textMateriality",
+  "route": "textMateriality",
+  "source": {
+    "model": "text",
+    "idType": "number",
+    "datasource": "default"
+  },
+  "openapi": {
+    "tag": "Text"
+  },
+  "title": "Materiality",
+  "operations": {
+    "findAll": {
+      "include": [
+        "drawing",
+        "marginFiller",
+        "marginWriting",
+        "preservationStatusH",
+        "preservationStatusW"
+      ],
+      "search": [
+        "title"
+      ],
+      "filter": [
+        "title"
+      ]
+    },
+    "findOne": {
+      "include": [
+        "textMaterial",
+        "textForm",
+        "textWritingDirection",
+        "textPreservationState",
+        "drawing",
+        "marginFiller",
+        "marginWriting",
+        "preservationStatusH",
+        "preservationStatusW",
+        "textMaterial.material",
+        "textForm.form",
+        "textWritingDirection.writingDirection",
+        "textPreservationState.preservationState"
+      ]
+    },
+    "create": false,
+    "update": true,
+    "patch": true,
+    "delete": false
+  },
+  "lookup": {
+    "labels": [
+      "title"
+    ]
+  },
+  "columns": {
+    "textId": {
+      "idField": true,
+      "hiddenInTable": true,
+      "hiddenInForm": true,
+      "hiddenInView": true,
+      "label": "EVWRIT ID"
+    },
+    "tmId": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "label": "TM ID",
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "updatable": false
+    },
+    "title": {
+      "fieldInput": {
+        "type": "string"
+      },
+      "label": "Title",
+      "updatable": false
+    },
+    "isRecto": {
+      "fieldInput": {
+        "type": "boolean",
+        "defaultValue": null
+      },
+      "label": "Recto",
+      "type": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "isVerso": {
+      "fieldInput": {
+        "type": "boolean",
+        "defaultValue": null
+      },
+      "label": "Verso",
+      "type": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "isTransversaCharta": {
+      "fieldInput": {
+        "type": "boolean",
+        "defaultValue": null
+      },
+      "label": "Transversa charta",
+      "type": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "rectoVersoUncertain": {
+      "fieldInput": {
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
+    },
+    "writingDirectionUncertain": {
+      "fieldInput": {
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
+    },
+    "width": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "preservationStatusWId": {
+      "hiddenInTable": true,
+      "label": "Preservation (width)",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/preservationStatusW/resource.json",
+          "labelKey": "name",
+          "valueKey": "preservationStatusWId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
+    },
+    "height": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "preservationStatusHId": {
+      "hiddenInTable": true,
+      "label": "Preservation (height)",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/preservationStatusH/resource.json",
+          "labelKey": "name",
+          "valueKey": "preservationStatusHId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
+    },
+    "isMeasurable": {
+      "fieldInput": {
+        "type": "boolean",
+        "defaultValue": null
+      },
+      "type": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "dimension": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "kollesis": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "kollesisDir": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "kollesisUncertain": {
+      "fieldInput": {
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
+    },
+    "tomosSynkollesimos": {
+      "fieldInput": {
+        "type": "boolean",
+        "defaultValue": null
+      },
+      "type": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "tomosSynkollesimosUncertain": {
+      "fieldInput": {
+        "type": "boolean",
+        "defaultValue": false
+      },
+      "type": "boolean"
+    },
+    "linesMin": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "linesMax": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "columnsMin": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "columnsMax": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "lettersPerLineMin": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "lettersPerLineMax": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "interlinearSpace": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "marginTop": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "marginBottom": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "marginLeft": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "marginRight": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "marginFillerId": {
+      "hiddenInTable": true,
+      "label": "Margin filler",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/marginFiller/resource.json",
+          "labelKey": "name",
+          "valueKey": "marginFillerId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
+    },
+    "marginWritingId": {
+      "hiddenInTable": true,
+      "label": "Writing in margin",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/marginWriting/resource.json",
+          "labelKey": "name",
+          "valueKey": "marginWritingId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
+    },
+    "drawingId": {
+      "hiddenInTable": true,
+      "label": "Drawing",
+      "hiddenInView": true,
+      "fieldInput": {
+        "type": "autocomplete",
+        "options": {
+          "resource": "/drawing/resource.json",
+          "labelKey": "name",
+          "valueKey": "drawingId",
+          "storeValue": true,
+          "clearable": true
+        }
+      }
+    },
+    "imageStatus": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "materialityStatus": {
+      "fieldInput": {
+        "type": "string"
+      }
+    },
+    "countLinesAuto": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "countWords": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      }
+    },
+    "lettersPerLineAuto": {
+      "fieldInput": {
+        "type": "number"
+      },
+      "type": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "preservationStatusW": {
+      "hiddenInForm": true,
+      "label": "Preservation (width)",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../preservationStatusW/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "preservationStatusWId",
+        "displayKey": "name"
+      }
+    },
+    "preservationStatusH": {
+      "hiddenInForm": true,
+      "label": "Preservation (height)",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../preservationStatusH/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "preservationStatusHId",
+        "displayKey": "name"
+      }
+    },
+    "marginFiller": {
+      "hiddenInForm": true,
+      "label": "Margin filler",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../marginFiller/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "marginFillerId",
+        "displayKey": "name"
+      }
+    },
+    "marginWriting": {
+      "hiddenInForm": true,
+      "label": "Writing in margin",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../marginWriting/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "marginWritingId",
+        "displayKey": "name"
+      }
+    },
+    "drawing": {
+      "hiddenInForm": true,
+      "label": "Drawing",
+      "displayKey": "name",
+      "relation": {
+        "resource": "../drawing/resource.json",
+        "type": "manyToOne",
+        "foreignKey": "drawingId",
+        "displayKey": "name"
+      }
+    },
+    "textMaterial": {
+      "label": "Material",
+      "hiddenInTable": true,
+      "relation": {
+        "resource": "../textMaterial/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
+      }
+    },
+    "textForm": {
+      "label": "Form",
+      "hiddenInTable": true,
+      "relation": {
+        "resource": "../textForm/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
+      }
+    },
+    "textWritingDirection": {
+      "label": "Writing direction",
+      "hiddenInTable": true,
+      "relation": {
+        "resource": "../textWritingDirection/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
+      }
+    },
+    "textPreservationState": {
+      "label": "Preservation state",
+      "hiddenInTable": true,
+      "relation": {
+        "resource": "../textPreservationState/resource.json",
+        "type": "oneToMany",
+        "foreignKey": "textId"
+      },
+      "fieldInput": {
+        "type": "relation",
+        "options": {
+          "display": "table"
+        }
+      }
+    }
+  },
+  "sidebar": {
+    "hide": false,
+    "group": "texts",
+    "position": 2,
+    "label": "Materiality"
+  },
+  "layout": {
+    "form": {
+      "container": {
+        "mode": "page"
+      },
+      "items": [
+        {
+          "component": "RecordSafety"
+        },
+        {
+          "component": "MaterialityHeader"
+        },
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "textId",
+              "readonly": true,
+              "colspan": 2
+            },
+            {
+              "id": "title",
+              "readonly": true,
+              "colspan": 6
+            },
+            {
+              "id": "tmId",
+              "readonly": true,
+              "colspan": 2
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Measurements",
+          "items": [
+            {
+              "component": "TextPapyrus"
+            },
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "width",
+                  "colspan": 2
+                },
+                {
+                  "id": "preservationStatusWId",
+                  "colspan": 4
+                },
+                {
+                  "id": "height",
+                  "colspan": 2
+                },
+                {
+                  "id": "preservationStatusHId",
+                  "colspan": 4
+                },
+                {
+                  "id": "isMeasurable",
+                  "colspan": 2
+                },
+                {
+                  "id": "dimension",
+                  "colspan": 4
+                },
+                {
+                  "id": "interlinearSpace",
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Layout",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "linesMin",
+                  "colspan": 2
+                },
+                {
+                  "id": "linesMax",
+                  "colspan": 2
+                },
+                {
+                  "id": "columnsMin",
+                  "colspan": 2
+                },
+                {
+                  "id": "columnsMax",
+                  "colspan": 2
+                },
+                {
+                  "id": "lettersPerLineMin",
+                  "colspan": 2
+                },
+                {
+                  "id": "lettersPerLineMax",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginTop",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginBottom",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginLeft",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginRight",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginFillerId",
+                  "colspan": 4
+                },
+                {
+                  "id": "marginWritingId",
+                  "colspan": 4
+                },
+                {
+                  "id": "drawingId",
+                  "colspan": 4
+                },
+                {
+                  "id": "kollesis",
+                  "colspan": 2
+                },
+                {
+                  "id": "kollesisDir",
+                  "colspan": 2
+                },
+                {
+                  "id": "kollesisUncertain",
+                  "colspan": 2
+                },
+                {
+                  "id": "tomosSynkollesimos",
+                  "colspan": 3
+                },
+                {
+                  "id": "tomosSynkollesimosUncertain",
+                  "colspan": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Recto / verso & writing direction",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "isRecto",
+                  "colspan": 2
+                },
+                {
+                  "id": "isVerso",
+                  "colspan": 2
+                },
+                {
+                  "id": "isTransversaCharta",
+                  "colspan": 2
+                },
+                {
+                  "id": "rectoVersoUncertain",
+                  "colspan": 3
+                },
+                {
+                  "id": "writingDirectionUncertain",
+                  "colspan": 3
+                }
+              ]
+            },
+            "textWritingDirection"
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Material, form & preservation",
+          "items": [
+            "textMaterial",
+            "textForm",
+            "textPreservationState"
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Status",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "imageStatus",
+                  "colspan": 3
+                },
+                {
+                  "id": "materialityStatus",
+                  "colspan": 3
+                },
+                {
+                  "id": "countLinesAuto",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "countWords",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "lettersPerLineAuto",
+                  "readonly": true,
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "view": {
+      "container": {
+        "mode": "modal",
+        "size": "xl"
+      },
+      "items": [
+        {
+          "component": "MaterialityHeaderReadOnly"
+        },
+        {
+          "type": "grid",
+          "items": [
+            {
+              "id": "textId",
+              "colspan": 2
+            },
+            {
+              "id": "title",
+              "colspan": 6
+            },
+            {
+              "id": "tmId",
+              "colspan": 2
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Measurements",
+          "items": [
+            {
+              "component": "TextPapyrusReadOnly"
+            },
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "width",
+                  "colspan": 2
+                },
+                {
+                  "id": "preservationStatusW",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
+                },
+                {
+                  "id": "height",
+                  "colspan": 2
+                },
+                {
+                  "id": "preservationStatusH",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
+                },
+                {
+                  "id": "isMeasurable",
+                  "colspan": 2
+                },
+                {
+                  "id": "dimension",
+                  "colspan": 4
+                },
+                {
+                  "id": "interlinearSpace",
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Layout",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "linesMin",
+                  "colspan": 2
+                },
+                {
+                  "id": "linesMax",
+                  "colspan": 2
+                },
+                {
+                  "id": "columnsMin",
+                  "colspan": 2
+                },
+                {
+                  "id": "columnsMax",
+                  "colspan": 2
+                },
+                {
+                  "id": "lettersPerLineMin",
+                  "colspan": 2
+                },
+                {
+                  "id": "lettersPerLineMax",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginTop",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginBottom",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginLeft",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginRight",
+                  "colspan": 2
+                },
+                {
+                  "id": "marginFiller",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
+                },
+                {
+                  "id": "marginWriting",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
+                },
+                {
+                  "id": "drawing",
+                  "colspan": 4,
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "name"
+                  }
+                },
+                {
+                  "id": "kollesis",
+                  "colspan": 2
+                },
+                {
+                  "id": "kollesisDir",
+                  "colspan": 2
+                },
+                {
+                  "id": "kollesisUncertain",
+                  "colspan": 2
+                },
+                {
+                  "id": "tomosSynkollesimos",
+                  "colspan": 3
+                },
+                {
+                  "id": "tomosSynkollesimosUncertain",
+                  "colspan": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Recto / verso & writing direction",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "isRecto",
+                  "colspan": 2
+                },
+                {
+                  "id": "isVerso",
+                  "colspan": 2
+                },
+                {
+                  "id": "isTransversaCharta",
+                  "colspan": 2
+                },
+                {
+                  "id": "rectoVersoUncertain",
+                  "colspan": 3
+                },
+                {
+                  "id": "writingDirectionUncertain",
+                  "colspan": 3
+                }
+              ]
+            },
+            {
+              "id": "textWritingDirection",
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "writingDirection.name"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Material, form & preservation",
+          "items": [
+            {
+              "id": "textMaterial",
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "material.name"
+              }
+            },
+            {
+              "id": "textForm",
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "form.name"
+              }
+            },
+            {
+              "id": "textPreservationState",
+              "options": {
+                "customComponent": "RelationLabels",
+                "labelPath": "preservationState.name"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "title": "Status",
+          "items": [
+            {
+              "type": "grid",
+              "items": [
+                {
+                  "id": "imageStatus",
+                  "colspan": 3
+                },
+                {
+                  "id": "materialityStatus",
+                  "colspan": 3
+                },
+                {
+                  "id": "countLinesAuto",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "countWords",
+                  "readonly": true,
+                  "colspan": 2
+                },
+                {
+                  "id": "lettersPerLineAuto",
+                  "readonly": true,
+                  "colspan": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "table": {
+      "pageSize": 50,
+      "pageSizes": [
+        20,
+        50,
+        100
+      ],
+      "density": "compact",
+      "rowClick": "edit",
+      "items": [
+        {
+          "id": "textId",
+          "sortable": true,
+          "width": "xs"
+        },
+        {
+          "id": "tmId",
+          "sortable": true,
+          "width": "xs"
+        },
+        {
+          "id": "title",
+          "sortable": true,
+          "defaultSort": "asc"
+        },
+        {
+          "id": "height",
+          "sortable": true,
+          "width": "xs"
+        },
+        {
+          "id": "width",
+          "sortable": true,
+          "width": "xs"
+        },
+        {
+          "id": "isMeasurable",
+          "sortable": true,
+          "width": "xs"
+        },
+        {
+          "id": "dimension",
+          "sortable": true,
+          "width": "sm"
+        }
+      ]
+    }
+  }
+}

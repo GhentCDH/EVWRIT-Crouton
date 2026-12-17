@@ -1428,172 +1428,23 @@
               "title": "Materiality",
               "items": [
                 {
-                  "type": "group",
-                  "title": "Measurements & layout",
+                  "component": "MaterialityLink"
+                },
+                {
+                  "type": "grid",
                   "items": [
                     {
-                      "component": "TextPapyrus"
+                      "id": "dimension",
+                      "colspan": 4
                     },
                     {
-                      "type": "grid",
-                      "items": [
-                        {
-                          "id": "isRecto",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "isVerso",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "isTransversaCharta",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "rectoVersoUncertain",
-                          "colspan": 3
-                        },
-                        {
-                          "id": "writingDirectionUncertain",
-                          "colspan": 3
-                        },
-                        {
-                          "id": "width",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "preservationStatusWId",
-                          "colspan": 4
-                        },
-                        {
-                          "id": "height",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "preservationStatusHId",
-                          "colspan": 4
-                        },
-                        {
-                          "id": "isMeasurable",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "dimension",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "kollesis",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "kollesisDir",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "kollesisUncertain",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "tomosSynkollesimos",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "linesMin",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "linesMax",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "columnsMin",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "columnsMax",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "lettersPerLineMin",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "lettersPerLineMax",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "interlinearSpace",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "marginTop",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "marginBottom",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "marginLeft",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "marginRight",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "tomosSynkollesimosUncertain",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "marginFillerId",
-                          "colspan": 4
-                        },
-                        {
-                          "id": "marginWritingId",
-                          "colspan": 4
-                        },
-                        {
-                          "id": "drawingId",
-                          "colspan": 4
-                        },
-                        {
-                          "id": "imageStatus",
-                          "colspan": 3
-                        },
-                        {
-                          "id": "materialityStatus",
-                          "colspan": 3
-                        },
-                        {
-                          "id": "countLinesAuto",
-                          "readonly": true,
-                          "colspan": 2
-                        },
-                        {
-                          "id": "countWords",
-                          "readonly": true,
-                          "colspan": 2
-                        },
-                        {
-                          "id": "lettersPerLineAuto",
-                          "readonly": true,
-                          "colspan": 2
-                        }
-                      ]
+                      "id": "imageStatus",
+                      "colspan": 4
                     }
                   ]
                 },
-                {
-                  "type": "group",
-                  "title": "Materiality (lists)",
-                  "items": [
-                    "textMaterial",
-                    "textForm",
-                    "textWritingDirection",
-                    "textPreservationState"
-                  ]
-                }
+                "textMaterial",
+                "textForm"
               ]
             },
             {
@@ -1920,215 +1771,34 @@
               "title": "Materiality",
               "items": [
                 {
-                  "type": "group",
-                  "title": "Measurements & layout",
+                  "component": "MaterialityLinkReadOnly"
+                },
+                {
+                  "type": "grid",
                   "items": [
                     {
-                      "component": "TextPapyrusReadOnly"
+                      "id": "dimension",
+                      "colspan": 4
                     },
                     {
-                      "type": "grid",
-                      "items": [
-                        {
-                          "id": "isRecto",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "isVerso",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "isTransversaCharta",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "rectoVersoUncertain",
-                          "colspan": 3
-                        },
-                        {
-                          "id": "writingDirectionUncertain",
-                          "colspan": 3
-                        },
-                        {
-                          "id": "width",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "preservationStatusW",
-                          "colspan": 4,
-                          "options": {
-                            "customComponent": "RelationLabels",
-                            "labelPath": "name"
-                          }
-                        },
-                        {
-                          "id": "height",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "preservationStatusH",
-                          "colspan": 4,
-                          "options": {
-                            "customComponent": "RelationLabels",
-                            "labelPath": "name"
-                          }
-                        },
-                        {
-                          "id": "isMeasurable",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "dimension",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "kollesis",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "kollesisDir",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "kollesisUncertain",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "tomosSynkollesimos",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "linesMin",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "linesMax",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "columnsMin",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "columnsMax",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "lettersPerLineMin",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "lettersPerLineMax",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "interlinearSpace",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "marginTop",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "marginBottom",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "marginLeft",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "marginRight",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "tomosSynkollesimosUncertain",
-                          "colspan": 2
-                        },
-                        {
-                          "id": "marginFiller",
-                          "colspan": 4,
-                          "options": {
-                            "customComponent": "RelationLabels",
-                            "labelPath": "name"
-                          }
-                        },
-                        {
-                          "id": "marginWriting",
-                          "colspan": 4,
-                          "options": {
-                            "customComponent": "RelationLabels",
-                            "labelPath": "name"
-                          }
-                        },
-                        {
-                          "id": "drawing",
-                          "colspan": 4,
-                          "options": {
-                            "customComponent": "RelationLabels",
-                            "labelPath": "name"
-                          }
-                        },
-                        {
-                          "id": "imageStatus",
-                          "colspan": 3
-                        },
-                        {
-                          "id": "materialityStatus",
-                          "colspan": 3
-                        },
-                        {
-                          "id": "countLinesAuto",
-                          "readonly": true,
-                          "colspan": 2
-                        },
-                        {
-                          "id": "countWords",
-                          "readonly": true,
-                          "colspan": 2
-                        },
-                        {
-                          "id": "lettersPerLineAuto",
-                          "readonly": true,
-                          "colspan": 2
-                        }
-                      ]
+                      "id": "imageStatus",
+                      "colspan": 4
                     }
                   ]
                 },
                 {
-                  "type": "group",
-                  "title": "Materiality (lists)",
-                  "items": [
-                    {
-                      "id": "textMaterial",
-                      "options": {
-                        "customComponent": "RelationLabels",
-                        "labelPath": "material.name"
-                      }
-                    },
-                    {
-                      "id": "textForm",
-                      "options": {
-                        "customComponent": "RelationLabels",
-                        "labelPath": "form.name"
-                      }
-                    },
-                    {
-                      "id": "textWritingDirection",
-                      "options": {
-                        "customComponent": "RelationLabels",
-                        "labelPath": "writingDirection.name"
-                      }
-                    },
-                    {
-                      "id": "textPreservationState",
-                      "options": {
-                        "customComponent": "RelationLabels",
-                        "labelPath": "preservationState.name"
-                      }
-                    }
-                  ]
+                  "id": "textMaterial",
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "material.name"
+                  }
+                },
+                {
+                  "id": "textForm",
+                  "options": {
+                    "customComponent": "RelationLabels",
+                    "labelPath": "form.name"
+                  }
                 }
               ]
             },
